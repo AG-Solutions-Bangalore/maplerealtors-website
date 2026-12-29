@@ -29,11 +29,12 @@ export function Footer() {
   }
 
   return (
-    <footer id="contact" className="dark relative isolate overflow-hidden text-white [background:url(/maple/flourish-right.png)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.png)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
+    <footer id="contact" className="dark relative isolate overflow-x-clip text-white [background:url(/maple/flourish-right.png)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.png)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
       <Dither
         pattern="horizon"
         colors="var(--lime)"
-        className="-z-10 opacity-40"
+        className="-z-10 opacity-50 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.45)_36%,black_64%)]"
+        style={{ top: '-13rem' }}
         interactive
       />
       <div className="relative grid grid-cols-[20.5rem_11.5rem_11.5rem_15.5rem_1fr_auto] items-start gap-x-[1.6rem] pt-[2.1rem] pr-[3.5rem] pl-[4.3rem] pb-[0.6rem] min-h-[13.2rem] tab:py-[3.6rem] tab:px-[5vw] tab:grid-cols-[1.4fr_1fr_1fr_1.3fr] tab:gap-y-[2.4rem] tab:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
