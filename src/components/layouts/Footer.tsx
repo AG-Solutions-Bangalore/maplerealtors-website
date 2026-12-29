@@ -1,17 +1,22 @@
 import { Heart } from 'lucide-react'
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa6'
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter } from 'react-icons/fa6'
 import { company } from '../../constant/company'
-import { links, social } from '../../constant/navigation'
+import { links } from '../../constant/navigation'
 import { ContactDetails } from '../ui/ContactDetails'
 import { DetailLink } from '../ui/DetailLink'
 
-const brandIcons = { Facebook: FaFacebookF, LinkedIn: FaLinkedinIn, Instagram: FaInstagram, YouTube: FaYoutube }
-const brandColors = {
-  facebook: 'bg-[#4262a4]',
-  linkedin: 'bg-[#0a78b4]',
-  youtube: 'bg-[#d7352e]',
-  instagram: 'bg-[radial-gradient(circle_at_28%_104%,#ffdc80,#f56040_32%,#c13584_62%,#5851db)]',
-}
+const socialLinks = [
+  { key: 'facebook', label: 'Facebook', href: company.social.facebook, Icon: FaFacebookF, bg: 'bg-[#4262a4]' },
+  { key: 'linkedin', label: 'LinkedIn', href: company.social.linkedin, Icon: FaLinkedinIn, bg: 'bg-[#0a78b4]' },
+  { key: 'twitter', label: 'Twitter', href: company.social.twitter, Icon: FaTwitter, bg: 'bg-[#1d9bf0]' },
+  {
+    key: 'instagram',
+    label: 'Instagram',
+    href: company.social.instagram,
+    Icon: FaInstagram,
+    bg: 'bg-[radial-gradient(circle_at_28%_104%,#ffdc80,#f56040_32%,#c13584_62%,#5851db)]',
+  },
+] as const
 
 export function Footer() {
   return (
@@ -39,24 +44,22 @@ export function Footer() {
           <ContactDetails variant="footer" />
         </div>
         <div className="flex self-start gap-[1.15rem] pt-[0.2rem] tab:col-span-full tab:justify-center tab:gap-[2rem]">
-          {social.map(network => {
-            const Icon = brandIcons[network]
-            const key = network.toLowerCase() as keyof typeof brandColors
-            return (
-              <DetailLink
-                key={network}
-                className={`${brandColors[key]} grid place-items-center w-[2rem] h-[2rem] text-white rounded-full text-[1.12rem] transition-transform duration-[250ms] hover:scale-[1.12] tab:w-[3.6rem] tab:h-[3.6rem] tab:text-[2rem] glass-border liquid-glass`}
-                aria-label={'Share via ' + network}
-                to={'/share/' + key}
-              >
-                <Icon aria-hidden="true" />
-              </DetailLink>
-            )
-          })}
+          {socialLinks.map(({ key, label, href, Icon, bg }) => (
+            <a
+              key={key}
+              className={`${bg} grid place-items-center w-[2rem] h-[2rem] text-white rounded-full text-[1.12rem] transition-transform duration-[250ms] hover:scale-[1.12] tab:w-[3.6rem] tab:h-[3.6rem] tab:text-[2rem] glass-border liquid-glass`}
+              aria-label={company.name + ' on ' + label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Icon aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </div>
       <div className="ml-[4rem] pr-[4.3rem] pl-[0.5rem] h-[3.8rem] border-t border-t-[#ffffff4f] flex items-center justify-between font-semibold tab:mx-[5vw] tab:px-0 tab:h-[6rem] mob:flex-col mob:justify-center mob:gap-[0.4rem] mob:h-[8rem]">
-        <small className="text-[0.84rem] tracking-[-0.011rem] tab:text-[1.05rem]">© 2026 Maple Realtors. All Rights Reserved.</small>
+        <small className="text-[0.84rem] tracking-[-0.011rem] tab:text-[1.05rem]">© {new Date().getFullYear()} {company.name}. All Rights Reserved.</small>
         <small className="text-[0.78rem] tracking-normal tab:text-[1.05rem]">
           Designed with <Heart aria-label="love" className="inline w-[0.95em] h-[0.95em] align-[-0.12em] text-[#f34636] fill-current" /> for a better tomorrow
         </small>

@@ -1,5 +1,6 @@
 import { BadgeCheck, ChartNoAxesCombined, FileCheck2, Handshake, ShieldCheck, Sparkles } from 'lucide-react'
 import { FaCity, FaTrophy, FaUsers } from 'react-icons/fa6'
+import { company } from '../../../constant/company'
 
 export const projects = [
   { image: 'business-centre', name: 'Business centre' },
@@ -30,7 +31,7 @@ export const services = [
 ]
 
 export const team = [
-  { image: 'jayasurya', name: 'Jayasurya H', role: 'Founder & CEO', focus: 'Investment strategy and property selection' },
+  { image: 'jayasurya', name: company.founder, role: 'Founder & CEO', focus: 'Investment strategy and property selection' },
   { image: 'priya', name: 'Priya Nair', role: 'Head – Operations', focus: 'Site visits and transaction coordination' },
   { image: 'arjun', name: 'Arjun Mehta', role: 'Head – Sales', focus: 'Property enquiries and project shortlists' },
 ]
@@ -70,7 +71,7 @@ export const heroContent = {
 }
 
 export const aboutContent = {
-  label: 'About Maple Realtors',
+  label: `About ${company.name}`,
   title: 'Your Vision, Our Expertise',
   image: { src: '/maple/offices.png', alt: 'Glass office towers' },
   filmAriaLabel: 'Play property showcase',
@@ -107,7 +108,7 @@ export const panelContent = {
   about: {
     title: 'Your Vision, Our Expertise',
     paragraphs: [
-      'For more than 15 years, Maple Realtors has helped clients find commercial spaces, industrial properties and land in Bengaluru.',
+      `Since ${company.since}, ${company.name} has helped clients find commercial spaces, industrial properties and land in Bengaluru.`,
       'Tell us what you need, your preferred location and your timeline. We’ll help you shortlist properties and arrange a site visit with our team.',
     ],
   },
@@ -115,13 +116,13 @@ export const panelContent = {
     title: 'Privacy Policy',
     paragraphs: [
       'This page loads its fonts, images and video locally. It does not use analytics cookies or collect your details through a form.',
-      'If you choose to call, email or message us, your contact details and message go to Maple Realtors through the service you choose. External map and sharing services apply their own privacy policies.',
+      `If you choose to call, email or message us, your contact details and message go to ${company.name} through the service you choose. External map and sharing services apply their own privacy policies.`,
     ],
   },
   video: {
     title: 'Property showcase',
     src: '/maple/showcase.mp4',
-    ariaLabel: 'Silent slideshow of six Maple Realtors projects',
+    ariaLabel: `Silent slideshow of six ${company.name} projects`,
   },
   contact: {
     title: 'Let’s Find Your Perfect Space',
@@ -129,7 +130,7 @@ export const panelContent = {
     ctaLabel: 'Chat on WhatsApp',
   },
   share: {
-    description: 'Share the Maple Realtors homepage or download the property showcase for your post.',
+    description: `Share the ${company.name} homepage or download the property showcase for your post.`,
     downloadHref: '/maple/showcase.mp4',
     downloadName: 'Maple-Realtors.mp4',
     downloadLabel: 'Download video',

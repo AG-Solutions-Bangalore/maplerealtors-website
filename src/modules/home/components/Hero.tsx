@@ -1,12 +1,13 @@
 import { ArrowRight, Mouse, Play, UsersRound } from 'lucide-react'
 import { DetailLink } from '../../../components/ui/DetailLink'
+import { company } from '../../../constant/company'
 import { heroContent } from '../data'
 
 export function Hero() {
   return (
     <section
       id="home"
-      aria-label="Maple Realtors"
+      aria-label={company.name}
       className="relative text-white min-h-[57.6rem] pt-[4.9rem] tab:isolate tab:overflow-hidden tab:min-h-[48rem] tab:pt-[7.6rem] tab:before:content-[''] tab:before:absolute tab:before:inset-0 tab:before:-z-[1] tab:before:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:before:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:min-h-[100dvh] mob:pt-[8.6rem] mob:pb-[70vw] mob:bg-[linear-gradient(155deg,#08101a,#19294a_55%,#32405c_84%)] mob:before:bg-[radial-gradient(ellipse_at_top_left,#030809da,transparent_80%)] mob:after:content-[''] mob:after:absolute mob:after:-bottom-[4vw] mob:after:-left-[10%] mob:after:w-[120%] mob:after:h-[8vw] mob:after:rounded-full mob:after:bg-paper"
     >
       <div className="hero-art absolute top-0 right-0 w-full pointer-events-none [container-type:inline-size] tab:-z-[2] tab:w-[111.42rem] mob:top-auto mob:bottom-0 mob:w-[161%]">

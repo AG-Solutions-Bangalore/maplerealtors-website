@@ -7,6 +7,7 @@ type FeatureListProps = {
   className: string
   itemClassName?: string | ((index: number) => string)
   iconClassName?: string
+  iconWrapperClassName?: string
   titleClassName?: string
   detailClassName?: string
 }
@@ -16,6 +17,7 @@ export function FeatureList({
   className,
   itemClassName,
   iconClassName,
+  iconWrapperClassName,
   titleClassName,
   detailClassName,
 }: FeatureListProps) {
@@ -23,9 +25,10 @@ export function FeatureList({
     <ul className={className}>
       {items.map(([Icon, title, detail], index) => {
         const liClass = typeof itemClassName === 'function' ? itemClassName(index) : itemClassName
+        const icon = <Icon className={iconClassName} aria-hidden="true" />
         return (
           <li key={title} className={liClass}>
-            <Icon className={iconClassName} aria-hidden="true" />
+            {iconWrapperClassName ? <span className={iconWrapperClassName}>{icon}</span> : icon}
             <div>
               <strong className={titleClassName}>{title}</strong>
               <span className={detailClassName}>{detail}</span>
