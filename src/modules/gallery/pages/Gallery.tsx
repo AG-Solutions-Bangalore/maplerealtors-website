@@ -15,7 +15,9 @@ export function Gallery({ id, embedded = false }: GalleryProps) {
   return (
     <StickyScroll
       id={id}
+      
       headingAs={embedded ? 'h2' : 'h1'}
+      embedded={embedded}
       title={galleryContent.title}
       subtitle={galleryContent.subtitle}
       leftColumn={leftGalleryColumn}
