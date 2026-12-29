@@ -7,7 +7,7 @@ export function Services() {
     <section
       id="services"
       data-reveal
-      className="relative text-white grid grid-cols-[28.8rem_1fr] pt-[3.8rem] pl-[4.5rem] min-h-[23.3rem] before:content-[''] before:absolute before:-top-[2rem] before:inset-x-0 before:h-[44.5rem] before:bg-[url(/maple/midnight.png)] before:bg-center before:bg-cover before:pointer-events-none tab:block tab:bg-[#081421] tab:overflow-hidden tab:rounded-t-[50%_1.7rem] tab:py-[4.4rem] tab:px-[5vw] tab:before:top-auto tab:before:bottom-0 tab:before:h-[72%] tab:before:w-full tab:before:bg-[center_25%] tab:before:opacity-50"
+      className="relative text-white grid grid-cols-[28.8rem_1fr] pt-[3.8rem] pl-[4.5rem] min-h-[23.3rem] before:content-[''] before:absolute before:-top-[2rem] before:inset-x-0 before:h-[44.5rem] before:bg-[url(/maple/midnight.png)] before:bg-center before:bg-cover before:bg-no-repeat before:pointer-events-none tab:block tab:bg-[#081421] tab:overflow-hidden tab:rounded-t-[50%_1.7rem] tab:py-[4.4rem] tab:px-[5vw] tab:before:top-auto tab:before:bottom-0 tab:before:h-[72%] tab:before:w-full tab:before:bg-[center_25%] tab:before:opacity-50"
     >
       <div className="relative pt-[0.6rem] tab:p-0 tab:pr-[22rem] mob:pr-0">
         <p className="text-[#c5e95a] text-[1.06rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] tab:text-[1.2rem] tab:leading-[1.5] tab:tracking-[0.08em]">

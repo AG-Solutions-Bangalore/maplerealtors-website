@@ -58,7 +58,7 @@ export function Hero() {
       </div>
 
       <a
-        className="absolute left-[5.5rem] bottom-[6.2rem] flex items-center gap-[0.75rem] font-semibold text-[0.83rem] tracking-[0.018rem] hover:text-lime tab:hidden"
+        className="absolute left-1/2 -translate-x-1/2 bottom-[calc(6.2rem+10%)] flex items-center gap-[0.75rem] font-semibold text-[0.83rem] tracking-[0.018rem] hover:text-lime tab:hidden"
         href="#about"
       >
         <Mouse className="w-[1.6rem] h-[2rem] stroke-[1.25] animate-[scroll-hint_2.5s_ease-in-out_3]" aria-hidden="true" />
