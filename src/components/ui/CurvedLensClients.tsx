@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useInView } from 'motion/react'
 
 export type CurvedClientItem = {
   src: string
@@ -139,6 +140,7 @@ export function CurvedLensClients({
 }: CurvedLensClientsProps) {
   const n = items.length
   const rootRef = useRef<HTMLDivElement>(null)
+  const nearby = useInView(rootRef, { once: true, margin: '600px' })
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [index, setIndex] = useState(0)
   const [noGL, setNoGL] = useState(false)
@@ -150,7 +152,7 @@ export function CurvedLensClients({
   useEffect(() => {
     const canvas = canvasRef.current
     const root = rootRef.current
-    if (!canvas || !root || n === 0) return
+    if (!nearby || !canvas || !root || n === 0) return
 
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: true, alpha: true })
     if (!gl) {
@@ -438,7 +440,7 @@ export function CurvedLensClients({
       gl.deleteBuffer(buf)
       gl.deleteProgram(prog)
     }
-  }, [n, items, bend, autoPlay, autoSpeed])
+  }, [nearby, n, items, bend, autoPlay, autoSpeed])
 
   const current = items[index] ?? items[0]
   if (!current) return null

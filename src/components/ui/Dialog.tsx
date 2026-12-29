@@ -36,7 +36,7 @@ export function Dialog({ children, name, onStep }: DialogProps) {
       ref={dialog}
       data-lenis-prevent
       aria-labelledby="panel-title"
-      className="w-[min(92vw,620px)] max-h-[90dvh] m-auto p-0 bg-[#0e1720] text-white rounded-[22px] shadow-[0_20px_80px_#0006] overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden backdrop:bg-[#030a14b8] backdrop:backdrop-blur-[6px]"
+      className="w-[min(92vw,620px)] max-h-[92dvh] overflow-y-auto overflow-x-hidden m-auto p-0 bg-[#0e1720] text-white rounded-[22px] shadow-[0_20px_80px_#0006] overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden backdrop:bg-[#030a14b8] backdrop:backdrop-blur-[6px]"
       onCancel={close}
       onClick={e => { if (e.target === e.currentTarget) close() }}
       onKeyDown={e => {
@@ -44,7 +44,7 @@ export function Dialog({ children, name, onStep }: DialogProps) {
         if (e.key === 'ArrowLeft') onStep?.(-1)
       }}
     >
-      <div className="relative p-[clamp(20px,3vw,32px)] text-[clamp(14px,1vw,16px)] leading-[1.55]" ref={surface}>
+      <div className="relative p-[clamp(16px,3vw,32px)] text-[clamp(14px,1vw,16px)] leading-[1.55] [overflow-wrap:anywhere]" ref={surface}>
         <button
           className="absolute top-[14px] right-[14px] bg-[#ffffff12] p-[10px] rounded-[14px] hover:bg-[#b1d83d] hover:text-ink"
           aria-label="Close"

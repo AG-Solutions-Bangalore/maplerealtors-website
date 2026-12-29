@@ -6,7 +6,9 @@ import { CountUp } from '../../../components/ui/CountUp'
 import { ContactForm } from '../../../components/ui/ContactForm'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { Dialog } from '../../../components/ui/Dialog'
-import { company } from '../../../constant/company'
+import { company, whatsApp } from '../../../constant/company'
+import { original } from '../data/catalog'
+import { aboutDetails, aboutExperience, aboutPoints, principles, serviceIntro, valuesIntro, valuesSummary } from '../data/content'
 import { social } from '../../../constant/navigation'
 import { panelContent, projects, services, team } from '../data'
 import { copyText, getDetailPath, getShareUrl, wrapIndex } from '../functions'
@@ -26,7 +28,7 @@ function Share({ network }: { network: string }) {
   }
 
   return <>
-    <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">Share via {network}</h2>
+    <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">Share via {network}</h2>
     <p>{panelContent.share.description}</p>
     <input
       readOnly
@@ -38,27 +40,26 @@ function Share({ network }: { network: string }) {
     <div className="flex items-center gap-[14px] flex-wrap mt-[20px] mb-[10px]">
       {shareUrl && <a className={panelPillBaseClass} href={shareUrl} target="_blank" rel="noreferrer">Open {network}</a>}
       <button className={panelPillBaseClass} onClick={handleCopy}>Copy link</button>
-      <a className="text-[#cae688]" href={panelContent.share.downloadHref} download={panelContent.share.downloadName}>{panelContent.share.downloadLabel}</a>
     </div>
     <span role="status">{message}</span>
   </>
 }
 
-type Detail = 'gallery' | 'service' | 'team' | 'video' | 'contact' | 'about' | 'share'
+type Detail = 'gallery' | 'service' | 'team' | 'contact' | 'about' | 'share'
 
 export function DetailPanel({ type }: { type: Detail }) {
   const { slug } = useParams()
   const navigate = useNavigate()
   const { state } = useLocation()
   const entries = type === 'service' ? services : projects
-  const index = slug && type !== 'share' ? entries.findIndex(item => item.image === slug) : 0
+  const index = slug && type !== 'share' ? entries.findIndex(item => item.slug === slug) : 0
   const network = social.find(name => name.toLowerCase() === slug)
   const slide = usePanelEntrance(index)
   if (index < 0 || (type === 'share' && !network)) return <Navigate to="/" replace />
 
   function select(i: number) {
     const targetType = type === 'service' ? 'service' : 'gallery'
-    navigate(getDetailPath(targetType, entries[i].image), { replace: true, state })
+    navigate(getDetailPath(targetType, entries[i].slug), { replace: true, state })
   }
 
   function move(direction: number) {
@@ -70,36 +71,36 @@ export function DetailPanel({ type }: { type: Detail }) {
       <p className="font-extrabold uppercase text-[12px] leading-[1.6] text-lime tracking-[0.1em]">{company.name}</p>
 
       {type === 'gallery' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">Our projects</h2>
+        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">Our projects</h2>
         <div ref={slide} aria-live="polite">
-          <img className="w-full aspect-video object-contain bg-[#070c11] rounded-[12px]" src={'/maple/' + projects[index].image + '.webp'} alt={projects[index].name} />
+          <img className="w-full h-[min(52dvh,480px)] panel-sm:h-[min(42dvh,340px)] object-contain bg-[#070c11] rounded-[12px]" src={projects[index].image} alt={projects[index].name} />
           <p className="my-[12px] text-center">
             {projects[index].name} · <CountUp value={index + 1} duration={0.45} /> / <CountUp value={projects.length} duration={0.45} />
           </p>
         </div>
-        <div className="flex items-center gap-[5px] panel-sm:flex-wrap panel-sm:justify-between">
+        <div className="flex items-center gap-[5px] flex-wrap panel-sm:justify-between">
           <button
             aria-label="Previous project"
             onClick={() => move(-1)}
-            className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink [&_svg]:m-auto panel-sm:flex-[1_0_10%] panel-sm:order-1 panel-sm:basis-[45%] panel-sm:h-[42px]"
+            className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink [&_svg]:m-auto order-1 basis-[45%] h-[42px]"
           >
             <ArrowLeft />
           </button>
-          {projects.map(({ name, image }, i) => (
+          {projects.map(({ name, slug, thumb }, i) => (
             <button
-              key={image}
+              key={slug}
               aria-label={name}
               aria-pressed={index === i}
               onClick={() => select(i)}
-              className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink aria-pressed:bg-[#b1d83d] aria-pressed:text-ink panel-sm:flex-[1_0_10%]"
+              className="flex-[1_0_10%] panel-sm:basis-[17%] p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink aria-pressed:bg-[#b1d83d] aria-pressed:text-ink"
             >
-              <img className="w-full aspect-[1.2] object-cover rounded-[5px] m-auto" src={'/maple/' + image + '.webp'} alt="" />
+              <img className="w-full aspect-[1.2] object-cover rounded-[5px] m-auto" src={thumb} alt="" />
             </button>
           ))}
           <button
             aria-label="Next project"
             onClick={() => move(1)}
-            className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink [&_svg]:m-auto panel-sm:flex-[1_0_10%] panel-sm:order-1 panel-sm:basis-[45%] panel-sm:h-[42px]"
+            className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink [&_svg]:m-auto order-1 basis-[45%] h-[42px]"
           >
             <ArrowRight />
           </button>
@@ -107,47 +108,65 @@ export function DetailPanel({ type }: { type: Detail }) {
       </>}
 
       {type === 'service' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">Our services</h2>
+        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">Our Services</h2>
+        <p className="mb-[16px]">{serviceIntro}</p>
         <div className="flex flex-wrap gap-[8px] text-[0.93em] mb-[20px]">
           {services.map(({ name }, i) => (
             <button key={name} aria-pressed={i === index} onClick={() => select(i)} className={panelButtonClass}>{name}</button>
           ))}
         </div>
         <div ref={slide} className="flex items-center gap-[16px] mt-[16px] panel-sm:block" aria-live="polite">
-          <img className="w-[38%] rounded-[12px] panel-sm:w-full panel-sm:max-h-[180px] panel-sm:object-cover panel-sm:mb-[14px]" src={'/maple/' + services[index].image + '.webp'} alt="" />
-          <p>{services[index].detail}</p>
+          {services[index].banner && <figure className="w-[42%] relative panel-sm:w-full panel-sm:mb-[14px]">
+            <img className="w-full rounded-[12px] object-cover min-h-[140px] max-h-[180px]" src={original + services[index].banner} alt="" />
+            {services[index].caption && <figcaption className="absolute inset-x-[14px] bottom-[14px] font-bold">{services[index].caption}</figcaption>}
+          </figure>}
+          <div>
+            <h3 className="text-lime mb-[8px]">{services[index].name}</h3>
+            <ul className="list-disc pl-[20px]">{services[index].items.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
         </div>
       </>}
 
       {type === 'about' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">{panelContent.about.title}</h2>
+        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">About Us</h2>
         <div className="space-y-[16px]">
-          {panelContent.about.paragraphs.map(text => <p key={text}>{text}</p>)}
+          <figure className="flex items-center gap-[16px]">
+            <img src={original + 'about.jpg'} width="154" height="120" alt={company.founder} className="w-[32%] rounded-[12px]" />
+            <figcaption>Founder – <strong>{company.founder}</strong></figcaption>
+          </figure>
+          <p>{company.description}</p>
+          <ul className="list-disc pl-[20px]">{aboutPoints.map(point => <li key={point}>{point}</li>)}</ul>
+          <p>{aboutDetails}</p>
+          <h3 className="text-lime">Our Values</h3>
+          <p>{valuesIntro}</p>
+          <ul className="list-disc pl-[20px]">{principles.map(point => <li key={point}>{point}</li>)}</ul>
+          <p>{valuesSummary}</p>
+          <h3 className="text-lime">Our many years of experience</h3>
+          <p>{aboutExperience}</p>
         </div>
       </>}
 
       {type === 'team' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">Meet Our Experts</h2>
-        {team.map(person => (
-          <div className="flex items-center gap-[16px] mt-[16px]" key={person.name}>
-            <img className="w-[18%] rounded-[10px]" src={'/maple/' + person.image + '.webp'} alt="" />
-            <div>
-              <strong>{person.name}</strong>
-              <p className="text-[0.9em] text-[#cae688]">{person.role}</p>
-              <p className="text-[0.9em]">{person.focus}</p>
-            </div>
-          </div>
+        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">Our Strengths, Follow &amp; Role</h2>
+        <p>Founder – {company.founder}</p>
+        {team.map(({ title, text, score, label }) => (
+          <section className="mt-[22px]" key={title}>
+            <h3 className="text-lime mb-[6px]">{title}</h3>
+            <p>{text}</p>
+            <p className="mt-[8px] text-[14px]">{label} · {score}%</p>
+            <div className="h-[5px] rounded-full bg-white/20"><div className="h-full rounded-full bg-lime" style={{ width: score + '%' }} /></div>
+          </section>
         ))}
       </>}
 
-      {type === 'video' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">{panelContent.video.title}</h2>
-        <video className="w-full rounded-[12px] mt-[16px]" aria-label={panelContent.video.ariaLabel} src={panelContent.video.src} muted autoPlay controls playsInline />
-      </>}
-
       {type === 'contact' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.2] max-w-[90%] mt-[4px] mb-[8px]">{panelContent.contact.title}</h2>
+        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.2] max-w-[calc(100%-46px)] mt-[4px] mb-[8px]">{panelContent.contact.title}</h2>
         <p className="text-white/80">{panelContent.contact.description}</p>
+        <p className="my-[10px] text-lime">
+          <a href={'tel:' + company.officePhone.replaceAll(' ', '')}>Office Telephone · {company.officePhone}</a><br />
+          <a href={'tel:' + company.phone.replaceAll(' ', '')}>Mobile · {company.phone}</a><br />
+          <a href={'mailto:' + company.email}>{company.email}</a> · <a href={whatsApp}>{panelContent.contact.ctaLabel}</a>
+        </p>
         <ContactForm />
       </>}
 

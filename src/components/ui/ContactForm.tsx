@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { ArrowRight, Loader2 } from 'lucide-react'
+import { CONTACT_FORM_WEBMCP } from '@/seo'
 import {
   SERVICES_BY_TYPE,
   SERVICE_TYPE_OPTIONS,
@@ -10,7 +11,7 @@ import {
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 const fieldClass =
-  'min-h-[44px] w-full rounded-[12px] bg-[#ffffff10] px-[13px] py-[10px] text-[14px] text-white outline-none ring-1 ring-inset ring-white/15 transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] placeholder:text-white/45 focus-visible:bg-[#ffffff16] focus-visible:ring-[#a9d23e] disabled:cursor-not-allowed disabled:opacity-50'
+  'min-h-[44px] w-full rounded-[12px] bg-[#ffffff10] px-[13px] py-[10px] text-[16px] text-white outline-none ring-1 ring-inset ring-white/15 transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] placeholder:text-white/45 focus-visible:bg-[#ffffff16] focus-visible:ring-[#a9d23e] disabled:cursor-not-allowed disabled:opacity-50'
 
 const labelClass = 'mb-[6px] block text-[12px] font-semibold tracking-[0.02em] text-white/80'
 
@@ -65,7 +66,11 @@ export function ContactForm({ className = '' }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className={`mt-[14px] space-y-[10px] ${className}`}>
+    <form
+      onSubmit={handleSubmit}
+      className={`mt-[14px] space-y-[10px] ${className}`}
+      {...CONTACT_FORM_WEBMCP.form}
+    >
       <div className="grid grid-cols-2 gap-[12px] panel-sm:grid-cols-1">
         <div>
           <label htmlFor={`${id}-name`} className={labelClass}>
@@ -82,6 +87,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
             value={userName}
             onChange={(e) => setUserName(e.target.value)}
             className={fieldClass}
+            {...CONTACT_FORM_WEBMCP.fields.userName}
           />
         </div>
 
@@ -95,11 +101,11 @@ export function ContactForm({ className = '' }: { className?: string }) {
             type="email"
             required
             autoComplete="email"
-            placeholder="you@example.com"
             disabled={submitting}
             value={userEmail}
             onChange={(e) => setUserEmail(e.target.value)}
             className={fieldClass}
+            {...CONTACT_FORM_WEBMCP.fields.userEmail}
           />
         </div>
       </div>
@@ -124,6 +130,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
             value={userPhone}
             onChange={(e) => setUserPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
             className={fieldClass}
+            {...CONTACT_FORM_WEBMCP.fields.userPhone}
           />
         </div>
 
@@ -143,6 +150,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
               setServices('')
             }}
             className={`${fieldClass} [&>option]:bg-[#0e1720] [&>option]:text-white`}
+            {...CONTACT_FORM_WEBMCP.fields.service_type}
           >
             <option value="" disabled>
               Select Service Type
@@ -168,6 +176,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
           value={services}
           onChange={(e) => setServices(e.target.value)}
           className={`${fieldClass} [&>option]:bg-[#0e1720] [&>option]:text-white`}
+          {...CONTACT_FORM_WEBMCP.fields.services}
         >
           <option value="" disabled>
             {serviceType ? 'Select Services' : 'Select Service Type first'}
@@ -193,6 +202,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
           value={userMessage}
           onChange={(e) => setUserMessage(e.target.value)}
           className={`${fieldClass} resize-none`}
+          {...CONTACT_FORM_WEBMCP.fields.userMessage}
         />
       </div>
 

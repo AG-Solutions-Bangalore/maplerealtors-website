@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
 import {
   AnimatedCounter,
   formatCounterValue,
@@ -26,9 +26,9 @@ export function CountUp({
   ...props
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.5 })
-  const reduced = useReducedMotion()
-  const shown = !startOnView || inView || reduced ? value : 0
+  const inView = useInView(ref, { once: true, margin: '0px 0px 80px 0px' })
+  // Render the final text without an animation or hydration mismatch for reduced motion.
+  const shown = !startOnView || inView ? value : 0
   const digits = Math.max(1, String(Math.trunc(Math.abs(value))).length)
   const pad = padStart ?? digits
   const leading = typeof prefix === 'string' || typeof prefix === 'number' ? prefix : ''
@@ -36,8 +36,8 @@ export function CountUp({
   const text = `${leading}${formatCounterValue(value, { decimals, separator, decimalSeparator, grouping })}${trailing}`
 
   return (
-    <span className="inline-flex items-center">
-      <span className="sr-only">{text}</span>
+    <span className="inline-flex items-center motion-reduce:[&>[data-slot]]:hidden">
+      <span className="sr-only motion-reduce:not-sr-only">{text}</span>
       <AnimatedCounter
         ref={ref}
         aria-hidden="true"

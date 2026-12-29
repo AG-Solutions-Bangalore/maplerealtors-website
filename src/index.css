@@ -4,6 +4,7 @@
 @import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant compact (@media (max-width: 1240px));
 @custom-variant tab (@media (max-width: 999px));
 @custom-variant mob (@media (max-width: 720px));
 @custom-variant panel-sm (@media (max-width: 540px));
@@ -102,12 +103,13 @@
     justify-content: center;
     gap: 0.5rem;
     height: 2.8rem;
+    min-height: 40px;
     border-radius: 3rem;
     padding: 0 1.5rem;
     background: linear-gradient(90deg, #a6cc33, #b3d943 48%, #a5ce39);
     box-shadow: 0 0.2rem 0.6rem #0810201f;
-    color: white;
-    font-size: 0.9rem;
+    color: var(--ink);
+    font-size: max(13px, 0.9rem);
     font-weight: 600;
     line-height: 1.4rem;
     letter-spacing: -0.017em;

@@ -1,7 +1,7 @@
-// Post directly to the production CRM endpoint (no local proxy).
+import { company } from '../constant/company'
 export const CONTACT_API_URL =
   import.meta.env.VITE_CONTACT_API_URL ||
-  'http://maplerealtors.com/crmapi/send-email.php'
+  company.website + 'crmapi/send-email.php'
 
 export type ServiceTypeOption = {
   value: '1' | '2' | '3' | '4'
@@ -86,7 +86,7 @@ export async function submitContactForm(payload: ContactPayload): Promise<Contac
 
   const serverMessage = data?.message ?? data?.text
   const failed =
-    !response.ok ||
+    !response.ok || !data ||
     data?.type === 'error' ||
     (typeof data?.code === 'number' && data.code >= 400)
 

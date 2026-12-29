@@ -45,7 +45,7 @@ function GalleryCard({
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-[#070e18c9] via-[#070e1840] to-transparent p-[0.9rem] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
     >
-      <span className="truncate rounded-full bg-[#09121dcc] px-[0.9rem] py-[0.3rem] text-[0.78rem] font-semibold leading-none text-white ring-1 ring-white/20 backdrop-blur-sm tab:text-[1rem]">
+      <span className="line-clamp-3 break-words rounded-[0.75rem] bg-[#09121dcc] px-[0.9rem] py-[0.3rem] text-[max(12px,0.8rem)] font-semibold leading-snug text-white ring-1 ring-white/20 backdrop-blur-sm tab:text-[1.2rem]">
         {item.alt}
       </span>
     </span>
@@ -131,7 +131,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
                 <GalleryCard
                   key={item.src + item.alt}
                   item={item}
-                  className="h-[10.8rem] tab:h-[10.2rem] mob:h-[9.5rem]"
+                  className="h-[10.8rem] tab:h-[10.2rem] mob:h-auto mob:aspect-[1.45]"
                   showLabel
                 />
               ))}
@@ -141,7 +141,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
               <div className="sticky top-[2rem] grid gap-[1rem] tab:top-[1.6rem] tab:gap-[0.9rem] mob:static mob:order-1 mob:gap-[0.75rem]">
                 <GalleryCard
                   item={featured}
-                  className="h-[21rem] tab:h-[19rem] mob:h-[15rem]"
+                  className="h-[21rem] tab:h-[19rem] mob:h-auto mob:aspect-[1.6]"
                   showLabel
                 />
                 {secondary.length > 0 && (
@@ -150,7 +150,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
                       <GalleryCard
                         key={item.src + item.alt}
                         item={item}
-                        className="h-[10.8rem] tab:h-[10rem] mob:h-[8.2rem]"
+                        className="h-[10.8rem] tab:h-[10rem] mob:h-auto mob:aspect-[1.5]"
                         showLabel
                       />
                     ))}
@@ -164,7 +164,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
                 <GalleryCard
                   key={item.src + item.alt}
                   item={item}
-                  className="h-[10.8rem] tab:h-[10.2rem] mob:h-[9.5rem]"
+                  className="h-[10.8rem] tab:h-[10.2rem] mob:h-auto mob:aspect-[1.45]"
                   showLabel
                 />
               ))}

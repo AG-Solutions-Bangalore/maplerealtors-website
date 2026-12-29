@@ -6,7 +6,7 @@ export function Clients() {
     <section
       id="clients"
       data-reveal
-      className="relative border-t border-[#e2e7ee] bg-paper py-[2.8rem] tab:py-[3.6rem] mob:py-[3rem]"
+      className="relative border-t border-[#e2e7ee] bg-paper py-[4.4rem]"
     >
       <div className="mb-[1.2rem] px-[4.4rem] text-center tab:px-[5vw] mob:mb-[1rem]">
        

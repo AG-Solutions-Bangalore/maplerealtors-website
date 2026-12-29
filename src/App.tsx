@@ -1,27 +1,21 @@
+import { useMemo } from 'react'
+import { RouterProvider, type DataRouter } from 'react-router'
+import { createAppRouter, router as browserRouter } from '@/routes'
+import { Seo, SeoProvider } from '@/seo'
 
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
-import { SiteLayout } from './components/layouts/SiteLayout'
-import { Gallery } from './modules/gallery'
-import { DetailPanel, Home } from './modules/home'
+interface AppProps {
+  router?: DataRouter
+}
 
-export default function App() {
+function App({ router }: AppProps) {
+  const activeRouter = useMemo(() => router ?? browserRouter ?? createAppRouter(), [router])
+
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<SiteLayout />}>
-          <Route path="/" element={<Home />}>
-            <Route path="about" element={<DetailPanel type="about" />} />
-            <Route path="projects/:slug?" element={<DetailPanel type="gallery" />} />
-            <Route path="services/:slug?" element={<DetailPanel type="service" />} />
-            <Route path="team" element={<DetailPanel type="team" />} />
-            <Route path="video" element={<DetailPanel type="video" />} />
-            <Route path="contact" element={<DetailPanel type="contact" />} />
-            <Route path="share/:slug" element={<DetailPanel type="share" />} />
-          </Route>
-          <Route path="/gallery" element={<Gallery />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <SeoProvider>
+      <Seo router={activeRouter} />
+      <RouterProvider router={activeRouter} />
+    </SeoProvider>
   )
 }
+
+export default App
