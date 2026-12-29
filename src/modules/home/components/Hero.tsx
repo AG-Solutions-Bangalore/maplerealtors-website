@@ -7,7 +7,7 @@ export function Hero() {
     <section
       id="home"
       aria-label="Maple Realtors"
-      className="relative text-white min-h-[38.6rem] pt-[4.9rem] tab:isolate tab:overflow-hidden tab:min-h-[42rem] tab:pt-[7.6rem] tab:before:content-[''] tab:before:absolute tab:before:inset-0 tab:before:-z-[1] tab:before:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:before:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:min-h-[100dvh] mob:pt-[8.6rem] mob:pb-[70vw] mob:bg-[linear-gradient(155deg,#08101a,#19294a_55%,#32405c_84%)] mob:before:bg-[radial-gradient(ellipse_at_top_left,#030809da,transparent_80%)] mob:after:content-[''] mob:after:absolute mob:after:-bottom-[4vw] mob:after:-left-[10%] mob:after:w-[120%] mob:after:h-[8vw] mob:after:rounded-full mob:after:bg-paper"
+      className="relative text-white min-h-[57.6rem] pt-[4.9rem] tab:isolate tab:overflow-hidden tab:min-h-[48rem] tab:pt-[7.6rem] tab:before:content-[''] tab:before:absolute tab:before:inset-0 tab:before:-z-[1] tab:before:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:before:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:min-h-[100dvh] mob:pt-[8.6rem] mob:pb-[70vw] mob:bg-[linear-gradient(155deg,#08101a,#19294a_55%,#32405c_84%)] mob:before:bg-[radial-gradient(ellipse_at_top_left,#030809da,transparent_80%)] mob:after:content-[''] mob:after:absolute mob:after:-bottom-[4vw] mob:after:-left-[10%] mob:after:w-[120%] mob:after:h-[8vw] mob:after:rounded-full mob:after:bg-paper"
     >
       <div className="hero-art absolute top-0 right-0 w-full pointer-events-none [container-type:inline-size] tab:-z-[2] tab:w-[111.42rem] mob:top-auto mob:bottom-0 mob:w-[161%]">
         <img
@@ -16,7 +16,7 @@ export function Hero() {
           alt=""
           fetchPriority="high"
         />
-        <div className="trust-badge absolute top-[34.46%] left-[89.6%] -translate-x-1/2 -translate-y-1/2 flex items-center w-[13.7em] h-[6.2em] gap-[1.1em] pl-[1.5em] text-[max(8.6px,0.9765625cqw)] rounded-[1.2em] bg-[linear-gradient(90deg,#848ba3,#646776_40%,#383930)] shadow-[inset_0_0_0_0.09em_#ffffff59,0_0.3em_1em_#08102026] font-bold leading-[1.3em] mob:hidden">
+        <div className="trust-badge absolute top-[38.45%] left-[89.6%] -translate-x-1/2 -translate-y-1/2 flex items-center w-[13.7em] h-[6.2em] gap-[1.1em] pl-[1.5em] text-[max(8.6px,0.9765625cqw)] rounded-[1.2em] bg-[linear-gradient(90deg,#848ba3,#646776_40%,#383930)] shadow-[inset_0_0_0_0.09em_#ffffff59,0_0.3em_1em_#08102026] font-bold leading-[1.3em] mob:hidden">
           <span className="grid place-items-center w-[3.2em] h-[3.1em] rounded-full bg-[#f0f3f0d6] text-[#93bd28]">
             <UsersRound className="w-[2em] h-[2em]" aria-hidden="true" />
           </span>
@@ -28,7 +28,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="intro relative mt-[4.2rem] ml-[4.9rem] w-fit tab:mt-[3.8rem] tab:ml-[5vw] tab:w-[53%] mob:mt-[2.4rem] mob:mx-[5vw] mob:w-auto">
+      <div className="intro relative mt-[11.5rem] ml-[4.9rem] w-fit tab:mt-[3.8rem] tab:ml-[5vw] tab:w-[53%] mob:mt-[2.4rem] mob:mx-[5vw] mob:w-auto">
         <p className="flex gap-[0.6rem] items-center w-fit pt-[0.5rem] pr-[1.1rem] pb-[0.5rem] pl-[1rem] leading-[1.4rem] tracking-[-0.005em] font-semibold rounded-[2rem] bg-[#ffffff16] shadow-[inset_0_0_0_0.07rem_#ffffff40] before:content-[''] before:w-[0.65rem] before:h-[0.65rem] before:rounded-full before:bg-lime tab:text-[1.15rem] tab:py-[0.7rem] tab:px-[1.3rem]">
           {heroContent.eyebrow}
         </p>
@@ -58,7 +58,7 @@ export function Hero() {
       </div>
 
       <a
-        className="absolute left-[5.5rem] bottom-[2.75rem] flex items-center gap-[0.75rem] font-semibold text-[0.83rem] tracking-[0.018rem] hover:text-lime tab:hidden"
+        className="absolute left-[5.5rem] bottom-[6.2rem] flex items-center gap-[0.75rem] font-semibold text-[0.83rem] tracking-[0.018rem] hover:text-lime tab:hidden"
         href="#about"
       >
         <Mouse className="w-[1.6rem] h-[2rem] stroke-[1.25] animate-[scroll-hint_2.5s_ease-in-out_3]" aria-hidden="true" />

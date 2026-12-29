@@ -31,7 +31,7 @@ export function Projects() {
           A glimpse of our successful projects that<br className="tab:hidden" /> reflect our commitment to excellence.
         </p>
         <DetailLink
-          className="pill glass-border liquid-glass mt-[1.7rem] w-[11.2rem] tab:mt-[2rem] tab:text-[1.3rem] tab:h-[4.4rem] tab:w-fit tab:px-[2rem] tab:gap-[0.8rem] tab:absolute tab:right-0 tab:bottom-[0.4rem] mob:static"
+          className="pill glass-border liquid-glass mt-[1.7rem] w-[11.2rem] tab:mt-[2rem] tab:text-[1.3rem] tab:h-[4.4rem] tab:w-fit tab:px-[2rem] tab:gap-[0.8rem] tab:absolute tab:right-0 tab:bottom-[0.4rem] mob:relative"
           to={projectsContent.cta.to}
         >
           {projectsContent.cta.label} <ArrowRight />

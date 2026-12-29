@@ -20,7 +20,7 @@ export function Services() {
           From commercial spaces to industrial facilities<br className="tab:hidden" /> and premium lands, we offer tailored solutions<br className="tab:hidden" /> for your diverse real estate needs.
         </p>
         <DetailLink
-          className="pill glass-border liquid-glass mt-[1.16rem] w-[12.1rem] h-[2.9rem] font-extrabold text-[0.95rem] tracking-[-0.025rem] tab:mt-[2rem] tab:text-[1.3rem] tab:h-[4.4rem] tab:w-fit tab:px-[2rem] tab:gap-[0.8rem] tab:absolute tab:right-0 tab:bottom-[0.4rem] mob:static"
+          className="pill glass-border liquid-glass mt-[1.16rem] w-[12.1rem] h-[2.9rem] font-extrabold text-[0.95rem] tracking-[-0.025rem] tab:mt-[2rem] tab:text-[1.3rem] tab:h-[4.4rem] tab:w-fit tab:px-[2rem] tab:gap-[0.8rem] tab:absolute tab:right-0 tab:bottom-[0.4rem] mob:relative"
           to={servicesContent.cta.to}
         >
           {servicesContent.cta.label} <ArrowRight />
