@@ -36,7 +36,7 @@ function GalleryCard({
       src={item.src}
       alt={item.alt}
       loading="lazy"
-      className={`h-full w-full scale-[1.04] object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.09] ${item.imgClassName ?? ''}`}
+      className={`h-full w-full scale-[1.04] object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.08] ${item.imgClassName ?? ''}`}
     />
   )
 
@@ -53,7 +53,7 @@ function GalleryCard({
 
   return (
     <figure
-      className={`group relative w-full overflow-hidden rounded-[1.3rem] bg-[#0b1522] shadow-[0_0.5rem_1.5rem_#0006] ring-1 ring-inset ring-white/15 transition-[transform,box-shadow] duration-300 hover:-translate-y-[0.15rem] hover:ring-[#a9d23e]/60 mob:rounded-[1rem] ${className}`}
+      className={`group relative w-full overflow-hidden rounded-[1.3rem] bg-[#0b1522] shadow-[0_0.5rem_1.5rem_#0006] ring-1 ring-inset ring-white/15 transition-[transform,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-[0.15rem] hover:ring-[#a9d23e]/60 active:scale-[0.98] mob:rounded-[1rem] ${className}`}
     >
       {item.to ? (
         <Link to={item.to} aria-label={item.alt} className="block h-full w-full">

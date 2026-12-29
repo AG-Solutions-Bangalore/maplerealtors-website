@@ -95,6 +95,27 @@ export const whyUsContent = {
   image: { src: '/maple/model.png', alt: 'Architectural model of a commercial building' },
 }
 
+export const clients = [
+  { src: '/maple/clients/client1.png', alt: 'Redifice Developers' },
+  { src: '/maple/clients/client2.png', alt: 'Amway' },
+  { src: '/maple/clients/client3.png', alt: 'Starbucks' },
+  { src: '/maple/clients/client4.png', alt: 'Croma', bgClassName: 'bg-[#0E5F56]', paddingClassName: 'p-[0.55rem]' },
+  { src: '/maple/clients/client5.png', alt: 'Hotel Ginger — A Tata Enterprise', bgClassName: 'bg-[#EF3830]', paddingClassName: 'p-[0.55rem]' },
+  { src: '/maple/clients/client6.png', alt: 'Barista Coffee' },
+  { src: '/maple/clients/client7.png', alt: 'IndiQube' },
+  { src: '/maple/clients/client8.png', alt: 'HM Group' },
+  { src: '/maple/clients/client9.png', alt: 'Salarpuria Sattva' },
+  { src: '/maple/clients/client10.png', alt: 'Embassy' },
+  { src: '/maple/clients/client11.png', alt: 'Anritsu' },
+] as const
+
+export const clientsContent = {
+  label: 'Trusted Partners',
+  titlePrefix: 'Our',
+  titleAccent: 'Clients',
+  subtitle: 'Leading brands, developers and enterprises we’ve partnered with across Bengaluru.',
+}
+
 export const teamContent = {
   label: 'Our Team',
   title: 'Meet Our Experts',
