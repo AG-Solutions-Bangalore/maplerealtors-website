@@ -16,7 +16,6 @@ export default function App() {
             <Route path="team" element={<DetailPanel type="team" />} />
             <Route path="video" element={<DetailPanel type="video" />} />
             <Route path="contact" element={<DetailPanel type="contact" />} />
-            <Route path="privacy" element={<DetailPanel type="privacy" />} />
             <Route path="share/:slug" element={<DetailPanel type="share" />} />
           </Route>
           <Route path="/gallery" element={<Gallery />} />

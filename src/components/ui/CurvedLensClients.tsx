@@ -54,7 +54,6 @@ const wrap = (i: number, n: number) => (n > 0 ? ((i % n) + n) % n : 0)
 const offsetOf = (i: number, pos: number, n: number) => (n <= 0 ? 0 : wrap(i - pos + n / 2, n) - n / 2)
 const restFor = (pos: number, vel: number, max = 3) => Math.round(pos + Math.max(-max, Math.min(max, velocityClamp(vel))))
 const velocityClamp = (vel: number) => vel * 0.16
-const pad2 = (n: number) => (n < 10 ? `0${n}` : String(n))
 
 function springStep(pos: number, vel: number, target: number, dt: number, omega = 10): [number, number] {
   const a = (target - pos) * omega * omega - vel * 2 * omega

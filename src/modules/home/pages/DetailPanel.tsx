@@ -3,10 +3,10 @@ import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { usePanelEntrance } from '../../../components/motion'
 import { CountUp } from '../../../components/ui/CountUp'
-import { ContactDetails } from '../../../components/ui/ContactDetails'
+import { ContactForm } from '../../../components/ui/ContactForm'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { Dialog } from '../../../components/ui/Dialog'
-import { company, whatsApp } from '../../../constant/company'
+import { company } from '../../../constant/company'
 import { social } from '../../../constant/navigation'
 import { panelContent, projects, services, team } from '../data'
 import { copyText, getDetailPath, getShareUrl, wrapIndex } from '../functions'
@@ -44,7 +44,7 @@ function Share({ network }: { network: string }) {
   </>
 }
 
-type Detail = 'gallery' | 'service' | 'team' | 'video' | 'contact' | 'about' | 'privacy' | 'share'
+type Detail = 'gallery' | 'service' | 'team' | 'video' | 'contact' | 'about' | 'share'
 
 export function DetailPanel({ type }: { type: Detail }) {
   const { slug } = useParams()
@@ -146,23 +146,14 @@ export function DetailPanel({ type }: { type: Detail }) {
       </>}
 
       {type === 'contact' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">{panelContent.contact.title}</h2>
-        <p>{panelContent.contact.description}</p>
-        <ContactDetails variant="panel" />
-        <a className={panelPillClass} href={whatsApp} target="_blank" rel="noreferrer">{panelContent.contact.ctaLabel} <ArrowRight /></a>
-      </>}
-
-      {type === 'privacy' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">{panelContent.privacy.title}</h2>
-        <div className="space-y-[16px]">
-          {panelContent.privacy.paragraphs.map(text => <p key={text}>{text}</p>)}
-          <p>Questions about your information? Email <a className="text-[#cae688]" href={'mailto:' + company.email}>{company.email}</a>.</p>
-        </div>
+        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.2] max-w-[90%] mt-[4px] mb-[8px]">{panelContent.contact.title}</h2>
+        <p className="text-white/80">{panelContent.contact.description}</p>
+        <ContactForm />
       </>}
 
       {type === 'share' && network && <Share network={network} />}
 
-      {!['contact', 'share', 'privacy'].includes(type) &&
+      {!['contact', 'share'].includes(type) &&
         <DetailLink className={panelPillClass} to={panelContent.defaultCta.to}>{panelContent.defaultCta.label} <ArrowRight /></DetailLink>}
     </Dialog>
   )
