@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Heart } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter } from 'react-icons/fa6'
 import { company } from '../../constant/company'
@@ -23,7 +24,7 @@ export function Footer() {
     <footer id="contact" className="relative text-white [background:url(/maple/flourish-right.png)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.png)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
       <div className="grid grid-cols-[26.3rem_17.2rem_19.1rem_19.8rem_auto] pt-[2.1rem] pl-[4.3rem] min-h-[13.2rem] tab:py-[3.6rem] tab:px-[5vw] tab:grid-cols-[1.4fr_1fr_1fr_1.3fr] tab:gap-y-[2.4rem] tab:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
         <div className="mob:col-span-full">
-          <a href="#home">
+          <a href="/#home">
             <img className="w-[13.2rem] mt-[0.8rem] mix-blend-lighten tab:mt-0 tab:w-[14rem]" src="/maple/maple-footer.png" alt={company.name} />
           </a>
           <p className="mt-[0.7rem] ml-[0.2rem] font-bold tab:text-[1.1rem]">Building Better Tomorrow Together</p>
@@ -32,10 +33,13 @@ export function Footer() {
           <nav key={heading} aria-label={heading}>
             <h3 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] tab:text-[1.4rem] tab:leading-[2] mob:text-[1.55rem]">{heading}</h3>
             {links.slice(index * 4, index * 4 + 4).map(([name, id]) => (
-              <a key={id} href={'#' + id} className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">{name}</a>
+              <a key={id} href={'/#' + id} className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">{name}</a>
             ))}
             {index === 1 && (
-              <DetailLink to="/privacy" className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">Privacy Policy</DetailLink>
+              <>
+                <Link to="/gallery" className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">Gallery</Link>
+                <DetailLink to="/privacy" className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">Privacy Policy</DetailLink>
+              </>
             )}
           </nav>
         ))}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { company, whatsApp } from '../../constant/company'
 import { FaWhatsapp } from 'react-icons/fa6'
@@ -9,6 +10,9 @@ import { DetailLink } from '../ui/DetailLink'
 export function Header() {
   const [expanded, setExpanded] = useState(false)
   const [dropdown, setDropdown] = useState('')
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+  const sectionHref = (id: string) => (isHome ? '#' + id : '/#' + id)
   const header = useRef<HTMLElement>(null)
   const menu = useRef<HTMLButtonElement>(null)
   const close = () => { setExpanded(false); setDropdown('') }
@@ -40,7 +44,7 @@ export function Header() {
 
   return (
     <header ref={header} className="absolute inset-x-0 top-0 text-white z-[4] flex items-center pt-[1.6rem] pr-[3.7rem] pb-0 pl-[4.4rem] tab:justify-between tab:py-[1.6rem] tab:px-[4vw] tab:gap-[1.4rem] mob:py-[1.5rem] mob:px-[5vw] mob:gap-[1rem]">
-      <a href="#home" onClick={close}>
+      <a href={sectionHref('home')} onClick={close}>
         <img className="w-[11.2rem] mix-blend-lighten tab:w-[13.5rem] mob:w-[clamp(10rem,32vw,14rem)]" src="/maple/maple.png" alt={company.name} />
       </a>
       <button
@@ -65,7 +69,7 @@ export function Header() {
           return (
             <div className="group relative flex items-center gap-[0.2rem] text-[1rem] leading-[1.6rem] tracking-[-0.05em] font-bold tab:text-[1.5rem] tab:tracking-normal tab:flex-wrap" key={id}>
               <a
-                href={'#' + id}
+                href={sectionHref(id)}
                 onClick={close}
                 className="py-[0.65rem] px-0 group-first:text-[#b3da45] group-hover:text-[#b3da45] group-focus-within:text-[#b3da45] after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[0.1rem] after:h-[0.17rem] after:rounded-[2px] after:bg-[#b0d945] after:scale-x-0 after:origin-left after:transition-transform after:duration-[250ms] group-first:after:scale-x-100 group-hover:after:scale-x-100 group-focus-within:after:scale-x-100 tab:flex-1 tab:py-[1.5rem] tab:after:hidden"
               >

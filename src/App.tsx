@@ -1,6 +1,7 @@
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { SiteLayout } from './components/layouts/SiteLayout'
+import { Gallery } from './modules/gallery'
 import { DetailPanel, Home } from './modules/home'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
             <Route path="privacy" element={<DetailPanel type="privacy" />} />
             <Route path="share/:slug" element={<DetailPanel type="share" />} />
           </Route>
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

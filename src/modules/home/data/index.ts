@@ -86,7 +86,7 @@ export const servicesContent = {
 
 export const projectsContent = {
   label: 'Our Projects',
-  cta: { label: 'View All Projects', to: '/projects' },
+  cta: { label: 'View All Projects', to: '/gallery' },
 }
 
 export const whyUsContent = {
