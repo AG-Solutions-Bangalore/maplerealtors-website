@@ -16,9 +16,9 @@ export const leftGalleryColumn: readonly StickyGalleryItem[] = [
 
 export const centerGalleryColumn: readonly StickyGalleryItem[] = [
   { src: '/maple/villa-hero.jpg', alt: 'Architectural dusk showcase', imgClassName: 'object-[50%_42%]' },
-  { src: '/maple/commercial.png', alt: 'Commercial spaces', to: '/services/commercial', imgClassName: 'object-top' },
-  { src: '/maple/industrial.png', alt: 'Industrial facilities', to: '/services/industrial', imgClassName: 'object-top' },
-  { src: '/maple/lands.png', alt: 'Prime land parcels', to: '/services/lands', imgClassName: 'object-top' },
+  { src: '/maple/commercial.png', alt: 'Commercial spaces', to: '/services/commercial' },
+  { src: '/maple/industrial.png', alt: 'Industrial facilities', to: '/services/industrial' },
+  { src: '/maple/lands.png', alt: 'Prime land parcels', to: '/services/lands' },
 ]
 
 export const rightGalleryColumn: readonly StickyGalleryItem[] = [
