@@ -18,12 +18,13 @@ export function Hero() {
     <section id="home" aria-label={company.name} className="relative text-white overflow-hidden bg-[#09111d]">
       <ParallaxLayers
         layers={heroParallaxLayers}
-        className="relative isolate min-h-[57.6rem] pt-[4.9rem] tab:min-h-[48rem] tab:pt-[7.6rem] mob:min-h-[100dvh] mob:pt-[8.6rem] mob:pb-[70vw] mob:bg-[linear-gradient(155deg,#08101a,#19294a_55%,#32405c_84%)]"
+        mediaQuery="(min-width: 721px) and (prefers-reduced-motion: no-preference)"
+        className="relative isolate min-h-[57.6rem] pt-[4.9rem] tab:min-h-[48rem] tab:pt-[7.6rem] mob:min-h-[100dvh] mob:pt-[8.6rem] mob:pb-[70vw] mob:bg-[linear-gradient(105deg,#070e1b_0%,#0f1c32_52%,#1c2740_100%)]"
       >
         <div className="hero-art absolute inset-0 w-full pointer-events-none [container-type:inline-size] tab:-z-[2] mob:top-auto mob:bottom-0 mob:inset-x-auto mob:right-0 mob:w-[161%] mob:h-auto">
           <img
             data-parallax-layer="1"
-            className="w-full h-full object-cover object-center origin-bottom will-change-transform mob:h-auto mob:object-contain mob:[mask-image:linear-gradient(transparent,black_20%)]"
+            className="w-full h-full object-cover object-center origin-bottom will-change-transform mob:h-auto mob:object-contain mob:[mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.45)_14%,black_34%)]"
             src={heroContent.image}
             alt=""
             fetchPriority="high"
@@ -31,7 +32,7 @@ export function Hero() {
           <div
             data-parallax-layer="2"
             aria-hidden="true"
-            className="absolute inset-0 will-change-transform bg-[linear-gradient(90deg,#060b14b8_0%,#060b1466_36%,transparent_66%),linear-gradient(180deg,#060b1466_0%,transparent_26%,transparent_72%,#060b1455_100%)] tab:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:bg-[radial-gradient(ellipse_at_top_left,#030809da,transparent_80%)]"
+            className="absolute inset-0 will-change-transform bg-[linear-gradient(90deg,#060b14b8_0%,#060b1466_36%,transparent_66%),linear-gradient(180deg,#060b1466_0%,transparent_26%,transparent_72%,#060b1455_100%)] tab:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:hidden"
           />
           <div
             data-parallax-layer="4"

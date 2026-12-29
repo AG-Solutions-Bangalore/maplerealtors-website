@@ -25,6 +25,7 @@ type ParallaxLayersProps = {
   className?: string
   start?: string
   end?: string
+  mediaQuery?: string
 }
 
 export function ParallaxLayers({
@@ -33,12 +34,13 @@ export function ParallaxLayers({
   className,
   start = 'top top',
   end = 'bottom top',
+  mediaQuery = '(prefers-reduced-motion: no-preference)',
 }: ParallaxLayersProps) {
   const scope = useRef<HTMLDivElement>(null)
 
   useGSAP(() => {
     const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add(mediaQuery, () => {
       const container = scope.current
       if (!container) return
 
@@ -64,7 +66,7 @@ export function ParallaxLayers({
       })
     })
     return () => media.revert()
-  }, { scope, dependencies: [layers, start, end] })
+  }, { scope, dependencies: [layers, start, end, mediaQuery] })
 
   return (
     <div ref={scope} data-parallax-layers className={className}>
