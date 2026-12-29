@@ -1,8 +1,7 @@
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { SiteLayout } from './components/layouts/SiteLayout'
-import { Home } from './modules/home'
-import { DetailPanel } from './modules/home/DetailPanel'
+import { DetailPanel, Home } from './modules/home'
 
 export default function App() {
   return (

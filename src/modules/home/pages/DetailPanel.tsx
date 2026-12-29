@@ -1,37 +1,33 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { company, whatsApp } from '../../constant/company'
-import { social } from '../../constant/navigation'
-import { projects, services, team } from './data'
-import { ContactDetails } from '../../components/ui/ContactDetails'
-import { Dialog } from '../../components/ui/Dialog'
-import { DetailLink } from '../../components/ui/DetailLink'
-import { usePanelEntrance } from '../../components/motion'
+import { usePanelEntrance } from '../../../components/motion'
+import { ContactDetails } from '../../../components/ui/ContactDetails'
+import { DetailLink } from '../../../components/ui/DetailLink'
+import { Dialog } from '../../../components/ui/Dialog'
+import { company, whatsApp } from '../../../constant/company'
+import { social } from '../../../constant/navigation'
+import { panelContent, projects, services, team } from '../data'
+import { copyText, getDetailPath, getShareUrl, wrapIndex } from '../functions'
 
 function Share({ network }: { network: string }) {
   const url = new URL(import.meta.env.BASE_URL, location.origin).href
   const [message, setMessage] = useState('')
-  const shareUrl = network === 'Facebook' ? 'https://www.facebook.com/sharer/sharer.php?u='
-    : network === 'LinkedIn' ? 'https://www.linkedin.com/sharing/share-offsite/?url=' : undefined
+  const shareUrl = getShareUrl(network, url)
 
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(url)
-      setMessage('Link copied')
-    } catch {
-      setMessage('Select and copy the link above.')
-    }
+  async function handleCopy() {
+    const ok = await copyText(url)
+    setMessage(ok ? panelContent.share.copiedMessage : panelContent.share.fallbackMessage)
   }
 
   return <>
     <h2 id="panel-title">Share via {network}</h2>
-    <p>Share the Maple Realtors homepage or download the property showcase for your post.</p>
+    <p>{panelContent.share.description}</p>
     <input readOnly aria-label="Homepage URL" value={url} onFocus={e => e.target.select()} />
     <div className="panel-actions">
-      {shareUrl && <a className="pill glass-border liquid-glass" href={shareUrl + encodeURIComponent(url)} target="_blank" rel="noreferrer">Open {network}</a>}
-      <button className="pill glass-border liquid-glass" onClick={copy}>Copy link</button>
-      <a href="/maple/showcase.mp4" download="Maple-Realtors.mp4">Download video</a>
+      {shareUrl && <a className="pill glass-border liquid-glass" href={shareUrl} target="_blank" rel="noreferrer">Open {network}</a>}
+      <button className="pill glass-border liquid-glass" onClick={handleCopy}>Copy link</button>
+      <a href={panelContent.share.downloadHref} download={panelContent.share.downloadName}>{panelContent.share.downloadLabel}</a>
     </div>
     <span role="status">{message}</span>
   </>
@@ -50,12 +46,12 @@ export function DetailPanel({ type }: { type: Detail }) {
   if (index < 0 || (type === 'share' && !network)) return <Navigate to="/" replace />
 
   function select(i: number) {
-    const path = type === 'service' ? 'services' : 'projects'
-    navigate('/' + path + '/' + entries[i].image, { replace: true, state })
+    const targetType = type === 'service' ? 'service' : 'gallery'
+    navigate(getDetailPath(targetType, entries[i].image), { replace: true, state })
   }
 
   function move(direction: number) {
-    select((index + direction + projects.length) % projects.length)
+    select(wrapIndex(index, direction, projects.length))
   }
 
   return (
@@ -93,9 +89,8 @@ export function DetailPanel({ type }: { type: Detail }) {
       </>}
 
       {type === 'about' && <>
-        <h2 id="panel-title">Your Vision, Our Expertise</h2>
-        <p>For more than 15 years, Maple Realtors has helped clients find commercial spaces, industrial properties and land in Bengaluru.</p>
-        <p>Tell us what you need, your preferred location and your timeline. We’ll help you shortlist properties and arrange a site visit with our team.</p>
+        <h2 id="panel-title">{panelContent.about.title}</h2>
+        {panelContent.about.paragraphs.map(text => <p key={text}>{text}</p>)}
       </>}
 
       {type === 'team' && <>
@@ -109,28 +104,27 @@ export function DetailPanel({ type }: { type: Detail }) {
       </>}
 
       {type === 'video' && <>
-        <h2 id="panel-title">Property showcase</h2>
-        <video aria-label="Silent slideshow of six Maple Realtors projects" src="/maple/showcase.mp4" muted autoPlay controls playsInline />
+        <h2 id="panel-title">{panelContent.video.title}</h2>
+        <video aria-label={panelContent.video.ariaLabel} src={panelContent.video.src} muted autoPlay controls playsInline />
       </>}
 
       {type === 'contact' && <>
-        <h2 id="panel-title">Let’s Find Your Perfect Space</h2>
-        <p>Call, email or send us your preferred location, property type and budget.</p>
+        <h2 id="panel-title">{panelContent.contact.title}</h2>
+        <p>{panelContent.contact.description}</p>
         <ContactDetails />
-        <a className="pill glass-border liquid-glass" href={whatsApp} target="_blank" rel="noreferrer">Chat on WhatsApp <ArrowRight /></a>
+        <a className="pill glass-border liquid-glass" href={whatsApp} target="_blank" rel="noreferrer">{panelContent.contact.ctaLabel} <ArrowRight /></a>
       </>}
 
       {type === 'privacy' && <>
-        <h2 id="panel-title">Privacy Policy</h2>
-        <p>This page loads its fonts, images and video locally. It does not use analytics cookies or collect your details through a form.</p>
-        <p>If you choose to call, email or message us, your contact details and message go to Maple Realtors through the service you choose. External map and sharing services apply their own privacy policies.</p>
+        <h2 id="panel-title">{panelContent.privacy.title}</h2>
+        {panelContent.privacy.paragraphs.map(text => <p key={text}>{text}</p>)}
         <p>Questions about your information? Email <a href={'mailto:' + company.email}>{company.email}</a>.</p>
       </>}
 
       {type === 'share' && network && <Share network={network} />}
 
       {!['contact', 'share', 'privacy'].includes(type) &&
-        <DetailLink className="pill glass-border liquid-glass" to="/contact">Get in Touch <ArrowRight /></DetailLink>}
+        <DetailLink className="pill glass-border liquid-glass" to={panelContent.defaultCta.to}>{panelContent.defaultCta.label} <ArrowRight /></DetailLink>}
     </Dialog>
   )
 }

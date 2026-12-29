@@ -59,3 +59,82 @@ export const reviews = [
   { name: 'Sample review', role: 'Industrial property', quote: 'The team checked access for our delivery trucks before we visited. That saved us a second round of site visits.' },
   { name: 'Sample review', role: 'Land investment', quote: 'We compared three plots on the same day. Seeing the access roads and nearby development made the choice much easier.' },
 ]
+
+export const heroContent = {
+  image: '/maple/villa.png',
+  badge: { label: 'Trusted by', value: '500+', unit: 'Clients' },
+  eyebrow: 'Real Estate Redefined',
+  cta: { label: 'Explore Projects', href: '#projects' },
+  watch: { label: 'Watch Video', to: '/video' },
+  scrollLabel: 'Scroll Down',
+}
+
+export const aboutContent = {
+  label: 'About Maple Realtors',
+  title: 'Your Vision, Our Expertise',
+  image: { src: '/maple/offices.png', alt: 'Glass office towers' },
+  filmAriaLabel: 'Play property showcase',
+  experience: { value: '15+', unit: 'Years', detail: 'of Experience' },
+  cta: { label: 'Know More', to: '/about' },
+}
+
+export const servicesContent = {
+  label: 'Our Services',
+  cta: { label: 'Explore Services', to: '/services' },
+}
+
+export const projectsContent = {
+  label: 'Our Projects',
+  cta: { label: 'View All Projects', to: '/projects' },
+}
+
+export const whyUsContent = {
+  label: 'Why Choose Us',
+  title: 'Your Trusted Real Estate Partner',
+  image: { src: '/maple/model.png', alt: 'Architectural model of a commercial building' },
+}
+
+export const teamContent = {
+  label: 'Our Team',
+  title: 'Meet Our Experts',
+  cta: { label: 'Our Team', to: '/team' },
+  contactBanner: {
+    cta: { label: 'Contact Us', to: '/contact' },
+  },
+}
+
+export const panelContent = {
+  about: {
+    title: 'Your Vision, Our Expertise',
+    paragraphs: [
+      'For more than 15 years, Maple Realtors has helped clients find commercial spaces, industrial properties and land in Bengaluru.',
+      'Tell us what you need, your preferred location and your timeline. We’ll help you shortlist properties and arrange a site visit with our team.',
+    ],
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    paragraphs: [
+      'This page loads its fonts, images and video locally. It does not use analytics cookies or collect your details through a form.',
+      'If you choose to call, email or message us, your contact details and message go to Maple Realtors through the service you choose. External map and sharing services apply their own privacy policies.',
+    ],
+  },
+  video: {
+    title: 'Property showcase',
+    src: '/maple/showcase.mp4',
+    ariaLabel: 'Silent slideshow of six Maple Realtors projects',
+  },
+  contact: {
+    title: 'Let’s Find Your Perfect Space',
+    description: 'Call, email or send us your preferred location, property type and budget.',
+    ctaLabel: 'Chat on WhatsApp',
+  },
+  share: {
+    description: 'Share the Maple Realtors homepage or download the property showcase for your post.',
+    downloadHref: '/maple/showcase.mp4',
+    downloadName: 'Maple-Realtors.mp4',
+    downloadLabel: 'Download video',
+    copiedMessage: 'Link copied',
+    fallbackMessage: 'Select and copy the link above.',
+  },
+  defaultCta: { label: 'Get in Touch', to: '/contact' },
+}
