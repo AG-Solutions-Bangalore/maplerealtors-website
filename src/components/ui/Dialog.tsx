@@ -1,0 +1,59 @@
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { X } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router'
+import { usePanelEntrance } from '../motion'
+
+type DialogProps = {
+  children: ReactNode
+  name: string
+  onStep?: (direction: number) => void
+}
+
+export function Dialog({ children, name, onStep }: DialogProps) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const surface = usePanelEntrance(name)
+  const navigate = useNavigate()
+  const { state } = useLocation()
+
+  useLayoutEffect(() => {
+    const node = dialog.current!
+    node.showModal()
+    return () => node.close()
+  }, [])
+
+  useLayoutEffect(() => {
+    dialog.current?.scrollTo(0, 0)
+    dialog.current?.querySelector('button')?.focus({ preventScroll: true })
+  }, [name])
+
+  function close() {
+    if (state?.fromHome) navigate(-1)
+    else navigate('/', { replace: true })
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      data-lenis-prevent
+      aria-labelledby="panel-title"
+      className="w-[min(92vw,620px)] max-h-[90dvh] m-auto p-0 bg-[#0e1720] text-white rounded-[22px] shadow-[0_20px_80px_#0006] overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden backdrop:bg-[#030a14b8] backdrop:backdrop-blur-[6px]"
+      onCancel={close}
+      onClick={e => { if (e.target === e.currentTarget) close() }}
+      onKeyDown={e => {
+        if (e.key === 'ArrowRight') onStep?.(1)
+        if (e.key === 'ArrowLeft') onStep?.(-1)
+      }}
+    >
+      <div className="relative p-[clamp(20px,3vw,32px)] text-[clamp(14px,1vw,16px)] leading-[1.55]" ref={surface}>
+        <button
+          className="absolute top-[14px] right-[14px] bg-[#ffffff12] p-[10px] rounded-[14px] hover:bg-[#b1d83d] hover:text-ink"
+          aria-label="Close"
+          onClick={close}
+        >
+          <X />
+        </button>
+        {children}
+      </div>
+    </dialog>
+  )
+}
