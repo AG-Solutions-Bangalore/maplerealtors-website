@@ -3,76 +3,145 @@
 @import "@fontsource-variable/manrope";
 @import "lenis/dist/lenis.css";
 
-:root {
-  --ink: #070e12;
-  --paper: #f7f8fc;
-  --lime: #a9d23e;
-  --heading: 'Plus Jakarta Sans Variable', sans-serif;
-  font-family: 'Manrope Variable', sans-serif;
-  color: var(--ink);
-  background: #0e1720;
-  font-weight: 500;
-  font-synthesis: none;
+@custom-variant tab (@media (max-width: 999px));
+@custom-variant mob (@media (max-width: 720px));
+@custom-variant panel-sm (@media (max-width: 540px));
+@custom-variant xs (@media (max-width: 380px));
+
+@theme {
+  --color-ink: #070e12;
+  --color-paper: #f7f8fc;
+  --color-lime: #a9d23e;
+  --font-heading: 'Plus Jakarta Sans Variable', sans-serif;
+  --font-sans: 'Manrope Variable', sans-serif;
 }
 
-/* Ten layout pixels per rem at the 1024px reference width. */
-html {
-  font-size: min(0.9765625vw, 125%);
+@keyframes scroll-hint {
+  50% {
+    transform: translateY(0.3rem);
+    opacity: 0.6;
+  }
 }
 
-@media (max-width: 999px) {
+@layer base {
+  :root {
+    --ink: #070e12;
+    --paper: #f7f8fc;
+    --lime: #a9d23e;
+    --heading: 'Plus Jakarta Sans Variable', sans-serif;
+    font-family: 'Manrope Variable', sans-serif;
+    color: var(--ink);
+    background: #0e1720;
+    font-weight: 500;
+    font-synthesis: none;
+  }
+
+  /* Ten layout pixels per rem at the 1024px reference width. */
   html {
-    font-size: clamp(62.5%, 1.4vw, 75%);
+    font-size: min(0.9765625vw, 125%);
+  }
+
+  @media (max-width: 999px) {
+    html {
+      font-size: clamp(62.5%, 1.4vw, 75%);
+    }
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  video {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid #438bf5;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: #070e12;
+    background: #c5e95a;
+  }
+
+  h1,
+  h2,
+  h3,
+  strong {
+    font-family: var(--heading);
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
-
-html:has(dialog[open]) {
-  overflow: hidden;
-}
-
-button,
-a {
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-button,
-a,
-video {
-  touch-action: manipulation;
-}
-
-:focus-visible {
-  outline: 3px solid #438bf5;
-  outline-offset: 3px;
-}
-
-::selection {
-  color: #070e12;
-  background: #c5e95a;
-}
-
-h1,
-h2,
-h3,
-strong {
-  font-family: var(--heading);
-  font-weight: 800;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0s !important;
-    animation: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 
 @layer components {
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.8rem;
+    border-radius: 3rem;
+    padding: 0 1.5rem;
+    background: linear-gradient(90deg, #a6cc33, #b3d943 48%, #a5ce39);
+    box-shadow: 0 0.2rem 0.6rem #0810201f;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4rem;
+    letter-spacing: -0.017em;
+    white-space: nowrap;
+    transition: translate 0.24s, box-shadow 0.24s, filter 0.24s;
+  }
+
+  .pill svg {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    opacity: 0.74;
+    transition: transform 0.3s;
+  }
+
+  .pill:active {
+    scale: 0.98;
+  }
+
+  @media (hover: hover) {
+    .pill:hover {
+      translate: 0 -2px;
+      filter: brightness(1.07);
+    }
+
+    .pill:hover svg {
+      transform: translateX(0.18rem);
+    }
+  }
+
+  @media (max-width: 999px) {
+    .pill svg {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+  }
+
   .glass-border {
     position: relative;
     isolation: isolate;
@@ -113,7 +182,7 @@ strong {
       0 5px 14px rgb(0 0 0 / 0.22);
   }
 
-  .liquid-glass>* {
+  .liquid-glass > * {
     position: relative;
     z-index: 1;
   }

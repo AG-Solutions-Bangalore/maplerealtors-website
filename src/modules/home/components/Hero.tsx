@@ -4,26 +4,66 @@ import { heroContent } from '../data'
 
 export function Hero() {
   return (
-    <section id="home" className="hero" aria-label="Maple Realtors">
-      <div className="hero-art">
-        <img className="villa" src={heroContent.image} alt="" fetchPriority="high" />
-        <div className="trust-badge">
-          <span><UsersRound aria-hidden="true" /></span>
-          <p>{heroContent.badge.label}<br /><strong>{heroContent.badge.value}</strong> <small>{heroContent.badge.unit}</small></p>
+    <section
+      id="home"
+      aria-label="Maple Realtors"
+      className="relative text-white min-h-[38.6rem] pt-[4.9rem] tab:isolate tab:overflow-hidden tab:min-h-[42rem] tab:pt-[7.6rem] tab:before:content-[''] tab:before:absolute tab:before:inset-0 tab:before:-z-[1] tab:before:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:before:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:min-h-0 mob:pt-[6.8rem] mob:pb-[52vw] mob:bg-[linear-gradient(155deg,#08101a,#19294a_55%,#32405c_84%)] mob:before:bg-[radial-gradient(ellipse_at_top_left,#030809da,transparent_80%)] mob:after:content-[''] mob:after:absolute mob:after:-bottom-[4vw] mob:after:-left-[10%] mob:after:w-[120%] mob:after:h-[8vw] mob:after:rounded-full mob:after:bg-paper"
+    >
+      <div className="hero-art absolute top-0 right-0 w-full pointer-events-none [container-type:inline-size] tab:-z-[2] tab:w-[111.42rem] mob:top-auto mob:-bottom-[4vw] mob:w-[161%]">
+        <img
+          className="w-full mob:[mask-image:linear-gradient(transparent,black_20%)]"
+          src={heroContent.image}
+          alt=""
+          fetchPriority="high"
+        />
+        <div className="trust-badge absolute top-[34.46%] left-[89.6%] -translate-x-1/2 -translate-y-1/2 flex items-center w-[13.7em] h-[6.2em] gap-[1.1em] pl-[1.5em] text-[max(8.6px,0.9765625cqw)] rounded-[1.2em] bg-[linear-gradient(90deg,#848ba3,#646776_40%,#383930)] shadow-[inset_0_0_0_0.09em_#ffffff59,0_0.3em_1em_#08102026] font-bold leading-[1.3em] mob:left-[min(89.6%,calc(100%-7em))]">
+          <span className="grid place-items-center w-[3.2em] h-[3.1em] rounded-full bg-[#f0f3f0d6] text-[#93bd28]">
+            <UsersRound className="w-[2em] h-[2em]" aria-hidden="true" />
+          </span>
+          <p className="text-[0.9em]">
+            {heroContent.badge.label}<br />
+            <strong className="text-[1.78em] tracking-[-0.065em] leading-[1.31]">{heroContent.badge.value}</strong>{' '}
+            <small className="text-[0.81em] tracking-[-0.02em]">{heroContent.badge.unit}</small>
+          </p>
         </div>
       </div>
-      <div className="intro">
-        <p className="eyebrow">{heroContent.eyebrow}</p>
-        <h1>Building Better<br />Tomorrow <span>Together</span></h1>
-        <p className="headline-detail">Your Trusted Real Estate Partner for Commercial,<br className="desktop-break" /> Industrial and Land Investments.</p>
-        <div className="hero-actions">
-          <a href={heroContent.cta.href} className="pill glass-border liquid-glass">{heroContent.cta.label} <ArrowRight /></a>
-          <DetailLink className="watch" to={heroContent.watch.to}>
-            <span className="play"><Play /></span>{heroContent.watch.label}
+
+      <div className="intro relative mt-[4.2rem] ml-[4.9rem] w-fit tab:mt-[3.8rem] tab:ml-[5vw] tab:w-[53%] mob:mt-[2.4rem] mob:mx-[5vw] mob:w-auto">
+        <p className="flex gap-[0.6rem] items-center w-fit pt-[0.5rem] pr-[1.1rem] pb-[0.5rem] pl-[1rem] leading-[1.4rem] tracking-[-0.005em] font-semibold rounded-[2rem] bg-[#ffffff16] shadow-[inset_0_0_0_0.07rem_#ffffff40] before:content-[''] before:w-[0.65rem] before:h-[0.65rem] before:rounded-full before:bg-lime tab:text-[1.15rem] tab:py-[0.7rem] tab:px-[1.3rem]">
+          {heroContent.eyebrow}
+        </p>
+        <h1 className="mt-[0.75rem] text-[3.95rem] leading-[4.1rem] tracking-[0.018rem] text-[#fafafc] [text-shadow:0_0.2rem_0.4rem_#0004] first-line:tracking-[0.033rem] tab:text-[4.6vw] tab:leading-[1.12] tab:tracking-normal tab:my-[1.5rem] mob:text-[9vw] mob:leading-[1.12] mob:mt-[1.6rem] mob:mb-[1.2rem]">
+          Building Better<br />Tomorrow <span className="text-[#add940]">Together</span>
+        </h1>
+        <p className="mt-[0.95rem] ml-[0.1rem] text-[1.43rem] leading-[1.9rem] tracking-[0.012rem] tab:text-[1.5rem] tab:leading-[1.55] tab:m-0 tab:max-w-[34rem] mob:text-[clamp(1.4rem,3.7vw,1.8rem)] mob:max-w-[36em]">
+          Your Trusted Real Estate Partner for Commercial,<br className="tab:hidden" /> Industrial and Land Investments.
+        </p>
+        <div className="flex items-center gap-[1.5rem] mt-[1.5rem] tab:mt-[2rem] tab:gap-[1.6rem] mob:gap-[1.6rem] xs:gap-[1rem]">
+          <a
+            href={heroContent.cta.href}
+            className="pill glass-border liquid-glass w-[12.1rem] h-[3.05rem] font-extrabold text-[0.95rem] tracking-[-0.02em] tab:text-[1.3rem] tab:h-[4.4rem] tab:w-fit tab:px-[2rem] tab:gap-[0.8rem] mob:px-[1.5rem] xs:gap-[0.4rem] xs:px-[1.1rem] xs:text-[1.22rem]"
+          >
+            {heroContent.cta.label} <ArrowRight />
+          </a>
+          <DetailLink
+            className="group flex items-center gap-[0.75rem] font-extrabold hover:text-lime tab:text-[1.28rem] mob:gap-[0.65rem] xs:text-[1.2rem]"
+            to={heroContent.watch.to}
+          >
+            <span className="w-[3.2rem] aspect-square grid place-items-center rounded-full bg-[#090c0c80] shadow-[inset_0_0_0_0.12rem_#fffffff2] transition-[transform,background] duration-[250ms] group-hover:scale-[1.12] tab:w-[4.4rem] mob:w-[3.8rem]">
+              <Play className="w-[1.4rem] h-[1.4rem] ml-[0.2rem] fill-current tab:w-[1.8rem] tab:h-[1.8rem]" />
+            </span>
+            {heroContent.watch.label}
           </DetailLink>
         </div>
       </div>
-      <a className="scroll-link" href="#about"><Mouse aria-hidden="true" />{heroContent.scrollLabel}</a>
+
+      <a
+        className="absolute left-[5.5rem] bottom-[2.75rem] flex items-center gap-[0.75rem] font-semibold text-[0.83rem] tracking-[0.018rem] hover:text-lime tab:hidden"
+        href="#about"
+      >
+        <Mouse className="w-[1.6rem] h-[2rem] stroke-[1.25] animate-[scroll-hint_2.5s_ease-in-out_3]" aria-hidden="true" />
+        {heroContent.scrollLabel}
+      </a>
     </section>
   )
 }

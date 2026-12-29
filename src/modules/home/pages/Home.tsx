@@ -5,7 +5,6 @@ import { Projects } from '../components/Projects'
 import { Services } from '../components/Services'
 import { Team } from '../components/Team'
 import { WhyUs } from '../components/WhyUs'
-import '../home.css'
 
 export function Home() {
   return (

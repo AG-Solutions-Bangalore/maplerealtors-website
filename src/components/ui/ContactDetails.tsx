@@ -1,13 +1,22 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { company } from '../../constant/company'
 
-export function ContactDetails() {
+export function ContactDetails({ variant = 'panel' }: { variant?: 'footer' | 'panel' }) {
+  const isFooter = variant === 'footer'
+  const addressClass = isFooter ? 'not-italic -mt-[0.25rem] -ml-[0.1rem] tab:m-0' : 'not-italic mt-[16px]'
+  const linkClass = isFooter
+    ? 'flex gap-[0.9rem] items-center w-fit text-[0.86rem] font-semibold h-[2.2rem] hover:text-lime tab:text-[1.18rem] tab:h-auto tab:leading-[2.35] mob:text-[1.38rem] mob:leading-[2.7]'
+    : 'flex items-center w-fit min-h-[44px] gap-[12px] text-[#cae688]'
+  const iconClass = isFooter
+    ? 'w-[1.4rem] h-[1.4rem] text-[#97bd2f] stroke-[2.5] mob:w-[1.8rem] mob:h-[1.8rem]'
+    : 'w-[20px] text-lime'
+
   return (
-    <address>
-      <a href={'tel:' + company.phone.replaceAll(' ', '')}><Phone aria-hidden="true" />{company.phone}</a>
-      <a href={'mailto:' + company.email}><Mail aria-hidden="true" />{company.email}</a>
-      <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(company.location)} target="_blank" rel="noreferrer">
-        <MapPin aria-hidden="true" />{company.location}
+    <address className={addressClass}>
+      <a className={linkClass} href={'tel:' + company.phone.replaceAll(' ', '')}><Phone className={iconClass} aria-hidden="true" />{company.phone}</a>
+      <a className={linkClass} href={'mailto:' + company.email}><Mail className={iconClass} aria-hidden="true" />{company.email}</a>
+      <a className={linkClass} href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(company.location)} target="_blank" rel="noreferrer">
+        <MapPin className={iconClass} aria-hidden="true" />{company.location}
       </a>
     </address>
   )
