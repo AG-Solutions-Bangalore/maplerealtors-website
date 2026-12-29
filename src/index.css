@@ -1,1 +1,169 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/manrope";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --ink: #070e12;
+  --paper: #f7f8fc;
+  --lime: #a9d23e;
+  --heading: 'Plus Jakarta Sans Variable', sans-serif;
+  font-family: 'Manrope Variable', sans-serif;
+  color: var(--ink);
+  background: #0e1720;
+  font-weight: 500;
+  font-synthesis: none;
+}
+
+/* Ten layout pixels per rem at the 1024px reference width. */
+html {
+  font-size: min(0.9765625vw, 125%);
+}
+
+@media (max-width: 999px) {
+  html {
+    font-size: clamp(62.5%, 1.4vw, 75%);
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+button,
+a {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+video {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid #438bf5;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #070e12;
+  background: #c5e95a;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-family: var(--heading);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+@layer components {
+  .glass-border {
+    position: relative;
+    isolation: isolate;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 1px rgb(0 0 0 / 0.08);
+  }
+
+  .glass-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(160deg,
+        rgb(255 255 255 / 0.95) 0%,
+        rgb(255 255 255 / 0.5) 18%,
+        rgb(167 199 255 / 0.16) 40%,
+        rgb(255 255 255 / 0.08) 56%,
+        rgb(255 255 255 / 0.45) 78%,
+        rgb(0 0 0 / 0.18) 100%);
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .liquid-glass {
+    position: relative;
+    isolation: isolate;
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.6),
+      inset 0 -1px 2px rgb(0 0 0 / 0.25),
+      0 1px 1px rgb(0 0 0 / 0.2),
+      0 5px 14px rgb(0 0 0 / 0.22);
+  }
+
+  .liquid-glass>* {
+    position: relative;
+    z-index: 1;
+  }
+
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(155deg,
+        rgb(255 255 255 / 0.95) 0%,
+        rgb(255 255 255 / 0.55) 20%,
+        rgb(255 255 255 / 0.1) 46%,
+        rgb(255 255 255 / 0.38) 70%,
+        rgb(0 0 0 / 0.28) 100%);
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .liquid-glass::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: radial-gradient(130% 100% at 30% -10%,
+        rgb(255 255 255 / 0.5) 0%,
+        rgb(255 255 255 / 0.12) 38%,
+        transparent 62%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* Elements carrying both glass classes (e.g. the enquiry submit button)
+   get the combined Apple-style glass shadows, winning over button
+   shadow utilities by specificity. */
+@layer utilities {
+  .glass-border.liquid-glass {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 1px rgb(0 0 0 / 0.08),
+      inset 0 1px 1px rgb(255 255 255 / 0.6),
+      inset 0 -1px 2px rgb(0 0 0 / 0.25),
+      0 1px 1px rgb(0 0 0 / 0.2),
+      0 5px 14px rgb(0 0 0 / 0.22);
+  }
+}
