@@ -2,13 +2,20 @@ import { useEffect } from 'react'
 import { StickyScroll } from '../../../components/ui/StickyScroll'
 import { centerGalleryColumn, galleryContent, leftGalleryColumn, rightGalleryColumn } from '../data'
 
-export function Gallery() {
+export type GalleryProps = {
+  id?: string
+  embedded?: boolean
+}
+
+export function Gallery({ id, embedded = false }: GalleryProps) {
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+    if (!embedded) window.scrollTo(0, 0)
+  }, [embedded])
 
   return (
     <StickyScroll
+      id={id}
+      headingAs={embedded ? 'h2' : 'h1'}
       title={galleryContent.title}
       subtitle={galleryContent.subtitle}
       leftColumn={leftGalleryColumn}

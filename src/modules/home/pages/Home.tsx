@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { Gallery } from '../../gallery'
 import { About } from '../components/About'
 import { Hero } from '../components/Hero'
 import { Projects } from '../components/Projects'
@@ -15,6 +16,7 @@ export function Home() {
       <Projects />
       <WhyUs />
       <Team />
+      <Gallery id="gallery" embedded />
       <Outlet />
     </>
   )
