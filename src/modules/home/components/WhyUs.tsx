@@ -28,7 +28,7 @@ export function WhyUs() {
         </p>
         <FeatureList
           items={values}
-          className="flex mt-[1.6rem] [filter:drop-shadow(0_0.3rem_0.3rem_#08102011)] tab:grid tab:grid-cols-3 tab:col-span-full tab:gap-[1rem] tab:mt-[2rem] tab:p-0 tab:border-0 tab:w-full tab:h-auto mob:grid-cols-1 mob:gap-[1.4rem]"
+          className="flex mt-[1.6rem] [filter:drop-shadow(0_0.3rem_0.3rem_#08102011)] tab:grid tab:grid-cols-3 tab:col-span-full tab:gap-[1rem] tab:mt-[2rem] tab:p-0 tab:border-0 tab:w-full gap-3! tab:h-auto mob:grid-cols-1 mob:gap-[1.4rem]"
           itemClassName={(index) => `flex items-center bg-[#f9fafd] h-[4rem] gap-[0.6rem] px-[0.9rem] rounded-[1rem] shadow-[inset_0_0_0_0.06rem_#d8dee6b3] ${valueCardWidths[index]} tab:w-auto tab:h-auto tab:min-w-0 tab:m-0 tab:p-[1rem] tab:gap-[1rem] mob:gap-[1.6rem] mob:p-[1.4rem] mob:bg-white`}
           iconClassName="shrink-0 w-[2.3rem] h-[2.3rem] rounded-full bg-[#a5cd35] text-white p-[0.4rem] tab:w-[3.5rem] tab:h-[3.5rem] tab:p-[0.65rem]"
           titleClassName="block text-[0.9rem] leading-[1.2rem] tab:text-[1.25rem] tab:leading-[1.45] mob:text-[1.5rem]"
