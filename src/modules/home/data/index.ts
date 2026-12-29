@@ -62,7 +62,7 @@ export const reviews = [
 ]
 
 export const heroContent = {
-  image: '/maple/villa.png',
+  image: '/maple/villa-hero.jpg',
   badge: { label: 'Trusted by', value: '500+', unit: 'Clients' },
   eyebrow: 'Real Estate Redefined',
   cta: { label: 'Explore Projects', href: '#projects' },
