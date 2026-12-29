@@ -16,9 +16,11 @@ export function Home() {
       <Services />
       <Projects />
       <WhyUs />
-      <Clients />
+
       <Team />
+      <Clients />
       <Gallery id="gallery" embedded />
+
       <Outlet />
     </>
   )
