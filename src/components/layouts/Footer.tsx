@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Heart } from 'lucide-react'
+import { ExternalLink, Heart } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter } from 'react-icons/fa6'
 import { company } from '../../constant/company'
 import { links } from '../../constant/navigation'
@@ -7,7 +7,6 @@ import { ContactDetails } from '../ui/ContactDetails'
 import { CountUp } from '../ui/CountUp'
 import { Dither } from '../ui/Dither'
 import { TextRoll } from '../ui/TextRoll'
-import { WaitlistEnvelope } from '../ui/WaitlistEnvelope'
 
 const socialLinks = [
   { key: 'facebook', label: 'Facebook', href: company.social.facebook, Icon: FaFacebookF, bg: 'bg-[#4262a4]' },
@@ -23,10 +22,9 @@ const socialLinks = [
 ] as const
 
 export function Footer() {
-  async function handleSubscribe() {
-    // Wire this to your newsletter / CRM endpoint when ready.
-    await new Promise((resolve) => setTimeout(resolve, 900))
-  }
+  const mapQuery = encodeURIComponent(company.mapQuery)
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`
+  const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (
     <footer id="contact" className="dark relative isolate overflow-x-clip text-white [background:url(/maple/flourish-right.png)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.png)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
@@ -37,7 +35,7 @@ export function Footer() {
         style={{ top: '-13rem' }}
         interactive
       />
-      <div className="relative grid grid-cols-[20.5rem_11.5rem_11.5rem_15.5rem_1fr_auto] items-start gap-x-[1.6rem] pt-[2.1rem] pr-[3.5rem] pl-[4.3rem] pb-[0.6rem] min-h-[13.2rem] tab:py-[3.6rem] tab:px-[5vw] tab:grid-cols-[1.4fr_1fr_1fr_1.3fr] tab:gap-y-[2.4rem] tab:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
+      <div className="relative grid grid-cols-[19rem_10.5rem_10.5rem_14.5rem_1fr_auto] items-start gap-x-[1.5rem] pt-[2.1rem] pr-[3.5rem] pl-[4.3rem] pb-[0.8rem] min-h-[13.2rem] tab:py-[3.6rem] tab:px-[5vw] tab:grid-cols-[1.4fr_1fr_1fr_1.3fr] tab:gap-y-[2.4rem] tab:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
         <div className="mob:col-span-full">
           <a href="/#home">
             <img className="w-[13.2rem] mt-[0.8rem] mix-blend-lighten tab:mt-0 tab:w-[14rem]" src="/maple/maple-footer.png" alt={company.name} />
@@ -63,18 +61,24 @@ export function Footer() {
           <h3 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] tab:text-[1.4rem] tab:leading-[2] mob:text-[1.55rem]">Get In Touch</h3>
           <ContactDetails variant="footer" />
         </div>
-        <div className="relative flex justify-center -mt-[1rem] tab:col-span-full tab:mt-0">
-          <div className="relative h-[155px] w-[260px] overflow-visible tab:mx-auto tab:h-[165px] tab:w-[270px]">
-            <div className="absolute left-1/2 top-[-22px] w-[380px] -translate-x-1/2 origin-top scale-[0.54] tab:scale-[0.6]">
-              <WaitlistEnvelope
-                placeholder="Enter your email"
-                buttonLabel="Subscribe"
-                pendingLabel="Subscribing…"
-                successTitle="You’re subscribed."
-                successDescription={`Thanks for joining ${company.name} updates.`}
-                onSubmit={handleSubscribe}
-              />
-            </div>
+        <div className="relative flex justify-center tab:col-span-full">
+          <div className="relative h-[9.8rem] w-full max-w-[23rem] overflow-hidden rounded-[1.2rem] bg-[#131f2b] shadow-[0_0.5rem_1.5rem_#0006] ring-1 ring-inset ring-white/15 tab:h-[15rem] tab:max-w-[44rem] mob:h-[15.5rem] mob:max-w-none">
+            <iframe
+              src={mapEmbedUrl}
+              title={`${company.name} location on Google Maps`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="h-full w-full border-0 brightness-90 contrast-105 grayscale-[0.2] transition-[filter] duration-300 ease-[var(--ease-out)] hover:brightness-100 hover:grayscale-0"
+            />
+            <a
+              href={mapOpenUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="absolute bottom-[0.55rem] right-[0.55rem] inline-flex items-center gap-[0.35rem] rounded-full bg-[#0e1720]/90 px-[0.8rem] py-[0.32rem] text-[0.72rem] font-semibold leading-none text-white ring-1 ring-white/20 backdrop-blur-sm transition-[background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[#a9d23e] hover:text-ink tab:px-[1.1rem] tab:py-[0.45rem] tab:text-[1rem]"
+            >
+              Open in Maps <ExternalLink className="h-[0.95em] w-[0.95em]" aria-hidden="true" />
+            </a>
           </div>
         </div>
         <div className="relative z-10 flex gap-[1.15rem] pt-[0.2rem] tab:col-span-full tab:justify-center tab:gap-[2rem]">
