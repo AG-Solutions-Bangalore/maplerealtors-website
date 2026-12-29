@@ -9,7 +9,7 @@ export function About() {
     <section
       id="about"
       data-reveal
-      className="relative grid grid-cols-[42.8rem_33.8rem_1fr] min-h-[19.6rem] bg-[url(/maple/sky-wash.svg)] bg-[1.3rem_-0.4rem] bg-[length:17rem_15rem] bg-no-repeat before:content-[''] before:absolute before:right-0 before:top-[2rem] before:w-[6.71rem] before:h-[18.59rem] before:bg-[url(/maple/blueprint.png)] before:bg-center before:bg-cover before:mix-blend-darken before:opacity-[0.78] tab:py-[4.4rem] tab:px-[5vw] tab:gap-[2.8rem] tab:grid-cols-[0.96fr_1.04fr] tab:items-center tab:before:top-auto tab:before:bottom-0 tab:before:opacity-[0.4] mob:grid-cols-[minmax(0,1fr)] mob:pt-[3.2rem] mob:before:hidden"
+      className="relative grid grid-cols-[42.8rem_33.8rem_1fr] min-h-[19.6rem] bg-[url(/maple/sky-wash.svg)] bg-[1.3rem_-0.4rem] bg-[length:17rem_15rem] bg-no-repeat before:content-[''] before:absolute before:right-0 before:top-[2rem] before:w-[6.71rem] before:h-[18.59rem] before:bg-[url(/maple/blueprint.webp)] before:bg-center before:bg-cover before:mix-blend-darken before:opacity-[0.78] tab:py-[4.4rem] tab:px-[5vw] tab:gap-[2.8rem] tab:grid-cols-[0.96fr_1.04fr] tab:items-center tab:before:top-auto tab:before:bottom-0 tab:before:opacity-[0.4] mob:grid-cols-[minmax(0,1fr)] mob:pt-[3.2rem] mob:before:hidden"
     >
       <div className="relative w-[35.4rem] h-[19rem] mt-[0.6rem] ml-[4.6rem] tab:w-full tab:h-auto tab:aspect-[354/190] tab:m-0 mob:max-w-[46rem] mob:mx-auto">
         <img className="absolute -left-[3.11%] -top-[3.16%] w-[106.22%] max-w-none" src={aboutContent.image.src} alt={aboutContent.image.alt} />

@@ -28,7 +28,7 @@ export function Testimonials() {
         </blockquote>
         <div className="flex gap-[0.7rem] items-center mt-[1.1rem] tab:gap-[1rem]">
           {index === 0
-            ? <img className="w-[3.3rem] h-[3.2rem] rounded-full bg-[#121923] object-cover" src="/maple/rohit.png" alt="" />
+            ? <img className="w-[3.3rem] h-[3.2rem] rounded-full bg-[#121923] object-cover" src="/maple/rohit.webp" alt="" />
             : <span className="w-[3.3rem] h-[3.2rem] rounded-full bg-[#121923] text-lime font-extrabold text-center leading-[3.2rem]" aria-hidden="true">M</span>}
           <div>
             <strong className="block text-[0.9rem] leading-[1.3rem] tracking-[0.016rem] tab:text-[1.25rem] tab:leading-[1.6]">{review.name}</strong>

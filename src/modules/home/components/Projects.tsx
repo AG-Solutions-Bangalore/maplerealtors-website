@@ -57,7 +57,7 @@ export function Projects() {
               className={`group rounded-[0.6rem] overflow-hidden shadow-[0_0.3rem_0.6rem_#08102017] ${isSecondRow ? 'h-[7.5rem] tab:col-span-3 tab:aspect-[1.45]' : 'h-[7.9rem] tab:col-span-4 tab:aspect-[1.75]'} tab:h-auto ${mobSpan}`}
             >
               <img
-                src={'/maple/' + image + '.png'}
+                src={'/maple/' + image + '.webp'}
                 alt={name}
                 className={`h-full object-cover transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06] ${galleryImageWidths[i]} tab:w-full tab:h-full`}
               />

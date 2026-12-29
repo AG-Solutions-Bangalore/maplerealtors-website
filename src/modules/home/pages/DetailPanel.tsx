@@ -72,7 +72,7 @@ export function DetailPanel({ type }: { type: Detail }) {
       {type === 'gallery' && <>
         <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">Our projects</h2>
         <div ref={slide} aria-live="polite">
-          <img className="w-full aspect-video object-contain bg-[#070c11] rounded-[12px]" src={'/maple/' + projects[index].image + '.png'} alt={projects[index].name} />
+          <img className="w-full aspect-video object-contain bg-[#070c11] rounded-[12px]" src={'/maple/' + projects[index].image + '.webp'} alt={projects[index].name} />
           <p className="my-[12px] text-center">
             {projects[index].name} · <CountUp value={index + 1} duration={0.45} /> / <CountUp value={projects.length} duration={0.45} />
           </p>
@@ -93,7 +93,7 @@ export function DetailPanel({ type }: { type: Detail }) {
               onClick={() => select(i)}
               className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink aria-pressed:bg-[#b1d83d] aria-pressed:text-ink panel-sm:flex-[1_0_10%]"
             >
-              <img className="w-full aspect-[1.2] object-cover rounded-[5px] m-auto" src={'/maple/' + image + '.png'} alt="" />
+              <img className="w-full aspect-[1.2] object-cover rounded-[5px] m-auto" src={'/maple/' + image + '.webp'} alt="" />
             </button>
           ))}
           <button
@@ -114,7 +114,7 @@ export function DetailPanel({ type }: { type: Detail }) {
           ))}
         </div>
         <div ref={slide} className="flex items-center gap-[16px] mt-[16px] panel-sm:block" aria-live="polite">
-          <img className="w-[38%] rounded-[12px] panel-sm:w-full panel-sm:max-h-[180px] panel-sm:object-cover panel-sm:mb-[14px]" src={'/maple/' + services[index].image + '.png'} alt="" />
+          <img className="w-[38%] rounded-[12px] panel-sm:w-full panel-sm:max-h-[180px] panel-sm:object-cover panel-sm:mb-[14px]" src={'/maple/' + services[index].image + '.webp'} alt="" />
           <p>{services[index].detail}</p>
         </div>
       </>}

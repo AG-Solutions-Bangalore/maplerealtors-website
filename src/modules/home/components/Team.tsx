@@ -7,7 +7,7 @@ export function Team() {
     <section
       id="team"
       data-reveal
-      className="relative text-white grid grid-cols-[23.8rem_36.1rem_auto] pl-[4.2rem] min-h-[18.1rem] [background:url(/maple/ribbon.png)_left_bottom/27.8rem_4rem_no-repeat,url(/maple/team-backdrop.svg)_-1.6rem_-1.2rem/65.6rem_20.7rem_no-repeat,linear-gradient(90deg,#08111a,#080e16_35%,#101923_84%,transparent)_25.3rem_bottom/37rem_2rem_no-repeat] tab:py-[4.4rem] tab:px-[5vw] tab:gap-[2.8rem] tab:grid-cols-[1fr_1.5fr] tab:items-center tab:[background:url(/maple/ribbon.png)_left_20rem/33rem_auto_no-repeat,#09121d] mob:grid-cols-[minmax(0,1fr)] mob:pt-[3.8rem] mob:[background-position:left_20rem]"
+      className="relative text-white grid grid-cols-[23.8rem_36.1rem_auto] pl-[4.2rem] min-h-[18.1rem] [background:url(/maple/ribbon.webp)_left_bottom/27.8rem_4rem_no-repeat,url(/maple/team-backdrop.svg)_-1.6rem_-1.2rem/65.6rem_20.7rem_no-repeat,linear-gradient(90deg,#08111a,#080e16_35%,#101923_84%,transparent)_25.3rem_bottom/37rem_2rem_no-repeat] tab:py-[4.4rem] tab:px-[5vw] tab:gap-[2.8rem] tab:grid-cols-[1fr_1.5fr] tab:items-center tab:[background:url(/maple/ribbon.webp)_left_20rem/33rem_auto_no-repeat,#09121d] mob:grid-cols-[minmax(0,1fr)] mob:pt-[3.8rem] mob:[background-position:left_20rem]"
     >
       <div className="relative pt-[3rem] tab:p-0">
         <p className="text-[#c7e75a] text-[0.97rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.0625rem] tab:text-[1.2rem] tab:leading-[1.5] tab:tracking-[0.08em]">
@@ -46,7 +46,7 @@ export function Team() {
         ))}
       </div>
 
-      <div className="mt-[1.3rem] pt-[2rem] pl-[2.1rem] h-[16.1rem] rounded-l-[1.3rem] [background:linear-gradient(100deg,#7ea412_0%,#5c7b17ee_34%,#18272cb5_60%,transparent_84%),url(/maple/skyline.png)_right_center/auto_100%_no-repeat,#18272c] shadow-[0_0.6rem_1.8rem_#08102036] tab:col-span-full tab:mt-[1rem] tab:mx-0 tab:mb-0 tab:p-[3rem] tab:h-auto tab:rounded-[1.5rem] tab:[background:linear-gradient(100deg,#7ea412_0%,#4b6918e6_38%,#15212c9c_66%,transparent_88%),url(/maple/skyline.png)_right_center/auto_100%_no-repeat,#18272c] mob:[background:linear-gradient(95deg,#5a7814f2_0%,#203218dc_45%,#15212c9c_72%,transparent_94%),url(/maple/skyline.png)_right_-2rem_center/auto_100%_no-repeat,#18272c] mob:py-[2.5rem] mob:px-[2rem]">
+      <div className="mt-[1.3rem] pt-[2rem] pl-[2.1rem] h-[16.1rem] rounded-l-[1.3rem] [background:linear-gradient(100deg,#7ea412_0%,#5c7b17ee_34%,#18272cb5_60%,transparent_84%),url(/maple/skyline.webp)_right_center/auto_100%_no-repeat,#18272c] shadow-[0_0.6rem_1.8rem_#08102036] tab:col-span-full tab:mt-[1rem] tab:mx-0 tab:mb-0 tab:p-[3rem] tab:h-auto tab:rounded-[1.5rem] tab:[background:linear-gradient(100deg,#7ea412_0%,#4b6918e6_38%,#15212c9c_66%,transparent_88%),url(/maple/skyline.webp)_right_center/auto_100%_no-repeat,#18272c] mob:[background:linear-gradient(95deg,#5a7814f2_0%,#203218dc_45%,#15212c9c_72%,transparent_94%),url(/maple/skyline.webp)_right_-2rem_center/auto_100%_no-repeat,#18272c] mob:py-[2.5rem] mob:px-[2rem]">
         <h2 className="text-[1.85rem] leading-[2.1rem] tracking-[0.015rem] tab:text-[clamp(2.55rem,4vw,3.4rem)] tab:mt-0 tab:mb-[1.4rem] tab:leading-[1.16] tab:tracking-[-0.025em]">
           Let’s Find Your<br /> Perfect Space
         </h2>

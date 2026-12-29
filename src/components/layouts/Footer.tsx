@@ -27,7 +27,7 @@ export function Footer() {
   const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (
-    <footer id="contact" className="dark relative isolate overflow-x-clip text-white [background:url(/maple/flourish-right.png)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.png)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
+    <footer id="contact" className="dark relative isolate overflow-x-clip text-white [background:url(/maple/flourish-right.webp)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.webp)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
       <Dither
         pattern="horizon"
         colors="var(--lime)"
@@ -38,7 +38,7 @@ export function Footer() {
       <div className="relative grid grid-cols-[19rem_10.5rem_10.5rem_14.5rem_1fr_auto] items-start gap-x-[1.5rem] pt-[2.1rem] pr-[3.5rem] pl-[4.3rem] pb-[0.8rem] min-h-[13.2rem] tab:py-[3.6rem] tab:px-[5vw] tab:grid-cols-[1.4fr_1fr_1fr_1.3fr] tab:gap-y-[2.4rem] tab:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
         <div className="mob:col-span-full">
           <a href="/#home">
-            <img className="w-[13.2rem] mt-[0.8rem] mix-blend-lighten tab:mt-0 tab:w-[14rem]" src="/maple/maple-footer.png" alt={company.name} />
+            <img className="w-[13.2rem] mt-[0.8rem] mix-blend-lighten tab:mt-0 tab:w-[14rem]" src="/maple/maple-footer.webp" alt={company.name} />
           </a>
           <p className="mt-[0.7rem] ml-[0.2rem] font-bold tab:text-[1.1rem]">Building Better Tomorrow Together</p>
         </div>

@@ -45,7 +45,7 @@ export function Header() {
   return (
     <header ref={header} className="absolute inset-x-0 top-0 text-white z-[4] flex items-center pt-[1.6rem] pr-[3.7rem] pb-0 pl-[4.4rem] tab:justify-between tab:py-[1.6rem] tab:px-[4vw] tab:gap-[1.4rem] mob:py-[1.5rem] mob:px-[5vw] mob:gap-[1rem]">
       <a href={sectionHref('home')} onClick={close}>
-        <img className="w-[11.2rem] mix-blend-lighten tab:w-[13.5rem] mob:w-[clamp(10rem,32vw,14rem)]" src="/maple/maple.png" alt={company.name} />
+        <img className="w-[11.2rem] mix-blend-lighten tab:w-[13.5rem] mob:w-[clamp(10rem,32vw,14rem)]" src="/maple/maple.webp" alt={company.name} />
       </a>
       <button
         className="hidden tab:grid tab:place-items-center tab:order-3 tab:w-[4.4rem] tab:h-[4.4rem] tab:rounded-full tab:bg-[#ffffff14] mob:w-[3.8rem] mob:h-[3.8rem]"
