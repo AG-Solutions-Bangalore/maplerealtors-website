@@ -7,16 +7,16 @@ export function Hero() {
     <section
       id="home"
       aria-label="Maple Realtors"
-      className="relative text-white min-h-[38.6rem] pt-[4.9rem] tab:isolate tab:overflow-hidden tab:min-h-[42rem] tab:pt-[7.6rem] tab:before:content-[''] tab:before:absolute tab:before:inset-0 tab:before:-z-[1] tab:before:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:before:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:min-h-0 mob:pt-[6.8rem] mob:pb-[52vw] mob:bg-[linear-gradient(155deg,#08101a,#19294a_55%,#32405c_84%)] mob:before:bg-[radial-gradient(ellipse_at_top_left,#030809da,transparent_80%)] mob:after:content-[''] mob:after:absolute mob:after:-bottom-[4vw] mob:after:-left-[10%] mob:after:w-[120%] mob:after:h-[8vw] mob:after:rounded-full mob:after:bg-paper"
+      className="relative text-white min-h-[38.6rem] pt-[4.9rem] tab:isolate tab:overflow-hidden tab:min-h-[42rem] tab:pt-[7.6rem] tab:before:content-[''] tab:before:absolute tab:before:inset-0 tab:before:-z-[1] tab:before:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:before:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:min-h-[100dvh] mob:pt-[8.6rem] mob:pb-[70vw] mob:bg-[linear-gradient(155deg,#08101a,#19294a_55%,#32405c_84%)] mob:before:bg-[radial-gradient(ellipse_at_top_left,#030809da,transparent_80%)] mob:after:content-[''] mob:after:absolute mob:after:-bottom-[4vw] mob:after:-left-[10%] mob:after:w-[120%] mob:after:h-[8vw] mob:after:rounded-full mob:after:bg-paper"
     >
-      <div className="hero-art absolute top-0 right-0 w-full pointer-events-none [container-type:inline-size] tab:-z-[2] tab:w-[111.42rem] mob:top-auto mob:-bottom-[4vw] mob:w-[161%]">
+      <div className="hero-art absolute top-0 right-0 w-full pointer-events-none [container-type:inline-size] tab:-z-[2] tab:w-[111.42rem] mob:top-auto mob:bottom-0 mob:w-[161%]">
         <img
           className="w-full mob:[mask-image:linear-gradient(transparent,black_20%)]"
           src={heroContent.image}
           alt=""
           fetchPriority="high"
         />
-        <div className="trust-badge absolute top-[34.46%] left-[89.6%] -translate-x-1/2 -translate-y-1/2 flex items-center w-[13.7em] h-[6.2em] gap-[1.1em] pl-[1.5em] text-[max(8.6px,0.9765625cqw)] rounded-[1.2em] bg-[linear-gradient(90deg,#848ba3,#646776_40%,#383930)] shadow-[inset_0_0_0_0.09em_#ffffff59,0_0.3em_1em_#08102026] font-bold leading-[1.3em] mob:left-[min(89.6%,calc(100%-7em))]">
+        <div className="trust-badge absolute top-[34.46%] left-[89.6%] -translate-x-1/2 -translate-y-1/2 flex items-center w-[13.7em] h-[6.2em] gap-[1.1em] pl-[1.5em] text-[max(8.6px,0.9765625cqw)] rounded-[1.2em] bg-[linear-gradient(90deg,#848ba3,#646776_40%,#383930)] shadow-[inset_0_0_0_0.09em_#ffffff59,0_0.3em_1em_#08102026] font-bold leading-[1.3em] mob:hidden">
           <span className="grid place-items-center w-[3.2em] h-[3.1em] rounded-full bg-[#f0f3f0d6] text-[#93bd28]">
             <UsersRound className="w-[2em] h-[2em]" aria-hidden="true" />
           </span>
