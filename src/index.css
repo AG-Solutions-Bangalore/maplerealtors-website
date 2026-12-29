@@ -3,6 +3,7 @@
 @import "@fontsource-variable/manrope";
 @import "lenis/dist/lenis.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
 @custom-variant tab (@media (max-width: 999px));
 @custom-variant mob (@media (max-width: 720px));
 @custom-variant panel-sm (@media (max-width: 540px));

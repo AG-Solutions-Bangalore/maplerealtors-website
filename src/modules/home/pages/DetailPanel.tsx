@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { usePanelEntrance } from '../../../components/motion'
+import { CountUp } from '../../../components/ui/CountUp'
 import { ContactDetails } from '../../../components/ui/ContactDetails'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { Dialog } from '../../../components/ui/Dialog'
@@ -72,7 +73,9 @@ export function DetailPanel({ type }: { type: Detail }) {
         <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">Our projects</h2>
         <div ref={slide} aria-live="polite">
           <img className="w-full aspect-video object-contain bg-[#070c11] rounded-[12px]" src={'/maple/' + projects[index].image + '.png'} alt={projects[index].name} />
-          <p className="my-[12px] text-center">{projects[index].name} · {index + 1} / {projects.length}</p>
+          <p className="my-[12px] text-center">
+            {projects[index].name} · <CountUp value={index + 1} duration={0.45} /> / <CountUp value={projects.length} duration={0.45} />
+          </p>
         </div>
         <div className="flex items-center gap-[5px] panel-sm:flex-wrap panel-sm:justify-between">
           <button

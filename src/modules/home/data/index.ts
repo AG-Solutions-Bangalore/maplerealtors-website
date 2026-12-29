@@ -49,9 +49,9 @@ export const values = [
 ] as const
 
 export const metrics = [
-  [FaCity, '130+', 'Projects Completed'],
-  [FaUsers, '500+', 'Happy Clients'],
-  [FaTrophy, '200+', 'Years of Combined Experience'],
+  { icon: FaCity, value: 130, suffix: '+', label: 'Projects Completed' },
+  { icon: FaUsers, value: 500, suffix: '+', label: 'Happy Clients' },
+  { icon: FaTrophy, value: 200, suffix: '+', label: 'Years of Combined Experience' },
 ] as const
 
 export const reviews = [
@@ -63,7 +63,7 @@ export const reviews = [
 
 export const heroContent = {
   image: '/maple/villa-hero.jpg',
-  badge: { label: 'Trusted by', value: '500+', unit: 'Clients' },
+  badge: { label: 'Trusted by', value: 500, suffix: '+', unit: 'Clients' },
   eyebrow: 'Real Estate Redefined',
   cta: { label: 'Explore Projects', href: '#projects' },
   watch: { label: 'Watch Video', to: '/video' },
@@ -75,7 +75,7 @@ export const aboutContent = {
   title: 'Your Vision, Our Expertise',
   image: { src: '/maple/offices.png', alt: 'Glass office towers' },
   filmAriaLabel: 'Play property showcase',
-  experience: { value: '15+', unit: 'Years', detail: 'of Experience' },
+  experience: { value: 15, suffix: '+', unit: 'Years', detail: 'of Experience' },
   cta: { label: 'Know More', to: '/about' },
 }
 

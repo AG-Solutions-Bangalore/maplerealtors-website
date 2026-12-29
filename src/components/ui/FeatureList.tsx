@@ -1,6 +1,6 @@
-import type { ElementType } from 'react'
+import type { ElementType, ReactNode } from 'react'
 
-type Feature = readonly [icon: ElementType, title: string, detail: string]
+type Feature = readonly [icon: ElementType, title: ReactNode, detail: ReactNode]
 
 type FeatureListProps = {
   items: readonly Feature[]
@@ -27,7 +27,7 @@ export function FeatureList({
         const liClass = typeof itemClassName === 'function' ? itemClassName(index) : itemClassName
         const icon = <Icon className={iconClassName} aria-hidden="true" />
         return (
-          <li key={title} className={liClass}>
+          <li key={typeof title === 'string' ? title : index} className={liClass}>
             {iconWrapperClassName ? <span className={iconWrapperClassName}>{icon}</span> : icon}
             <div>
               <strong className={titleClassName}>{title}</strong>

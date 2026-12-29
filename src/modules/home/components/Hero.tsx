@@ -1,4 +1,5 @@
 import { ArrowRight, Mouse, Play, UsersRound } from 'lucide-react'
+import { CountUp } from '../../../components/ui/CountUp'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { ParallaxLayers, type ParallaxLayerConfig } from '../../../components/ui/ParallaxLayers'
 import { company } from '../../../constant/company'
@@ -42,7 +43,9 @@ export function Hero() {
               </span>
               <p className="text-[0.9em]">
                 {heroContent.badge.label}<br />
-                <strong className="text-[1.78em] tracking-[-0.065em] leading-[1.31]">{heroContent.badge.value}</strong>{' '}
+                <strong className="text-[1.78em] tracking-[-0.065em] leading-[1.31]">
+                  <CountUp value={heroContent.badge.value} suffix={heroContent.badge.suffix} duration={1.3} />
+                </strong>{' '}
                 <small className="text-[0.81em] tracking-[-0.02em]">{heroContent.badge.unit}</small>
               </p>
             </div>

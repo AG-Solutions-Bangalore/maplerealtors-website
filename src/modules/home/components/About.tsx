@@ -1,4 +1,5 @@
 import { ArrowRight, Play, ShieldCheck } from 'lucide-react'
+import { CountUp } from '../../../components/ui/CountUp'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { FeatureList } from '../../../components/ui/FeatureList'
 import { aboutContent, benefits } from '../data'
@@ -24,7 +25,9 @@ export function About() {
         <div className="flex items-center absolute right-[5.37%] bottom-[2.1%] w-[13.1rem] h-[4.9rem] pl-[1.5rem] bg-[#fdfdfb] rounded-[1.2rem] shadow-[0_0.4rem_1rem_#08102036] gap-[0.7rem] text-[0.95rem] font-extrabold leading-[1.2rem]">
           <ShieldCheck className="w-[2.8rem] h-[3.1rem] text-[#9dc62e] stroke-[2.3]" aria-hidden="true" />
           <p>
-            <strong className="text-[1.4rem] leading-[1.8rem]">{aboutContent.experience.value}</strong> {aboutContent.experience.unit}<br />
+            <strong className="text-[1.4rem] leading-[1.8rem]">
+              <CountUp value={aboutContent.experience.value} suffix={aboutContent.experience.suffix} duration={1.2} />
+            </strong> {aboutContent.experience.unit}<br />
             <span className="text-[0.87rem] font-medium">{aboutContent.experience.detail}</span>
           </p>
         </div>

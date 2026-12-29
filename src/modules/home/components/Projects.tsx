@@ -1,7 +1,14 @@
 import { ArrowRight } from 'lucide-react'
+import { CountUp } from '../../../components/ui/CountUp'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { FeatureList } from '../../../components/ui/FeatureList'
 import { metrics, projects, projectsContent } from '../data'
+
+const metricItems = metrics.map(({ icon, value, suffix, label }) => [
+  icon,
+  <CountUp key={label} value={value} suffix={suffix} duration={1.3} />,
+  label,
+] as const)
 
 const galleryImageWidths = [
   'w-[14.1rem]',
@@ -60,7 +67,7 @@ export function Projects() {
       </div>
 
       <FeatureList
-        items={metrics}
+        items={metricItems}
         className="w-[16.9rem] h-[18.1rem] mt-[1.05rem] pt-[1.9rem] pl-[1.9rem] text-white bg-[linear-gradient(90deg,#10151b,#11161c)] shadow-[inset_0_0_0_0.08rem_#ffffff36,0_0.4rem_1rem_#08102038] rounded-[1.5rem] tab:grid tab:grid-cols-3 tab:col-span-full tab:gap-[1rem] tab:m-0 tab:border-0 tab:w-full tab:h-auto tab:py-[1.8rem] tab:px-[1rem] mob:gap-[0.25rem] mob:py-[2.4rem] mob:px-[0.6rem]"
         itemClassName="flex h-[4.75rem] gap-[1.6rem] pl-[0.5rem] items-start tab:w-auto tab:h-auto tab:min-w-0 tab:m-0 tab:p-[0.6rem] tab:gap-[1rem] tab:items-center tab:justify-center mob:px-[0.2rem] mob:flex-col mob:text-center mob:justify-start"
         iconClassName="shrink-0 w-[3.2rem] h-[2.8rem] mt-[0.7rem] text-[#a1ca32] tab:w-[3.2rem] tab:h-[2.8rem] mob:m-0"
