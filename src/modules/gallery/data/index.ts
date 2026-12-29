@@ -25,5 +25,5 @@ export const rightGalleryColumn: readonly StickyGalleryItem[] = [
   { src: '/maple/atrium.png', alt: 'Glass atrium', to: '/projects/atrium' },
   { src: '/maple/corner-development.png', alt: 'Corner development', to: '/projects/corner-development' },
   { src: '/maple/office-complex.png', alt: 'Office complex', to: '/projects/office-complex' },
-  { src: '/maple/skyline.png', alt: 'Urban commercial skyline', imgClassName: 'object-right' },
+  { src: '/maple/skyline.png', alt: 'Urban commercial skyline' },
 ]

@@ -59,7 +59,7 @@ export function Projects() {
               <img
                 src={'/maple/' + image + '.png'}
                 alt={name}
-                className={`h-full transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06] ${galleryImageWidths[i]} tab:w-full tab:h-full tab:object-cover`}
+                className={`h-full object-cover transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06] ${galleryImageWidths[i]} tab:w-full tab:h-full`}
               />
             </DetailLink>
           )

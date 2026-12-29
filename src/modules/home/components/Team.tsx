@@ -35,7 +35,7 @@ export function Team() {
           >
             <img
               className="w-full transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06]"
-              src={'/maple/' + image + '.png'}
+              src={'/maple/' + image + '.webp'}
               alt=""
             />
             <figcaption className="absolute inset-x-0 bottom-0 pt-[2.1rem] pb-[1rem] pl-[1.2rem] text-[0.82rem] font-semibold leading-[1.1rem] bg-[linear-gradient(transparent,#0d121aab_32%,#05090ef0)] tab:static tab:py-[0.8rem] tab:pb-[1rem] tab:px-0 tab:text-center tab:text-[1.05rem] tab:leading-[1.4] mob:text-[clamp(0.93rem,2.55vw,1.25rem)]">
@@ -46,7 +46,7 @@ export function Team() {
         ))}
       </div>
 
-      <div className="mt-[1.3rem] pt-[2rem] pl-[2.1rem] h-[16.1rem] rounded-l-[1.3rem] [background:#314237_url(/maple/skyline.png)_center/cover] shadow-[0_0.6rem_1.8rem_#08102036] tab:col-span-full tab:mt-[1rem] tab:mx-0 tab:mb-0 tab:p-[3rem] tab:h-auto tab:rounded-[1.5rem] tab:bg-center mob:[background:linear-gradient(90deg,#203218dc,#15212c9c_54%,transparent_78%),url(/maple/skyline.png)_center_right_-4rem/cover] mob:py-[2.5rem] mob:px-[2rem]">
+      <div className="mt-[1.3rem] pt-[2rem] pl-[2.1rem] h-[16.1rem] rounded-l-[1.3rem] [background:linear-gradient(100deg,#7ea412_0%,#5c7b17ee_34%,#18272cb5_60%,transparent_84%),url(/maple/skyline.png)_right_center/auto_100%_no-repeat,#18272c] shadow-[0_0.6rem_1.8rem_#08102036] tab:col-span-full tab:mt-[1rem] tab:mx-0 tab:mb-0 tab:p-[3rem] tab:h-auto tab:rounded-[1.5rem] tab:[background:linear-gradient(100deg,#7ea412_0%,#4b6918e6_38%,#15212c9c_66%,transparent_88%),url(/maple/skyline.png)_right_center/auto_100%_no-repeat,#18272c] mob:[background:linear-gradient(95deg,#5a7814f2_0%,#203218dc_45%,#15212c9c_72%,transparent_94%),url(/maple/skyline.png)_right_-2rem_center/auto_100%_no-repeat,#18272c] mob:py-[2.5rem] mob:px-[2rem]">
         <h2 className="text-[1.85rem] leading-[2.1rem] tracking-[0.015rem] tab:text-[clamp(2.55rem,4vw,3.4rem)] tab:mt-0 tab:mb-[1.4rem] tab:leading-[1.16] tab:tracking-[-0.025em]">
           Let’s Find Your<br /> Perfect Space
         </h2>

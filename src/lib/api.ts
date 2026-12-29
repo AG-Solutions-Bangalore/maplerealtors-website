@@ -1,6 +1,7 @@
+// Post directly to the production CRM endpoint (no local proxy).
 export const CONTACT_API_URL =
   import.meta.env.VITE_CONTACT_API_URL ||
-  (import.meta.env.DEV ? '/crmapi/send-email.php' : 'http://maplerealtors.com/crmapi/send-email.php')
+  'http://maplerealtors.com/crmapi/send-email.php'
 
 export type ServiceTypeOption = {
   value: '1' | '2' | '3' | '4'

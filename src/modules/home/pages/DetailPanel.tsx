@@ -130,7 +130,7 @@ export function DetailPanel({ type }: { type: Detail }) {
         <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[90%] mt-[8px] mb-[20px]">Meet Our Experts</h2>
         {team.map(person => (
           <div className="flex items-center gap-[16px] mt-[16px]" key={person.name}>
-            <img className="w-[18%] rounded-[10px]" src={'/maple/' + person.image + '.png'} alt="" />
+            <img className="w-[18%] rounded-[10px]" src={'/maple/' + person.image + '.webp'} alt="" />
             <div>
               <strong>{person.name}</strong>
               <p className="text-[0.9em] text-[#cae688]">{person.role}</p>

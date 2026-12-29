@@ -11,12 +11,4 @@ export default defineConfig({
     tailwindcss(),
     babel({ presets: [reactCompilerPreset()] })
   ],
-  server: {
-    proxy: {
-      '/crmapi': {
-        target: 'http://maplerealtors.com',
-        changeOrigin: true,
-      },
-    },
-  },
 })

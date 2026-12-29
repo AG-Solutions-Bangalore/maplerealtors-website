@@ -142,7 +142,7 @@ export function CurvedLensClients({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [index, setIndex] = useState(0)
   const [noGL, setNoGL] = useState(false)
-  const api = useRef<{ go: (d: number) => void }>({ go: () => {} })
+  const api = useRef<{ go: (d: number) => void }>({ go: () => { } })
   const hovered = useRef(false)
   const focused = useRef(false)
   const resumeAt = useRef(0)
@@ -244,7 +244,7 @@ export function CurvedLensClients({
       dpr = Math.min(2, window.devicePixelRatio || 1)
       canvas.width = Math.round(W * dpr)
       canvas.height = Math.round(H * dpr)
-      ;[cw, ch] = cardSize(W, H)
+        ;[cw, ch] = cardSize(W, H)
       gap = Math.max(14, cw * 0.14)
       gl.viewport(0, 0, canvas.width, canvas.height)
       kick()
@@ -468,9 +468,9 @@ export function CurvedLensClients({
             {items.map((item) => (
               <div
                 key={item.src}
-                className={`grid h-[10.5rem] w-[15.5rem] shrink-0 place-items-center overflow-hidden rounded-[1.2rem] shadow-[0_0.4rem_1.2rem_#08102014] ring-1 ring-inset ring-black/[0.06] ${item.bgClassName ?? 'bg-white'} ${item.paddingClassName ?? 'p-[0.9rem]'}`}
+                className={`grid h-[10.5rem] border-none! w-[15.5rem] shrink-0 place-items-center overflow-hidden rounded-[1.2rem] shadow-[0_0.4rem_1.2rem_#08102014] ring-1 ring-inset ring-black/[0.06] ${item.bgClassName ?? 'bg-white'} ${item.paddingClassName ?? 'p-[0.9rem]'}`}
               >
-                <img src={item.src} alt={item.alt} className="h-full w-full object-contain" />
+                <img src={item.src} alt={item.alt} className="h-full border-none w-full object-contain" />
               </div>
             ))}
           </div>
