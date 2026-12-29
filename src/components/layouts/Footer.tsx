@@ -5,6 +5,7 @@ import { company } from '../../constant/company'
 import { links } from '../../constant/navigation'
 import { ContactDetails } from '../ui/ContactDetails'
 import { DetailLink } from '../ui/DetailLink'
+import { Dither } from '../ui/Dither'
 
 const socialLinks = [
   { key: 'facebook', label: 'Facebook', href: company.social.facebook, Icon: FaFacebookF, bg: 'bg-[#4262a4]' },
@@ -21,8 +22,14 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer id="contact" className="relative text-white [background:url(/maple/flourish-right.png)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.png)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
-      <div className="grid grid-cols-[26.3rem_17.2rem_19.1rem_19.8rem_auto] pt-[2.1rem] pl-[4.3rem] min-h-[13.2rem] tab:py-[3.6rem] tab:px-[5vw] tab:grid-cols-[1.4fr_1fr_1fr_1.3fr] tab:gap-y-[2.4rem] tab:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
+    <footer id="contact" className="relative isolate overflow-hidden text-white [background:url(/maple/flourish-right.png)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.png)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] tab:[background-position:right_bottom,left_bottom]">
+      <Dither
+        pattern="horizon"
+        colors="var(--lime)"
+        className="-z-10 opacity-40"
+        interactive
+      />
+      <div className="relative grid grid-cols-[26.3rem_17.2rem_19.1rem_19.8rem_auto] pt-[2.1rem] pl-[4.3rem] min-h-[13.2rem] tab:py-[3.6rem] tab:px-[5vw] tab:grid-cols-[1.4fr_1fr_1fr_1.3fr] tab:gap-y-[2.4rem] tab:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
         <div className="mob:col-span-full">
           <a href="/#home">
             <img className="w-[13.2rem] mt-[0.8rem] mix-blend-lighten tab:mt-0 tab:w-[14rem]" src="/maple/maple-footer.png" alt={company.name} />
@@ -62,7 +69,7 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="ml-[4rem] pr-[4.3rem] pl-[0.5rem] h-[3.8rem] border-t border-t-[#ffffff4f] flex items-center justify-between font-semibold tab:mx-[5vw] tab:px-0 tab:h-[6rem] mob:flex-col mob:justify-center mob:gap-[0.4rem] mob:h-[8rem]">
+      <div className="relative ml-[4rem] pr-[4.3rem] pl-[0.5rem] h-[3.8rem] border-t border-t-[#ffffff4f] flex items-center justify-between font-semibold tab:mx-[5vw] tab:px-0 tab:h-[6rem] mob:flex-col mob:justify-center mob:gap-[0.4rem] mob:h-[8rem]">
         <small className="text-[0.84rem] tracking-[-0.011rem] tab:text-[1.05rem]">© {new Date().getFullYear()} {company.name}. All Rights Reserved.</small>
         <small className="text-[0.78rem] tracking-normal tab:text-[1.05rem]">
           Designed with <Heart aria-label="love" className="inline w-[0.95em] h-[0.95em] align-[-0.12em] text-[#f34636] fill-current" /> for a better tomorrow
