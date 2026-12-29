@@ -112,13 +112,7 @@ export const panelContent = {
       'Tell us what you need, your preferred location and your timeline. We’ll help you shortlist properties and arrange a site visit with our team.',
     ],
   },
-  privacy: {
-    title: 'Privacy Policy',
-    paragraphs: [
-      'This page loads its fonts, images and video locally. It does not use analytics cookies or collect your details through a form.',
-      `If you choose to call, email or message us, your contact details and message go to ${company.name} through the service you choose. External map and sharing services apply their own privacy policies.`,
-    ],
-  },
+
   video: {
     title: 'Property showcase',
     src: '/maple/showcase.mp4',

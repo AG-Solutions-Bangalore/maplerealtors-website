@@ -6,6 +6,7 @@ import { links } from '../../constant/navigation'
 import { ContactDetails } from '../ui/ContactDetails'
 import { DetailLink } from '../ui/DetailLink'
 import { Dither } from '../ui/Dither'
+import { TextRoll } from '../ui/TextRoll'
 
 const socialLinks = [
   { key: 'facebook', label: 'Facebook', href: company.social.facebook, Icon: FaFacebookF, bg: 'bg-[#4262a4]' },
@@ -40,12 +41,16 @@ export function Footer() {
           <nav key={heading} aria-label={heading}>
             <h3 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] tab:text-[1.4rem] tab:leading-[2] mob:text-[1.55rem]">{heading}</h3>
             {links.slice(index * 4, index * 4 + 4).map(([name, id]) => (
-              <a key={id} href={'/#' + id} className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">{name}</a>
+              <a key={id} href={'/#' + id} className="group block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">
+                <TextRoll text={name} />
+              </a>
             ))}
             {index === 1 && (
               <>
-                <Link to="/gallery" className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">Gallery</Link>
-                <DetailLink to="/privacy" className="block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">Privacy Policy</DetailLink>
+                <Link to="/gallery" className="group block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime tab:text-[1.18rem] tab:leading-[2.35] tab:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">
+                  <TextRoll text="Gallery" />
+                </Link>
+
               </>
             )}
           </nav>
