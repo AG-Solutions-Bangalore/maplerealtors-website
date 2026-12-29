@@ -55,7 +55,7 @@ export function Hero() {
 
         <div
           data-parallax-layer="3"
-          className="intro relative z-[2] mt-[11.5rem] ml-[4.9rem] w-fit will-change-transform tab:mt-[3.8rem] tab:ml-[5vw] tab:w-[53%] mob:mt-[2.4rem] mob:mx-[5vw] mob:w-auto"
+          className="intro relative z-[2] mt-[11.5rem] ml-[4.9rem] w-fit will-change-transform tab:mt-[3.8rem] tab:ml-[5vw] tab:w-[53%] mob:static mob:will-change-auto mob:mt-[2.4rem] mob:mx-[5vw] mob:w-auto"
         >
           <p className="flex gap-[0.6rem] items-center w-fit pt-[0.5rem] pr-[1.1rem] pb-[0.5rem] pl-[1rem] leading-[1.4rem] tracking-[-0.005em] font-semibold rounded-[2rem] bg-[#ffffff16] shadow-[inset_0_0_0_0.07rem_#ffffff40] before:content-[''] before:w-[0.65rem] before:h-[0.65rem] before:rounded-full before:bg-lime tab:text-[1.15rem] tab:py-[0.7rem] tab:px-[1.3rem]">
             {heroContent.eyebrow}
@@ -66,7 +66,7 @@ export function Hero() {
           <p className="mt-[0.95rem] ml-[0.1rem] text-[1.43rem] leading-[1.9rem] tracking-[0.012rem] tab:text-[1.5rem] tab:leading-[1.55] tab:m-0 tab:max-w-[34rem] mob:text-[clamp(1.4rem,3.7vw,1.8rem)] mob:max-w-[36em]">
             Your Trusted Real Estate Partner for Commercial,<br className="tab:hidden" /> Industrial and Land Investments.
           </p>
-          <div className="flex items-center gap-[1.5rem] mt-[1.5rem] tab:mt-[2rem] tab:gap-[1.6rem] mob:gap-[1.6rem] xs:gap-[1rem]">
+          <div className="flex items-center gap-[1.5rem] mt-[1.5rem] tab:mt-[2rem] tab:gap-[1.6rem] mob:absolute mob:inset-x-[5vw] mob:bottom-[2.4rem] mob:z-[4] mob:mt-0 mob:justify-center mob:gap-[1.6rem] xs:gap-[1rem]">
             <a
               href={heroContent.cta.href}
               className="pill glass-border liquid-glass w-[12.1rem] h-[3.05rem] font-extrabold text-[0.95rem] tracking-[-0.02em] tab:text-[1.3rem] tab:h-[4.4rem] tab:w-fit tab:px-[2rem] tab:gap-[0.8rem] mob:px-[1.5rem] xs:gap-[0.4rem] xs:px-[1.1rem] xs:text-[1.22rem]"
@@ -74,7 +74,7 @@ export function Hero() {
               {heroContent.cta.label} <ArrowRight />
             </a>
             <DetailLink
-              className="group flex items-center gap-[0.75rem] font-extrabold hover:text-lime tab:text-[1.28rem] mob:gap-[0.65rem] xs:text-[1.2rem]"
+              className="group flex items-center gap-[0.75rem] font-extrabold hover:text-lime tab:text-[1.28rem] mob:gap-[0.65rem] mob:[text-shadow:0_1px_8px_rgba(0,0,0,0.85)] xs:text-[1.2rem]"
               to={heroContent.watch.to}
             >
               <span className="w-[3.2rem] aspect-square grid place-items-center rounded-full bg-[#090c0c80] shadow-[inset_0_0_0_0.12rem_#fffffff2] transition-[transform,background] duration-[250ms] group-hover:scale-[1.12] tab:w-[4.4rem] mob:w-[3.8rem]">
@@ -98,7 +98,7 @@ export function Hero() {
           aria-hidden="true"
           viewBox="0 0 2048 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-x-0 -bottom-px z-[3] block h-[5rem] w-full text-paper mob:h-[9vw]"
+          className="pointer-events-none absolute inset-x-0 -bottom-px z-[3] block h-[5rem] w-full text-paper mob:hidden"
         >
           <path
             d="M0 100 C256 84 512 34 768 34 C1024 34 1279 89 1535 89 C1791 89 1919 45 2048 6 L2048 101 L0 101 Z"
