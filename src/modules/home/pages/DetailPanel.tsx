@@ -1,13 +1,10 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { usePanelEntrance } from '../../../components/motion'
 import { CountUp } from '../../../components/ui/CountUp'
-import { telHref } from '../../../components/ui/ContactDetails'
-import { ContactForm } from '../../../components/ui/ContactForm'
-import { DetailLink } from '../../../components/ui/DetailLink'
 import { Dialog } from '../../../components/ui/Dialog'
-import { company, whatsApp } from '../../../constant/company'
+import { company } from '../../../constant/company'
 import { original } from '../data/catalog'
 import { aboutDetails, aboutExperience, aboutPoints, principles, serviceIntro, valuesIntro, valuesSummary } from '../data/content'
 import { social } from '../../../constant/navigation'
@@ -46,7 +43,7 @@ function Share({ network }: { network: string }) {
   </>
 }
 
-type Detail = 'gallery' | 'service' | 'team' | 'contact' | 'about' | 'share'
+type Detail = 'gallery' | 'service' | 'team' | 'about' | 'share'
 
 export function DetailPanel({ type }: { type: Detail }) {
   const { slug } = useParams()
@@ -169,22 +166,10 @@ export function DetailPanel({ type }: { type: Detail }) {
         ))}
       </>}
 
-      {type === 'contact' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.2] max-w-[calc(100%-46px)] mt-[4px] mb-[8px]">{panelContent.contact.title}</h2>
-        <p className="text-white/80">{panelContent.contact.description}</p>
-        <div className="my-[10px] flex flex-col gap-[2px] text-lime">
-          <a className="inline-flex min-h-[36px] w-fit items-center" href={telHref(company.officePhone)}>Office Telephone · {company.officePhone}</a>
-          <a className="inline-flex min-h-[36px] w-fit items-center" href={telHref(company.phone)}>Mobile · {company.phone}</a>
-          <a className="inline-flex min-h-[36px] w-fit items-center" href={'mailto:' + company.email}>{company.email}</a>
-          <a className="inline-flex min-h-[36px] w-fit items-center" href={whatsApp} target="_blank" rel="noopener noreferrer">{panelContent.contact.ctaLabel}</a>
-        </div>
-        <ContactForm />
-      </>}
-
       {type === 'share' && network && <Share network={network} />}
 
-      {!['contact', 'share'].includes(type) &&
-        <DetailLink className={panelPillClass} to={panelContent.defaultCta.to}>{panelContent.defaultCta.label} <ArrowRight /></DetailLink>}
+      {type !== 'share' &&
+        <Link className={panelPillClass} to={panelContent.defaultCta.to} replace>{panelContent.defaultCta.label} <ArrowRight /></Link>}
     </Dialog>
   )
 }

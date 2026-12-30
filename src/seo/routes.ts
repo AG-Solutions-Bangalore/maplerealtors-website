@@ -11,7 +11,7 @@ export const SEO_ROUTES = {
 } as const
 
 export const PRERENDER_ROUTES = [
-  ...Object.values(SEO_ROUTES),
+  ...Object.values(SEO_ROUTES).filter((route) => route !== SEO_ROUTES.contact),
   ...services.map(({ slug }) => '/services/' + slug),
   ...projects.map(({ slug }) => '/projects/' + slug),
 ]
