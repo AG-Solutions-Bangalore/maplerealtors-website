@@ -20,26 +20,23 @@ export function Hero() {
   const { slides } = heroContent
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const [focused, setFocused] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
   const [announcement, setAnnouncement] = useState('')
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setReducedMotion(mq.matches)
+    const sync = () => setPaused(mq.matches)
     sync()
     mq.addEventListener('change', sync)
     return () => mq.removeEventListener('change', sync)
   }, [])
 
   useEffect(() => {
-    if (paused || hovered || focused || reducedMotion || slides.length < 2) return
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % slides.length)
+    if (paused || slides.length < 2) return
+    const timer = window.setTimeout(() => {
+      setActive((active + 1) % slides.length)
     }, SLIDE_INTERVAL_MS)
-    return () => window.clearInterval(timer)
-  }, [paused, hovered, focused, reducedMotion, slides.length])
+    return () => window.clearTimeout(timer)
+  }, [active, paused, slides.length])
 
   function goToSlide(index: number) {
     const next = (index + slides.length) % slides.length
@@ -55,8 +52,6 @@ export function Hero() {
       id="home"
       aria-roledescription="carousel"
       aria-label={company.name}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
       className="relative text-white overflow-hidden bg-[#09111d]"
     >
       <ParallaxLayers
@@ -81,7 +76,7 @@ export function Hero() {
                   className={`absolute inset-0 transition-opacity duration-[900ms] ease-[var(--ease-out)] ${isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0'}`}
                 >
                   <img
-                    className={`w-full h-full object-cover object-center ${slide.brighten ? 'brightness-[2.1] contrast-[1.06]' : ''} ${isActive && !reducedMotion ? 'animate-[hero-kenburns_7s_ease-out_forwards]' : ''}`}
+                    className={`w-full h-full object-cover object-center ${slide.brighten ? 'brightness-[2.1] contrast-[1.06]' : ''} ${isActive && !paused ? 'animate-[hero-kenburns_7s_ease-out_forwards]' : ''}`}
                     src={slide.image}
                     width={slide.width}
                     height={slide.height}
@@ -123,7 +118,7 @@ export function Hero() {
 
         <div
           data-parallax-layer="3"
-          className="intro relative z-[3] mt-[11rem] ml-[4.9rem] w-fit max-w-[44rem] will-change-transform tab:mt-[3.8rem] tab:ml-[5vw] tab:w-[56%] mob:static mob:will-change-auto mob:mt-[clamp(1rem,3svh,3rem)] mob:mx-[5vw] mob:w-auto mob:max-w-none"
+          className="intro relative z-[3] mt-[11rem] ml-[4.9rem] w-fit max-w-[44rem] will-change-transform tab:mt-[3.8rem] tab:ml-[5vw] tab:w-[56%] tab:max-w-none mob:static mob:will-change-auto mob:mt-[clamp(1rem,3svh,3rem)] mob:mx-[5vw] mob:w-auto"
         >
           <p className="flex gap-[0.6rem] items-center w-fit pt-[0.5rem] pr-[1.1rem] pb-[0.5rem] pl-[1rem] leading-[1.4rem] tracking-[-0.005em] font-semibold rounded-[2rem] bg-[#ffffff16] shadow-[inset_0_0_0_0.07rem_#ffffff40] before:content-[''] before:w-[0.65rem] before:h-[0.65rem] before:rounded-full before:bg-lime tab:text-[1.15rem] tab:py-[0.7rem] tab:px-[1.3rem]">
             {heroContent.eyebrow}
@@ -156,13 +151,7 @@ export function Hero() {
             </DetailLink>
           </div>
 
-          <div
-            onFocusCapture={() => setFocused(true)}
-            onBlurCapture={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
-            }}
-            className="mt-[2rem] flex w-fit items-center gap-[0.4rem] rounded-full border border-white/20 bg-[#081322]/70 px-[0.55rem] py-[0.3rem] backdrop-blur-md mob:mt-[1.2rem] mob:mb-[0.4rem]"
-          >
+          <div className="mt-[2rem] flex w-fit items-center gap-[0.4rem] rounded-full border border-white/20 bg-[#081322]/70 px-[0.55rem] py-[0.3rem] backdrop-blur-md mob:hidden">
             <button
               type="button"
               onClick={() => goToSlide(active - 1)}
@@ -202,7 +191,7 @@ export function Hero() {
             <span aria-hidden="true" className="mx-[0.15rem] h-[14px] w-px bg-white/20" />
             <button
               type="button"
-              onClick={() => setPaused((p) => !p)}
+              onClick={() => setPaused((wasPaused) => !wasPaused)}
               aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
               aria-pressed={paused}
               className="grid min-h-[28px] min-w-[28px] place-items-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-lime"

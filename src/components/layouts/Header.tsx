@@ -10,7 +10,7 @@ export function Header() {
   const [stuck, setStuck] = useState(false)
   const { pathname } = useLocation()
   const isHome = pathname === '/'
-  const sectionHref = (id: string) => (isHome ? '#' + id : '/#' + id)
+  const sectionHref = (id: string) => (isHome || id === 'contact' ? '#' + id : '/#' + id)
   const header = useRef<HTMLElement>(null)
   const menu = useRef<HTMLButtonElement>(null)
   const close = () => setExpanded(false)

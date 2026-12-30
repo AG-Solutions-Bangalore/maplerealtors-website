@@ -37,7 +37,7 @@ export function Footer() {
           <nav key={heading} aria-label={heading}>
             <h2 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">{heading}</h2>
             {links.slice(index * 4, index * 4 + 4).map(([name, id]) => (
-              <a key={id} href={'/#' + id} className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
+              <a key={id} href={id === 'contact' ? '#contact' : '/#' + id} className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
                 <TextRoll text={name} />
               </a>
             ))}
@@ -65,6 +65,9 @@ export function Footer() {
         <small className="text-[max(12px,0.85rem)] tracking-normal compact:text-[1.2rem]">
           © 2021 <a href="https://ag-solutions.in/" target="_blank" rel="noopener noreferrer">AG Solutions</a>. Made With <Heart aria-label="love" className="inline w-[0.95em] h-[0.95em] align-[-0.12em] text-[#f34636] fill-current" />
         </small>
+      </div>
+      <div aria-hidden="true" className="relative whitespace-nowrap text-center font-heading text-[10.3vw] font-extrabold uppercase leading-[1.15] tracking-[-0.045em] text-white/20 min-[2048px]:text-[211px]">
+        {company.name}
       </div>
     </footer>
   )

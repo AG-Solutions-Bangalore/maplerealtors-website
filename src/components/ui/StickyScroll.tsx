@@ -190,12 +190,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
             </div>
           </div>
 
-          <p
-            aria-hidden="true"
-            className="select-none bg-gradient-to-b from-white/25 to-white/5 bg-clip-text pt-[2rem] text-center text-[clamp(1.6rem,3.8vw,3.4rem)] font-extrabold uppercase leading-none tracking-[0.18em] text-transparent mob:pt-[1.6rem] mob:tracking-[0.12em]"
-          >
-            {footerText}
-          </p>
+
         </div>
       </section>
     )

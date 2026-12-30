@@ -30,8 +30,6 @@ export const metrics = [
 export const team = strengths
 
 export const heroContent = {
-  image: original + 'hero.webp',
-  alt: projects[4].name,
   slides: [
     {
       image: original + 'hero.webp',
@@ -40,7 +38,7 @@ export const heroContent = {
       alt: projects[4].name,
       titleTop: 'Comfortable',
       titleAccent: 'Beautiful Workspaces',
-      subtitle: `Commercial, Industrial, Residential and Lands\nReal estate advisory services since ${company.since}.`,
+      subtitle: `Commercial, industrial, residential and land\nReal estate advisory services since ${company.since}.`,
       brighten: false,
     },
     {
@@ -49,8 +47,8 @@ export const heroContent = {
       height: 1280,
       alt: 'Luxury residential apartment living room',
       titleTop: 'Luxury',
-      titleAccent: 'Residence Upgrade',
-      subtitle: `Apartments on rent and co-living spaces\ncurated across ${company.city}.`,
+      titleAccent: 'Apartments',
+      subtitle: `Apartments for rent and co-living spaces\ncurated across ${company.city}.`,
       brighten: true,
     },
     {
@@ -58,21 +56,12 @@ export const heroContent = {
       width: 1920,
       height: 1280,
       alt: 'Logistics warehouse with loading bays',
-      titleTop: 'More Bigger &',
-      titleAccent: 'Better Logistics Spaces',
-      subtitle: `Warehouses on rent and built-to-suit\nindustrial facilities in ${company.city}.`,
+      titleTop: 'Flexible',
+      titleAccent: 'Warehouse Space',
+      subtitle: `Warehouses for rent and built-to-suit\nindustrial facilities in ${company.city}.`,
       brighten: true,
     },
-    {
-      image: original + 'banner-1.jpg',
-      width: 1920,
-      height: 1280,
-      alt: 'Modern open-plan commercial office interior',
-      titleTop: 'Modern',
-      titleAccent: 'Commercial Interiors',
-      subtitle: `Retail, showroom, office and co-working\nadvisory services since ${company.since}.`,
-      brighten: true,
-    },
+
   ],
   badge: { label: 'Satisfied Customers', value: metrics[2].value, suffix: '+' },
   eyebrow: company.location,
@@ -121,11 +110,6 @@ export const teamContent = {
 }
 
 export const panelContent = {
-  contact: {
-    title: 'Let’s Get In Touch',
-    description: company.address,
-    ctaLabel: 'Chat on WhatsApp',
-  },
   share: {
     description: `Share the ${company.name} homepage.`,
     copiedMessage: 'Link copied',
