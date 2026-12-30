@@ -100,7 +100,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
       leftColumn,
       centerColumn,
       rightColumn,
-      footerText,
+ 
       className = '',
     },
     ref,

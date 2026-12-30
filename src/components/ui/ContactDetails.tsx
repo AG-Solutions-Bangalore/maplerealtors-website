@@ -1,4 +1,4 @@
-import { Building2, Mail, MapPin, Phone } from 'lucide-react'
+import { Building2, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { FaEnvelope, FaFacebookF, FaInstagram, FaLinkedinIn, FaTwitter, FaWhatsapp } from 'react-icons/fa6'
 import { company, whatsApp } from '../../constant/company'
 
@@ -46,9 +46,10 @@ export function SocialLinks({ className = '', itemClassName = '' }: { className?
 
 export function ContactDetails({ variant = 'panel' }: { variant?: 'footer' | 'panel' }) {
   const isFooter = variant === 'footer'
+  const mapOpenUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(company.mapQuery)
   const addressClass = isFooter
     ? 'not-italic flex flex-col gap-[0.45rem] compact:m-0'
-    : 'not-italic flex flex-col gap-[0.25rem]'
+    : 'not-italic grid grid-cols-2 items-start gap-x-[1.5rem] gap-y-[0.4rem] panel-sm:flex panel-sm:flex-col'
   const linkClass = isFooter
     ? 'flex gap-[0.75rem] items-start w-fit text-[max(12px,0.88rem)] font-semibold leading-[1.45] hover:text-lime compact:text-[1.18rem] compact:leading-[1.55] mob:text-[1.35rem]'
     : 'flex items-start w-fit min-h-[36px] py-[0.25rem] gap-[0.75rem] text-[max(13px,0.92rem)] leading-[1.45] text-[#d9f18a] hover:text-white transition-colors compact:text-[1.25rem]'
@@ -71,14 +72,24 @@ export function ContactDetails({ variant = 'panel' }: { variant?: 'footer' | 'pa
         <span>{company.email}</span>
       </a>
       <a
-        className={linkClass}
-        href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(company.mapQuery)}
+        className={isFooter ? linkClass : `${linkClass} col-start-2 row-start-1 row-span-2`}
+        href={mapOpenUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
         <MapPin className={iconClass} aria-hidden="true" />
         <span>{company.address}</span>
       </a>
+      {!isFooter && (
+        <a
+          href={mapOpenUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit min-h-[38px] items-center gap-[0.45rem] rounded-full bg-white/10 px-[1.2rem] text-[max(12px,0.85rem)] font-semibold leading-none text-white ring-1 ring-white/20 transition-[background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[#a9d23e] hover:text-ink compact:text-[1.2rem]"
+        >
+          Open in Maps <ExternalLink className="h-[0.95em] w-[0.95em]" aria-hidden="true" />
+        </a>
+      )}
     </address>
   )
 }

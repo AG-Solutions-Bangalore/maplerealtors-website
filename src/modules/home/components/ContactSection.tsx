@@ -1,12 +1,10 @@
-import { ExternalLink } from 'lucide-react'
-import { ContactDetails, SocialLinks } from '../../../components/ui/ContactDetails'
+import { ContactDetails } from '../../../components/ui/ContactDetails'
 import { ContactForm } from '../../../components/ui/ContactForm'
 import { company } from '../../../constant/company'
 
 export function ContactSection() {
   const mapQuery = encodeURIComponent(company.mapQuery)
   const mapEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`
-  const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (
     <section
@@ -44,9 +42,9 @@ export function ContactSection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-stretch gap-[1.8rem] tab:grid-cols-1">
-        <div className="rounded-[1.6rem] bg-[#101a26]/90 p-[2rem] shadow-[0_1rem_2.6rem_#0006] ring-1 ring-inset ring-white/12 backdrop-blur-md mob:p-[1.5rem]">
-          <ContactForm labelledBy="contact-heading" className="mt-0" />
+      <div className="grid grid-cols-2 items-stretch gap-[1.8rem] tab:grid-cols-1">
+        <div className="grid min-w-0 rounded-[1.6rem] bg-[#101a26]/90 p-[2rem] shadow-[0_1rem_2.6rem_#0006] ring-1 ring-inset ring-white/12 backdrop-blur-md mob:p-[1.5rem]">
+          <ContactForm labelledBy="contact-heading" />
         </div>
 
         <div className="flex flex-col overflow-hidden rounded-[1.6rem] bg-[#101a26]/90 shadow-[0_1rem_2.6rem_#0006] ring-1 ring-inset ring-white/12 backdrop-blur-md">
@@ -63,19 +61,8 @@ export function ContactSection() {
             />
           </div>
 
-          <div className="flex flex-col gap-[1.1rem] border-t border-white/10 p-[1.6rem] mob:p-[1.4rem]">
+          <div className="border-t border-white/10 p-[1.6rem] mob:p-[1.4rem]">
             <ContactDetails variant="panel" />
-            <div className="flex flex-wrap items-center justify-between gap-[1rem] pt-[0.2rem]">
-              <SocialLinks />
-              <a
-                href={mapOpenUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-[0.45rem] rounded-full bg-white/10 px-[1.2rem] text-[max(12px,0.85rem)] font-semibold leading-none text-white ring-1 ring-white/20 transition-[background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[#a9d23e] hover:text-ink compact:text-[1.2rem]"
-              >
-                Open in Maps <ExternalLink className="h-[0.95em] w-[0.95em]" aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
       </div>

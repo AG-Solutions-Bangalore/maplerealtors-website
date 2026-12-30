@@ -13,11 +13,11 @@ import { telHref } from './ContactDetails'
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 const fieldClass =
-  'min-h-[44px] w-full rounded-[12px] bg-[#ffffff10] px-[13px] py-[10px] text-[16px] text-white outline-none ring-1 ring-inset ring-white/15 transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] placeholder:text-white/45 focus-visible:bg-[#ffffff16] focus-visible:ring-[#a9d23e] user-invalid:ring-[#f34636]/75 disabled:cursor-not-allowed disabled:opacity-50'
+  'min-h-[44px] w-full rounded-[12px] bg-[#ffffff10] px-[13px] py-[max(10px,0.8rem)] text-[max(16px,1rem)] text-white outline-none ring-1 ring-inset ring-white/15 transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] placeholder:text-white/45 focus-visible:bg-[#ffffff16] focus-visible:ring-[#a9d23e] user-invalid:ring-[#f34636]/75 disabled:cursor-not-allowed disabled:opacity-50'
 
-const labelClass = 'mb-[6px] block text-[12px] font-semibold tracking-[0.02em] text-white/80'
+const labelClass = 'mb-[6px] block text-[max(12px,0.9rem)] font-semibold tracking-[0.02em] text-white/80'
 
-export function ContactForm({ className = '', labelledBy }: { className?: string; labelledBy?: string }) {
+export function ContactForm({ labelledBy }: { labelledBy?: string }) {
   const id = useId()
   const [userName, setUserName] = useState('')
   const [userEmail, setUserEmail] = useState('')
@@ -71,7 +71,7 @@ export function ContactForm({ className = '', labelledBy }: { className?: string
     <form
       onSubmit={handleSubmit}
       aria-labelledby={labelledBy}
-      className={`mt-[14px] space-y-[10px] ${className}`}
+      className="flex min-w-0 flex-col gap-[max(14px,1.25rem)] tab:gap-[12px]"
       {...CONTACT_FORM_WEBMCP.form}
     >
       <div className="grid grid-cols-2 gap-[12px] panel-sm:grid-cols-1">
@@ -193,19 +193,19 @@ export function ContactForm({ className = '', labelledBy }: { className?: string
         </select>
       </div>
 
-      <div>
+      <div className="flex grow flex-col">
         <label htmlFor={`${id}-message`} className={labelClass}>
           Message
         </label>
         <textarea
           id={`${id}-message`}
           name="userMessage"
-          rows={2}
+          rows={3}
           placeholder="Tell us your preferred location, size or timeline..."
           disabled={submitting}
           value={userMessage}
           onChange={(e) => setUserMessage(e.target.value)}
-          className={`${fieldClass} resize-none`}
+          className={`${fieldClass} grow resize-none`}
           {...CONTACT_FORM_WEBMCP.fields.userMessage}
         />
       </div>
@@ -237,7 +237,7 @@ export function ContactForm({ className = '', labelledBy }: { className?: string
         <button
           type="submit"
           disabled={submitting}
-          className="pill glass-border liquid-glass h-[44px] gap-[8px] px-[22px] text-[14px] font-bold disabled:opacity-70 [&_svg]:h-[16px] [&_svg]:w-[16px]"
+          className="pill glass-border liquid-glass h-[max(44px,3.2rem)] gap-[8px] px-[22px] text-[max(14px,1rem)] font-bold disabled:opacity-70 [&_svg]:h-[16px] [&_svg]:w-[16px]"
         >
           {submitting ? (
             <>
