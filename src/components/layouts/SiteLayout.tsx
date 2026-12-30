@@ -10,7 +10,7 @@ export function SiteLayout() {
   const { pathname, hash, state } = useLocation()
   const navigationType = useNavigationType()
   const wasHomeDialog = useRef(false)
-  usePageMotion(page)
+  usePageMotion(page, pathname)
 
   useEffect(() => {
     // Going back from a dialog restores the opener's position, even after scrolling past the hash.
