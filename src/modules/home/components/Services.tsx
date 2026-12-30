@@ -31,12 +31,16 @@ export function Services() {
         {services.map(({ name, slug, image, summary }) => (
           <DetailLink
             key={name}
-            to={'/services/' + slug}
+            to={'/services/' + slug + '/'}
             className="group relative isolate overflow-hidden w-[15.2rem] min-h-[17rem] justify-end pb-[1.35rem] pl-[1.1rem] flex flex-col gap-[0.6rem] text-left rounded-[1.2rem] bg-[#101620] shadow-[0_0.3rem_0.7rem_#08102042] transition-[translate,box-shadow] duration-300 active:scale-[0.98] hover:-translate-y-[0.4rem] hover:shadow-[0_0.7rem_1.5rem_#0005] before:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:shadow-[inset_0_0_0_0.08rem_#ffffff5c] before:pointer-events-none after:content-[''] after:absolute after:inset-auto after:bottom-0 after:left-0 after:-z-[1] after:w-full after:h-[58%] after:rounded-[inherit] after:bg-[linear-gradient(transparent,#050b10d9_60%,#050b10f0)] after:pointer-events-none compact:w-full compact:h-auto compact:aspect-[1.55] compact:pt-0 compact:px-[1.3rem] compact:pb-[1.6rem] compact:justify-end panel-sm:aspect-[1.65] panel-sm:px-[2rem] panel-sm:pb-[2rem]"
           >
             {image ? <img
               className="absolute -z-[2] inset-0 w-full h-full object-cover transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06] compact:object-top"
-              src={image} loading="lazy"
+              src={image}
+              width={image.includes('banner-') ? 720 : 560}
+              height={image.includes('banner-') ? 480 : 380}
+              loading="lazy"
+              decoding="async"
               style={image.includes('banner-') ? { filter: 'brightness(2.3)' } : undefined}
               alt=""
             /> : (

@@ -1,11 +1,9 @@
 import {
   COMPANY_LOCALITY,
   DEFAULT_SEO,
-  SEO_ROUTES,
   resolveSeo,
   type ResolvedSeo,
 } from './config'
-import { original } from '../modules/home/data/catalog'
 import { buildPageSchemas } from './schemas'
 
 export const PRERENDER_META_NAME = 'maple-prerender-route'
@@ -18,27 +16,18 @@ export interface HeadTagDescriptors {
   scripts: Array<{ type: string; innerHTML: string }>
 }
 
-function getRoutePreloadLinks(pathname: string): Array<Record<string, string>> {
-  if (pathname === SEO_ROUTES.home) {
-    return [
-      {
-        rel: 'preload',
-        as: 'image',
-        type: 'image/webp',
-        href: original + 'hero.webp',
-        fetchpriority: 'high',
-      },
-    ]
-  }
-
-  return []
-}
-
 export function buildHeadDescriptors(seo: ResolvedSeo): HeadTagDescriptors {
   const schemas = buildPageSchemas(seo)
   const robots = seo.noIndex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+
+  const ogImagePath = seo.ogImage.split(/[?#]/, 1)[0].toLowerCase()
+  const ogImageType = ogImagePath.endsWith('.webp')
+    ? 'image/webp'
+    : ogImagePath.endsWith('.png')
+      ? 'image/png'
+      : seo.ogImageType
 
   const meta: Array<Record<string, string>> = [
     { name: PRERENDER_META_NAME, content: seo.pathname },
@@ -60,7 +49,7 @@ export function buildHeadDescriptors(seo: ResolvedSeo): HeadTagDescriptors {
     { property: 'og:image:alt', content: seo.ogImageAlt },
     { property: 'og:image:width', content: String(seo.ogImageWidth) },
     { property: 'og:image:height', content: String(seo.ogImageHeight) },
-    { property: 'og:image:type', content: seo.ogImageType },
+    { property: 'og:image:type', content: ogImageType },
     { name: 'twitter:card', content: seo.twitterCard },
     { name: 'twitter:title', content: seo.formattedTitle },
     { name: 'twitter:description', content: seo.description },
@@ -89,17 +78,12 @@ export function buildHeadDescriptors(seo: ResolvedSeo): HeadTagDescriptors {
 export function getPrerenderHead(pathname: string) {
   const seo = resolveSeo(pathname)
   const descriptors = buildHeadDescriptors(seo)
-  const preloadLinks = getRoutePreloadLinks(seo.pathname)
 
   const elements = new Set<
     | { type: 'meta'; props: Record<string, string> }
     | { type: 'link'; props: Record<string, string> }
     | { type: 'script'; props: { type: string; 'data-ssg-seo': string; children: string } }
   >([
-    ...preloadLinks.map((props) => ({
-      type: 'link' as const,
-      props: { ...props, 'data-ssg-seo': 'true' },
-    })),
     ...descriptors.meta.map((props) => ({
       type: 'meta' as const,
       props: { ...props, 'data-ssg-seo': 'true' },

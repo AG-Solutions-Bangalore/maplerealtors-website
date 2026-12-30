@@ -73,10 +73,15 @@ function tileBgHex(bgClassName?: string) {
   return m ? m[1] : '#ffffff'
 }
 
-function createShader(gl: WebGLRenderingContext, type: number, src: string) {
-  const s = gl.createShader(type) as WebGLShader
+function createShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
+  const s = gl.createShader(type)
+  if (!s) return null
   gl.shaderSource(s, src)
   gl.compileShader(s)
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    gl.deleteShader(s)
+    return null
+  }
   return s
 }
 
@@ -155,24 +160,41 @@ export function CurvedLensClients({
     if (!nearby || !canvas || !root || n === 0) return
 
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: true, alpha: true })
-    if (!gl) {
+    if (!gl || gl.isContextLost()) {
       setNoGL(true)
       return
     }
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const prog = gl.createProgram() as WebGLProgram
-    gl.attachShader(prog, createShader(gl, gl.VERTEX_SHADER, VERT))
-    gl.attachShader(prog, createShader(gl, gl.FRAGMENT_SHADER, FRAG))
+    const prog = gl.createProgram()
+    const vs = createShader(gl, gl.VERTEX_SHADER, VERT)
+    const fs = createShader(gl, gl.FRAGMENT_SHADER, FRAG)
+    if (!prog || !vs || !fs) {
+      if (vs) gl.deleteShader(vs)
+      if (fs) gl.deleteShader(fs)
+      if (prog) gl.deleteProgram(prog)
+      setNoGL(true)
+      return
+    }
+    gl.attachShader(prog, vs)
+    gl.attachShader(prog, fs)
     gl.linkProgram(prog)
+    gl.deleteShader(vs)
+    gl.deleteShader(fs)
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.deleteProgram(prog)
       setNoGL(true)
       return
     }
 
     gl.useProgram(prog)
     const mesh = createGrid(32, 10)
-    const buf = gl.createBuffer() as WebGLBuffer
+    const buf = gl.createBuffer()
+    if (!buf) {
+      gl.deleteProgram(prog)
+      setNoGL(true)
+      return
+    }
     gl.bindBuffer(gl.ARRAY_BUFFER, buf)
     gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW)
     const loc = gl.getAttribLocation(prog, 'aPos')
@@ -392,7 +414,14 @@ export function CurvedLensClients({
       kick()
     }
     const onMotion = () => kick()
+    const onContextLost = (e: Event) => {
+      e.preventDefault()
+      disposed = true
+      cancelAnimationFrame(raf)
+      setNoGL(true)
+    }
 
+    canvas.addEventListener('webglcontextlost', onContextLost)
     canvas.addEventListener('pointerdown', onDown)
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerup', onUp)
@@ -425,6 +454,7 @@ export function CurvedLensClients({
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
+      canvas.removeEventListener('webglcontextlost', onContextLost)
       canvas.removeEventListener('pointerdown', onDown)
       canvas.removeEventListener('pointermove', onMove)
       canvas.removeEventListener('pointerup', onUp)
@@ -472,7 +502,7 @@ export function CurvedLensClients({
                 key={item.src}
                 className={`grid h-[10.5rem] border-none! w-[15.5rem] shrink-0 place-items-center overflow-hidden rounded-[1.2rem] shadow-[0_0.4rem_1.2rem_#08102014] ring-1 ring-inset ring-black/[0.06] ${item.bgClassName ?? 'bg-white'} ${item.paddingClassName ?? 'p-[0.9rem]'}`}
               >
-                <img src={item.src} alt={item.alt} className="h-full border-none w-full object-contain" />
+                <img src={item.src} alt={item.alt} width={300} height={194} decoding="async" className="h-full border-none w-full object-contain" />
               </div>
             ))}
           </div>

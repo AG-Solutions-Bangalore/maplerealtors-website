@@ -31,6 +31,11 @@ export type JsonLdSchema = WithContext<
 const ORGANIZATION_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
 
+const officeTelephone =
+  COMPANY_COUNTRY === 'IN' && company.officePhone.startsWith('0')
+    ? `+91 ${company.officePhone.slice(1)}`
+    : company.officePhone
+
 const sameAsUrls = Object.values(company.social).filter((href) =>
   /^https?:\/\//i.test(href),
 )
@@ -85,7 +90,7 @@ export function createOrganizationSchema(): WithContext<RealEstateAgent> {
       },
       {
         '@type': 'ContactPoint',
-        telephone: company.officePhone,
+        telephone: officeTelephone,
         contactType: 'customer support',
         areaServed: COMPANY_COUNTRY,
       },
@@ -187,8 +192,10 @@ export function createWebPageSchema(seo: ResolvedSeo): WithContext<WebPage> {
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: seo.ogImage,
-      width: { '@type': 'QuantitativeValue', value: seo.ogImageWidth },
-      height: { '@type': 'QuantitativeValue', value: seo.ogImageHeight },
+      // schema-dts types ImageObject width/height as Distance | QuantitativeValue,
+      // though JSON-LD consumers accept plain integer pixel dimensions.
+      width: seo.ogImageWidth as unknown as string,
+      height: seo.ogImageHeight as unknown as string,
     },
   }
 }
@@ -222,7 +229,7 @@ export function buildPageSchemas(seo: ResolvedSeo): JsonLdSchema[] {
     createOrganizationSchema(),
     createWebsiteSchema(),
     createWebPageSchema(seo),
-    createBreadcrumbSchema(seo),
+    ...(seo.pathname !== SEO_ROUTES.home ? [createBreadcrumbSchema(seo)] : []),
     ...(serviceSchema ? [serviceSchema] : []),
   ]
 }

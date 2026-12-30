@@ -11,7 +11,7 @@ All company details, services, projects, and public routes derive from `src/cons
 
 Emitted to `dist/` at build time and served in `vite dev` / `vite preview` by `maple-seo-discoverability` in `vite.config.ts`:
 - `/robots.txt` (with `Sitemap:` directive)
-- `/sitemap.xml` (all 18 `PRERENDER_ROUTES` with trailing-slash canonical URLs)
+- `/sitemap.xml` (all 26 `PRERENDER_ROUTES` with trailing-slash canonical URLs)
 - `/llms.txt` (structured Markdown company & page directory)
 - `/.well-known/ai-catalog.json` (ARD 1.0 catalog)
 
@@ -23,4 +23,4 @@ Emitted to `dist/` at build time and served in `vite dev` / `vite preview` by `m
 
 ## Verification
 
-Run `pnpm run build` to typecheck, bundle, emit discoverability files, and prerender all 18 routes into static HTML, then `pnpm run lint` and `pnpm run preview`.
+Run `pnpm run build` to typecheck, bundle, emit discoverability files, and prerender all 26 routes into static HTML, then `pnpm run lint` and `pnpm run preview`.

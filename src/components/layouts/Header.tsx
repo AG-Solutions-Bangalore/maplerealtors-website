@@ -38,7 +38,7 @@ export function Header() {
   return (
     <header ref={header} className="absolute inset-x-0 top-0 text-white z-[4] flex items-center pt-[1.6rem] pr-[3.7rem] pb-0 pl-[4.4rem] tab:justify-between tab:py-[1.6rem] tab:px-[4vw] tab:gap-[1.4rem] mob:py-[1.5rem] mob:px-[5vw] mob:gap-[1rem]">
       <a href={sectionHref('home')} onClick={close}>
-        <img className="w-[10.2rem] tab:w-[12rem] mob:w-[clamp(9.6rem,27vw,12rem)]" src="/maple/original/w_logo.png" alt={company.name} />
+        <img className="w-[10.2rem] h-auto tab:w-[12rem] mob:w-[clamp(9.6rem,27vw,12rem)]" src="/maple/original/w_logo.png" width={314} height={135} alt={company.name} />
       </a>
       <button
         className="hidden tab:grid tab:place-items-center tab:order-3 tab:w-[4.4rem] tab:h-[4.4rem] tab:rounded-full tab:bg-[#ffffff14] mob:w-[4.4rem] mob:h-[4.4rem]"
@@ -62,7 +62,7 @@ export function Header() {
             key={id}
             href={sectionHref(id)}
             onClick={close}
-            className="relative block py-[0.65rem] text-[max(13px,1rem)] leading-[1.6rem] tracking-[-0.02em] font-bold first:text-[#b3da45] hover:text-[#b3da45] focus-visible:text-[#b3da45] after:content-[''] after:absolute after:inset-x-0 after:-bottom-[0.1rem] after:h-[0.17rem] after:rounded-[2px] after:bg-[#b0d945] after:scale-x-0 after:origin-left after:transition-transform after:duration-[250ms] first:after:scale-x-100 hover:after:scale-x-100 focus-visible:after:scale-x-100 tab:text-[1.5rem] tab:tracking-normal tab:py-[1.5rem] tab:after:hidden"
+            className={`relative block py-[0.65rem] text-[max(13px,1rem)] leading-[1.6rem] tracking-[-0.02em] font-bold ${isHome && id === 'home' ? 'text-[#b3da45] after:scale-x-100' : 'after:scale-x-0'} hover:text-[#b3da45] focus-visible:text-[#b3da45] after:content-[''] after:absolute after:inset-x-0 after:-bottom-[0.1rem] after:h-[0.17rem] after:rounded-[2px] after:bg-[#b0d945] after:origin-left after:transition-transform after:duration-[250ms] hover:after:scale-x-100 focus-visible:after:scale-x-100 tab:text-[1.5rem] tab:tracking-normal tab:py-[1.5rem] tab:after:hidden`}
           >
             {name}
           </a>
@@ -71,17 +71,17 @@ export function Header() {
       <div className="flex items-center -mt-[0.75rem] gap-[1.5rem] ml-auto tab:mt-0 tab:gap-[1.2rem] mob:gap-[1rem]">
         <DetailLink
           className="pill glass-border liquid-glass w-auto min-h-[40px] h-[2.9rem] px-[1.25rem] text-[max(13px,0.95rem)] tab:text-[1.3rem] tab:w-auto tab:px-[1.5rem] tab:h-[4.4rem] mob:text-[1.2rem] mob:px-[1.1rem] mob:[&>svg]:hidden xs:hidden"
-          to="/contact"
+          to="/contact/"
           onClick={close}
         >
           Get in Touch <ArrowRight />
         </DetailLink>
         <a
-          className="grid place-items-center w-[max(40px,2.65rem)] aspect-square rounded-full text-white bg-[#42c768] [&>svg]:w-[71%] [&>svg]:h-[71%] tab:w-[4.4rem] glass-border liquid-glass"
+          className="grid place-items-center w-[max(40px,2.65rem)] aspect-square rounded-full text-white bg-[#1a7f3c] [&>svg]:w-[71%] [&>svg]:h-[71%] tab:w-[4.4rem] glass-border liquid-glass"
           href={whatsApp}
           aria-label="Chat on WhatsApp"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
         >
           <FaWhatsapp aria-hidden="true" />
         </a>

@@ -17,6 +17,7 @@ export function Dialog({ children, name, onStep }: DialogProps) {
 
   useLayoutEffect(() => {
     const node = dialog.current!
+    if (node.open) node.close()
     node.showModal()
     return () => node.close()
   }, [])
@@ -34,10 +35,12 @@ export function Dialog({ children, name, onStep }: DialogProps) {
   return (
     <dialog
       ref={dialog}
+      open={typeof window === 'undefined' ? true : undefined}
+      suppressHydrationWarning
       data-lenis-prevent
       aria-labelledby="panel-title"
       className="w-[min(92vw,620px)] max-h-[92dvh] overflow-y-auto overflow-x-hidden m-auto p-0 bg-[#0e1720] text-white rounded-[22px] shadow-[0_20px_80px_#0006] overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden backdrop:bg-[#030a14b8] backdrop:backdrop-blur-[6px]"
-      onCancel={close}
+      onCancel={e => { e.preventDefault(); close() }}
       onClick={e => { if (e.target === e.currentTarget) close() }}
       onKeyDown={e => {
         if (e.key === 'ArrowRight') onStep?.(1)

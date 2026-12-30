@@ -36,7 +36,7 @@ export function Team() {
           return (
             <DetailLink
               key={title}
-              to="/team"
+              to="/team/"
               className="group flex flex-col items-center justify-center gap-[1.1rem] w-[10.5rem] h-[14.7rem] bg-linear-to-b from-[#1d2b37] to-[#080e15] rounded-[1rem] border border-white/15 shadow-lg hover:border-lime transition-colors compact:flex-1 compact:w-auto compact:min-w-0 compact:h-auto compact:min-h-[14rem] compact:py-[1.5rem] mob:gap-[0.8rem] xs:min-h-[12rem]"
             >
               <Icon className="size-[3.1rem] text-lime transition-transform group-hover:scale-110" aria-hidden="true" />

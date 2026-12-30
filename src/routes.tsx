@@ -15,7 +15,7 @@ export const routeConfig: RouteObject[] = [
           { path: 'projects/:slug?', element: <DetailPanel type="gallery" /> },
           { path: 'services/:slug?', element: <DetailPanel type="service" /> },
           { path: 'team', element: <DetailPanel type="team" /> },
-          { path: 'video', element: <Navigate to="/gallery" replace /> },
+          { path: 'video', element: <Navigate to="/gallery/" replace /> },
           { path: 'contact', element: <DetailPanel type="contact" /> },
           { path: 'share/:slug', element: <DetailPanel type="share" /> },
         ],

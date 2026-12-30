@@ -5,6 +5,8 @@ export type StickyGalleryItem = {
   src: string
   alt: string
   to?: string
+  width?: number
+  height?: number
   imgClassName?: string
 }
 
@@ -26,16 +28,22 @@ function GalleryCard({
   item,
   className,
   showLabel = false,
+  priority = false,
 }: {
   item: StickyGalleryItem
   className: string
   showLabel?: boolean
+  priority?: boolean
 }) {
   const image = (
     <img
       src={item.src}
       alt={item.alt}
-      loading="lazy"
+      width={item.width}
+      height={item.height}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
       className={`h-full w-full scale-[1.04] object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.08] ${item.imgClassName ?? ''}`}
     />
   )
@@ -143,6 +151,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
                   item={featured}
                   className="h-[21rem] tab:h-[19rem] mob:h-auto mob:aspect-[1.6]"
                   showLabel
+                  priority={!embedded}
                 />
                 {secondary.length > 0 && (
                   <div className={`grid gap-[1rem] tab:gap-[0.8rem] mob:gap-[0.65rem] ${secondaryGridCols}`}>

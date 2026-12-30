@@ -8,11 +8,16 @@ export const galleryContent = {
   footerText: company.name,
 }
 
-const gallery: StickyGalleryItem[] = projects.map(({ name, slug, thumb }) => ({
-  src: slug === 'atrium' ? original + 'hero.webp' : thumb,
-  alt: name,
-  to: '/projects/' + slug,
-}))
+const gallery: StickyGalleryItem[] = projects.map(({ name, slug, thumb, thumbWidth, thumbHeight }) => {
+  const isAtrium = slug === 'atrium'
+  return {
+    src: isAtrium ? original + 'hero.webp' : thumb,
+    alt: name,
+    to: `/projects/${slug}/`,
+    width: isAtrium ? 1080 : thumbWidth,
+    height: isAtrium ? 788 : thumbHeight,
+  }
+})
 
 export const leftGalleryColumn = gallery.slice(0, 4).concat(gallery[13], gallery[14])
 export const centerGalleryColumn = [gallery[4], gallery[5], gallery[6]]

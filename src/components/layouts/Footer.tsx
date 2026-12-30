@@ -46,27 +46,27 @@ export function Footer() {
       <div className="relative grid grid-cols-[19rem_10.5rem_10.5rem_14.5rem_1fr_auto] items-start gap-x-[1.5rem] pt-[2.1rem] pr-[3.5rem] pl-[4.3rem] pb-[0.8rem] min-h-[13.2rem] compact:py-[3.6rem] compact:px-[5vw] compact:grid-cols-[1.1fr_0.9fr_0.9fr_1.5fr] compact:gap-y-[2.4rem] compact:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
         <div className="mob:col-span-full">
           <a href="/#home">
-            <img className="w-[11.5rem] compact:w-[13rem]" src="/maple/original/w_logo.png" alt={company.name} />
+            <img className="w-[11.5rem] h-auto compact:w-[13rem]" src="/maple/original/w_logo.png" width={314} height={135} alt={company.name} />
           </a>
           <p className="mt-[0.7rem] ml-[0.2rem] font-bold compact:text-[1.1rem]">Real estate advisory services since {company.since}</p>
         </div>
         {['Quick Links', 'Resources'].map((heading, index) => (
           <nav key={heading} aria-label={heading}>
-            <h3 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">{heading}</h3>
+            <h2 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">{heading}</h2>
             {links.slice(index * 4, index * 4 + 4).map(([name, id]) => (
-              <a key={id} href={'/#' + id} className="group block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">
+              <a key={id} href={'/#' + id} className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
                 <TextRoll text={name} />
               </a>
             ))}
             {index === 1 && (
-              <Link to="/gallery" className="group block font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.5rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 mob:text-[1.38rem] mob:leading-[2.7]">
+              <Link to="/gallery/" className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
                 <TextRoll text="Gallery" />
               </Link>
             )}
           </nav>
         ))}
         <div className="mob:col-span-full">
-          <h3 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">Get In Touch</h3>
+          <h2 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">Get In Touch</h2>
           <ContactDetails variant="footer" />
         </div>
         <div className="relative flex justify-center compact:col-span-full">
@@ -82,7 +82,7 @@ export function Footer() {
             <a
               href={mapOpenUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="absolute bottom-[0.55rem] right-[0.55rem] inline-flex items-center gap-[0.35rem] rounded-full bg-[#0e1720]/90 px-[0.8rem] py-[0.32rem] text-[max(12px,0.82rem)] font-semibold leading-none text-white ring-1 ring-white/20 backdrop-blur-sm transition-[background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[#a9d23e] hover:text-ink compact:px-[1.1rem] compact:py-[0.45rem] compact:text-[1.2rem]"
             >
               Open in Maps <ExternalLink className="h-[0.95em] w-[0.95em]" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function Footer() {
               aria-label={company.name + ' on ' + label}
               href={href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <Icon aria-hidden="true" />
             </a>
@@ -107,7 +107,7 @@ export function Footer() {
       <div className="relative ml-[4rem] pr-[4.3rem] pl-[0.5rem] h-[3.8rem] border-t border-t-[#ffffff4f] flex items-center justify-between font-semibold compact:mx-[5vw] compact:px-0 compact:h-[6rem] mob:flex-col mob:justify-center mob:gap-[0.4rem] mob:h-[8rem]">
         <small className="text-[max(12px,0.85rem)] tracking-[-0.011rem] compact:text-[1.2rem]">{company.name} · {company.location}</small>
         <small className="text-[max(12px,0.85rem)] tracking-normal compact:text-[1.2rem]">
-          © 2021 <a href="https://ag-solutions.in/">AG Solutions</a>. Made With <Heart aria-label="love" className="inline w-[0.95em] h-[0.95em] align-[-0.12em] text-[#f34636] fill-current" />
+          © 2021 <a href="https://ag-solutions.in/" target="_blank" rel="noopener noreferrer">AG Solutions</a>. Made With <Heart aria-label="love" className="inline w-[0.95em] h-[0.95em] align-[-0.12em] text-[#f34636] fill-current" />
         </small>
       </div>
     </footer>

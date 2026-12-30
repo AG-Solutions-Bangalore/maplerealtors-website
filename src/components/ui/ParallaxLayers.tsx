@@ -1,9 +1,5 @@
 import { useRef, type ReactNode } from 'react'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(useGSAP, ScrollTrigger)
+import { gsap, useGSAP } from '../motion'
 
 export type ParallaxLayerConfig = {
   layer: string

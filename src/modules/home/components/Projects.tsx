@@ -28,7 +28,7 @@ export function Projects() {
       className="relative grid grid-cols-[24.4rem_52.8rem_auto] pl-[4.5rem] items-center pt-[4.4rem] pb-[2.2rem] compact:px-[5vw] compact:gap-[2.8rem] compact:grid-cols-[100%]"
     >
       <div className="compact:relative compact:pr-[22rem] mob:pr-0">
-        <p className="text-[#90bb1c] text-[1rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] compact:text-[1.2rem] compact:leading-[1.5] compact:tracking-[0.08em]">
+        <p className="text-[#4d6d0d] text-[1rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] compact:text-[1.2rem] compact:leading-[1.5] compact:tracking-[0.08em]">
           {projectsContent.label}
         </p>
         <h2 className="mt-[0.5rem] mb-[0.8rem] text-[2.07rem] leading-[2.3rem] compact:text-[clamp(2.55rem,4vw,3.4rem)] compact:mt-[0.7rem] compact:mb-[1.4rem] compact:leading-[1.16] compact:tracking-[-0.025em]">
@@ -46,18 +46,22 @@ export function Projects() {
       </div>
 
       <div className="w-[50.9rem] flex flex-wrap content-start gap-y-[0.8rem] gap-x-[0.7rem] compact:grid compact:grid-cols-12 compact:gap-[0.7rem] compact:w-full mob:grid-cols-2">
-        {featuredProjects.map(({ name, slug, thumb }, i) => {
+        {featuredProjects.map(({ name, slug, thumb, width, height }, i) => {
           const isSecondRow = i >= 3
           const mobSpan = i === 2 ? 'mob:col-span-2 mob:aspect-[2.65]' : 'mob:col-span-1 mob:aspect-[1.5]'
           return (
             <DetailLink
               key={slug}
-              to={'/projects/' + slug}
+              to={'/projects/' + slug + '/'}
               aria-label={'View ' + name}
               className={`group rounded-[0.6rem] overflow-hidden shadow-[0_0.3rem_0.6rem_#08102017] ${isSecondRow ? 'h-[7.5rem] compact:col-span-3 compact:aspect-[1.45]' : 'h-[7.9rem] compact:col-span-4 compact:aspect-[1.75]'} compact:h-auto ${mobSpan}`}
             >
               <img
-                src={thumb} loading="lazy"
+                src={thumb}
+                width={width}
+                height={height}
+                loading="lazy"
+                decoding="async"
                 alt={name}
                 className={`h-full object-cover transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06] ${galleryImageWidths[i]} compact:w-full compact:h-full`}
               />

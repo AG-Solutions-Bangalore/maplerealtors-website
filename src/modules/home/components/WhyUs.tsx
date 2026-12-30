@@ -14,10 +14,12 @@ export function WhyUs() {
       <img
         className="w-[29rem] ml-[2rem] compact:ml-0 aspect-[2/1] object-cover object-[50%_28%] rounded-[1.2rem] compact:w-full compact:aspect-[1.65] mob:row-start-1 mob:max-w-[42rem] mob:mx-auto"
         src={whyUsContent.image.src}
-        alt={whyUsContent.image.alt} loading="lazy"
+        width={614}
+        height={480}
+        alt={whyUsContent.image.alt} loading="lazy" decoding="async"
       />
       <div className="compact:col-span-2 compact:row-start-1 mob:row-auto mob:col-auto">
-        <p className="text-[#90bb1c] text-[0.96rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] compact:text-[1.2rem] compact:leading-[1.5] compact:tracking-[0.08em]">
+        <p className="text-[#4d6d0d] text-[0.96rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] compact:text-[1.2rem] compact:leading-[1.5] compact:tracking-[0.08em]">
           {whyUsContent.label}
         </p>
         <h2 className="mt-[0.2rem] mb-[0.6rem] text-[1.83rem] leading-[2.5rem] tracking-[0.028rem] compact:text-[clamp(2.55rem,4vw,3.4rem)] compact:mt-[0.7rem] compact:mb-[1.4rem] compact:leading-[1.16] compact:tracking-[-0.025em]">
@@ -30,7 +32,7 @@ export function WhyUs() {
           items={values}
           className="flex mt-[1.6rem] [filter:drop-shadow(0_0.3rem_0.3rem_#08102011)] compact:grid compact:grid-cols-3 compact:col-span-full compact:gap-[1rem] compact:mt-[2rem] compact:p-0 compact:border-0 compact:w-full gap-3! compact:h-auto mob:grid-cols-1 mob:gap-[1.4rem]"
           itemClassName={(index) => `flex items-center bg-[#f9fafd] min-h-[4.3rem] gap-[0.6rem] px-[0.9rem] rounded-[1rem] shadow-[inset_0_0_0_0.06rem_#d8dee6b3] ${valueCardWidths[index]} compact:w-auto compact:h-auto compact:min-w-0 compact:m-0 compact:p-[1rem] compact:gap-[1rem] mob:gap-[1.6rem] mob:p-[1.4rem] mob:bg-white`}
-          iconWrapperClassName="shrink-0 grid place-items-center w-[2.3rem] h-[2.3rem] rounded-full bg-[#a5cd35] text-white p-[0.4rem] compact:w-[3.5rem] compact:h-[3.5rem] compact:p-[0.65rem] glass-border liquid-glass"
+          iconWrapperClassName="shrink-0 grid place-items-center w-[2.3rem] h-[2.3rem] rounded-full bg-[#a5cd35] text-ink p-[0.4rem] compact:w-[3.5rem] compact:h-[3.5rem] compact:p-[0.65rem] glass-border liquid-glass"
           iconClassName="w-full h-full"
           titleClassName="block text-[max(12px,0.9rem)] leading-[1.2] compact:text-[1.25rem] compact:leading-[1.45] mob:text-[1.5rem]"
           detailClassName="block mt-[0.1rem] text-[max(11px,0.82rem)] leading-[1.2] compact:text-[1.1rem] compact:leading-[1.5] compact:whitespace-normal compact:max-w-none mob:text-[1.3rem]"

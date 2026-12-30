@@ -35,7 +35,7 @@ export const heroContent = {
   badge: { label: 'Satisfied Customers', value: metrics[2].value, suffix: '+' },
   eyebrow: company.location,
   cta: { label: 'Explore Projects', href: '#projects' },
-  gallery: { label: 'Gallery', to: '/gallery' },
+  gallery: { label: 'Gallery', to: '/gallery/' },
   scrollLabel: 'Scroll Down',
 }
 
@@ -45,17 +45,17 @@ export const aboutContent = {
   image: { src: projects[8].thumb, alt: projects[8].name },
   imageLabel: 'View project photo',
   experience: { value: company.since, detail: 'In real estate since' },
-  cta: { label: 'About Us', to: '/about' },
+  cta: { label: 'About Us', to: '/about/' },
 }
 
 export const servicesContent = {
   label: 'Our Services',
-  cta: { label: 'Explore Services', to: '/services' },
+  cta: { label: 'Explore Services', to: '/services/' },
 }
 
 export const projectsContent = {
   label: 'Recent Work',
-  cta: { label: 'View All Projects', to: '/gallery' },
+  cta: { label: 'View All Projects', to: '/gallery/' },
 }
 
 export const whyUsContent = {
@@ -72,9 +72,9 @@ export const clientsContent = {
 export const teamContent = {
   label: 'Our Team',
   title: 'Our Strengths, Follow & Role',
-  cta: { label: 'Our Team', to: '/team' },
+  cta: { label: 'Our Team', to: '/team/' },
   contactBanner: {
-    cta: { label: 'Contact Us', to: '/contact' },
+    cta: { label: 'Contact Us', to: '/contact/' },
   },
 }
 
@@ -89,5 +89,5 @@ export const panelContent = {
     copiedMessage: 'Link copied',
     fallbackMessage: 'Select and copy the link above.',
   },
-  defaultCta: { label: 'Get in Touch', to: '/contact' },
+  defaultCta: { label: 'Get in Touch', to: '/contact/' },
 }

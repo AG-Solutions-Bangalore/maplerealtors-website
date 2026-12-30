@@ -26,22 +26,28 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
       gsap.ticker.lagSmoothing(0)
 
       const select = gsap.utils.selector(scope)
-      gsap.from(select('.intro > :not([data-split])'), {
-        y: 14,
-        opacity: 0,
-        stagger: 0.055,
-        duration: 0.55,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      })
-      gsap.from(select('.trust-badge'), {
-        scale: 0.94,
-        opacity: 0,
-        delay: 0.25,
-        duration: 0.48,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      })
+      const introItems = select('.intro > :not([data-split])')
+      if (introItems.length) {
+        gsap.from(introItems, {
+          y: 14,
+          opacity: 0,
+          stagger: 0.055,
+          duration: 0.55,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        })
+      }
+      const trustBadge = select('.trust-badge')
+      if (trustBadge.length) {
+        gsap.from(trustBadge, {
+          scale: 0.94,
+          opacity: 0,
+          delay: 0.25,
+          duration: 0.48,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        })
+      }
 
       for (const heading of select('[data-split]')) {
         SplitText.create(heading, {

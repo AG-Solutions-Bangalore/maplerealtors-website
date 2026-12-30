@@ -26,8 +26,11 @@ export function Hero() {
             data-parallax-layer="1"
             className="w-[76%] h-full object-cover object-center origin-bottom ml-[24%] [mask-image:linear-gradient(to_right,transparent,black_45%)] mob:absolute mob:inset-0 mob:ml-0 mob:w-full will-change-transform mob:[mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.45)_14%,black_28%,black_72%,rgba(0,0,0,0.45)_100%)]"
             src={heroContent.image}
+            width={1080}
+            height={788}
             alt={heroContent.alt}
             fetchPriority="high"
+            decoding="async"
           />
           <div
             data-parallax-layer="2"

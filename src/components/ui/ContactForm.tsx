@@ -1,12 +1,14 @@
 import { useId, useState, type FormEvent } from 'react'
 import { ArrowRight, Loader2 } from 'lucide-react'
 import { CONTACT_FORM_WEBMCP } from '@/seo'
+import { company } from '../../constant/company'
 import {
   SERVICES_BY_TYPE,
   SERVICE_TYPE_OPTIONS,
   submitContactForm,
   type ServiceTypeOption,
 } from '../../lib/api'
+import { telHref } from './ContactDetails'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -101,6 +103,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
             type="email"
             required
             autoComplete="email"
+            placeholder="you@example.com"
             disabled={submitting}
             value={userEmail}
             onChange={(e) => setUserEmail(e.target.value)}
@@ -207,7 +210,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
       </div>
 
       {feedback && (
-        <p
+        <div
           role={status === 'error' ? 'alert' : 'status'}
           className={`rounded-[12px] px-[14px] py-[10px] text-[13px] font-medium ${
             status === 'success'
@@ -215,8 +218,18 @@ export function ContactForm({ className = '' }: { className?: string }) {
               : 'bg-[#f34636]/15 text-[#ffb4ad] ring-1 ring-inset ring-[#f34636]/35'
           }`}
         >
-          {feedback}
-        </p>
+          <p>{feedback}</p>
+          {status === 'error' && (
+            <p className="mt-[6px] flex flex-wrap gap-x-[12px] gap-y-[4px] text-white">
+              <a className="underline underline-offset-2 hover:text-lime" href={telHref(company.phone)}>
+                Call {company.phone}
+              </a>
+              <a className="underline underline-offset-2 hover:text-lime" href={`mailto:${company.email}`}>
+                Email {company.email}
+              </a>
+            </p>
+          )}
+        </div>
       )}
 
       <div className="flex flex-wrap items-center gap-[12px] pt-[4px]">

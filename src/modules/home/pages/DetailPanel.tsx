@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { usePanelEntrance } from '../../../components/motion'
 import { CountUp } from '../../../components/ui/CountUp'
+import { telHref } from '../../../components/ui/ContactDetails'
 import { ContactForm } from '../../../components/ui/ContactForm'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { Dialog } from '../../../components/ui/Dialog'
@@ -38,7 +39,7 @@ function Share({ network }: { network: string }) {
       className="bg-[#ffffff12] p-[10px] rounded-[14px] w-full mt-[18px]"
     />
     <div className="flex items-center gap-[14px] flex-wrap mt-[20px] mb-[10px]">
-      {shareUrl && <a className={panelPillBaseClass} href={shareUrl} target="_blank" rel="noreferrer">Open {network}</a>}
+      {shareUrl && <a className={panelPillBaseClass} href={shareUrl} target="_blank" rel="noopener noreferrer">Open {network}</a>}
       <button className={panelPillBaseClass} onClick={handleCopy}>Copy link</button>
     </div>
     <span role="status">{message}</span>
@@ -73,7 +74,7 @@ export function DetailPanel({ type }: { type: Detail }) {
       {type === 'gallery' && <>
         <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">Our projects</h2>
         <div ref={slide} aria-live="polite">
-          <img className="w-full h-[min(52dvh,480px)] panel-sm:h-[min(42dvh,340px)] object-contain bg-[#070c11] rounded-[12px]" src={projects[index].image} alt={projects[index].name} />
+          <img className="w-full h-[min(52dvh,480px)] panel-sm:h-[min(42dvh,340px)] object-contain bg-[#070c11] rounded-[12px]" src={projects[index].image} width={projects[index].width} height={projects[index].height} decoding="async" alt={projects[index].name} />
           <p className="my-[12px] text-center">
             {projects[index].name} · <CountUp value={index + 1} duration={0.45} /> / <CountUp value={projects.length} duration={0.45} />
           </p>
@@ -86,7 +87,7 @@ export function DetailPanel({ type }: { type: Detail }) {
           >
             <ArrowLeft />
           </button>
-          {projects.map(({ name, slug, thumb }, i) => (
+          {projects.map(({ name, slug, thumb, width, height }, i) => (
             <button
               key={slug}
               aria-label={name}
@@ -94,7 +95,7 @@ export function DetailPanel({ type }: { type: Detail }) {
               onClick={() => select(i)}
               className="flex-[1_0_10%] panel-sm:basis-[17%] p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink aria-pressed:bg-[#b1d83d] aria-pressed:text-ink"
             >
-              <img className="w-full aspect-[1.2] object-cover rounded-[5px] m-auto" src={thumb} alt="" />
+              <img className="w-full aspect-[1.2] object-cover rounded-[5px] m-auto" src={thumb} width={width} height={height} loading="lazy" decoding="async" alt="" />
             </button>
           ))}
           <button
@@ -117,7 +118,14 @@ export function DetailPanel({ type }: { type: Detail }) {
         </div>
         <div ref={slide} className="flex items-center gap-[16px] mt-[16px] panel-sm:block" aria-live="polite">
           {services[index].banner && <figure className="w-[42%] relative panel-sm:w-full panel-sm:mb-[14px]">
-            <img className="w-full rounded-[12px] object-cover min-h-[140px] max-h-[180px]" src={original + services[index].banner} alt="" />
+            <img
+              className="w-full rounded-[12px] object-cover min-h-[140px] max-h-[180px]"
+              src={original + services[index].banner}
+              width={services[index].banner.endsWith('.webp') ? 720 : 1920}
+              height={services[index].banner.endsWith('.webp') ? 480 : 1280}
+              decoding="async"
+              alt=""
+            />
             {services[index].caption && <figcaption className="absolute inset-x-[14px] bottom-[14px] font-bold">{services[index].caption}</figcaption>}
           </figure>}
           <div>
@@ -131,7 +139,7 @@ export function DetailPanel({ type }: { type: Detail }) {
         <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">About Us</h2>
         <div className="space-y-[16px]">
           <figure className="flex items-center gap-[16px]">
-            <img src={original + 'about.jpg'} width="154" height="120" alt={company.founder} className="w-[32%] rounded-[12px]" />
+            <img src={original + 'about.jpg'} width="154" height="120" decoding="async" alt={company.founder} className="w-[32%] rounded-[12px]" />
             <figcaption>Founder – <strong>{company.founder}</strong></figcaption>
           </figure>
           <p>{company.description}</p>
@@ -163,9 +171,9 @@ export function DetailPanel({ type }: { type: Detail }) {
         <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.2] max-w-[calc(100%-46px)] mt-[4px] mb-[8px]">{panelContent.contact.title}</h2>
         <p className="text-white/80">{panelContent.contact.description}</p>
         <p className="my-[10px] text-lime">
-          <a href={'tel:' + company.officePhone.replaceAll(' ', '')}>Office Telephone · {company.officePhone}</a><br />
-          <a href={'tel:' + company.phone.replaceAll(' ', '')}>Mobile · {company.phone}</a><br />
-          <a href={'mailto:' + company.email}>{company.email}</a> · <a href={whatsApp}>{panelContent.contact.ctaLabel}</a>
+          <a href={telHref(company.officePhone)}>Office Telephone · {company.officePhone}</a><br />
+          <a href={telHref(company.phone)}>Mobile · {company.phone}</a><br />
+          <a href={'mailto:' + company.email}>{company.email}</a> · <a href={whatsApp} target="_blank" rel="noopener noreferrer">{panelContent.contact.ctaLabel}</a>
         </p>
         <ContactForm />
       </>}
