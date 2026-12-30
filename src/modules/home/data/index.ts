@@ -32,6 +32,48 @@ export const team = strengths
 export const heroContent = {
   image: original + 'hero.webp',
   alt: projects[4].name,
+  slides: [
+    {
+      image: original + 'hero.webp',
+      width: 1080,
+      height: 788,
+      alt: projects[4].name,
+      titleTop: 'Comfortable',
+      titleAccent: 'Beautiful Workspaces',
+      subtitle: `Commercial, Industrial, Residential and Lands\nReal estate advisory services since ${company.since}.`,
+      brighten: false,
+    },
+    {
+      image: original + 'banner-2.jpg',
+      width: 1920,
+      height: 1280,
+      alt: 'Luxury residential apartment living room',
+      titleTop: 'Luxury',
+      titleAccent: 'Residence Upgrade',
+      subtitle: `Apartments on rent and co-living spaces\ncurated across ${company.city}.`,
+      brighten: true,
+    },
+    {
+      image: original + 'banner-3.jpg',
+      width: 1920,
+      height: 1280,
+      alt: 'Logistics warehouse with loading bays',
+      titleTop: 'More Bigger &',
+      titleAccent: 'Better Logistics Spaces',
+      subtitle: `Warehouses on rent and built-to-suit\nindustrial facilities in ${company.city}.`,
+      brighten: true,
+    },
+    {
+      image: original + 'banner-1.jpg',
+      width: 1920,
+      height: 1280,
+      alt: 'Modern open-plan commercial office interior',
+      titleTop: 'Modern',
+      titleAccent: 'Commercial Interiors',
+      subtitle: `Retail, showroom, office and co-working\nadvisory services since ${company.since}.`,
+      brighten: true,
+    },
+  ],
   badge: { label: 'Satisfied Customers', value: metrics[2].value, suffix: '+' },
   eyebrow: company.location,
   cta: { label: 'Explore Projects', href: '#projects' },
@@ -74,7 +116,7 @@ export const teamContent = {
   title: 'Our Strengths, Follow & Role',
   cta: { label: 'Our Team', to: '/team/' },
   contactBanner: {
-    cta: { label: 'Contact Us', to: '/contact/' },
+    cta: { label: 'Contact Us', to: '#contact' },
   },
 }
 
@@ -89,5 +131,5 @@ export const panelContent = {
     copiedMessage: 'Link copied',
     fallbackMessage: 'Select and copy the link above.',
   },
-  defaultCta: { label: 'Get in Touch', to: '/contact/' },
+  defaultCta: { label: 'Get in Touch', to: '/#contact' },
 }

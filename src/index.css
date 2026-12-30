@@ -25,6 +25,29 @@
   }
 }
 
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.site-header-sticky {
+  container-type: scroll-state;
+  container-name: site-header;
+}
+
+@container site-header scroll-state(stuck: top) {
+  .site-header-bar[data-stuck='true'] {
+    background-color: rgb(9 17 29 / 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom-color: rgb(255 255 255 / 0.12);
+    box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.3);
+  }
+}
+
 @layer base {
   :root {
     --ink: #070e12;
@@ -43,6 +66,7 @@
   /* Smoothly scales from 10px (<=1024px) up to 20px (125% default, 2048px) without a cliff at 999/1000px. */
   html {
     font-size: clamp(10px, 0.9765625vw, 20px);
+    scroll-padding-top: clamp(68px, 6.2rem, 110px);
   }
 
   html:has(dialog[open]) {

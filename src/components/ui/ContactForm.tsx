@@ -13,11 +13,11 @@ import { telHref } from './ContactDetails'
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 const fieldClass =
-  'min-h-[44px] w-full rounded-[12px] bg-[#ffffff10] px-[13px] py-[10px] text-[16px] text-white outline-none ring-1 ring-inset ring-white/15 transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] placeholder:text-white/45 focus-visible:bg-[#ffffff16] focus-visible:ring-[#a9d23e] disabled:cursor-not-allowed disabled:opacity-50'
+  'min-h-[44px] w-full rounded-[12px] bg-[#ffffff10] px-[13px] py-[10px] text-[16px] text-white outline-none ring-1 ring-inset ring-white/15 transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] placeholder:text-white/45 focus-visible:bg-[#ffffff16] focus-visible:ring-[#a9d23e] user-invalid:ring-[#f34636]/75 disabled:cursor-not-allowed disabled:opacity-50'
 
 const labelClass = 'mb-[6px] block text-[12px] font-semibold tracking-[0.02em] text-white/80'
 
-export function ContactForm({ className = '' }: { className?: string }) {
+export function ContactForm({ className = '', labelledBy }: { className?: string; labelledBy?: string }) {
   const id = useId()
   const [userName, setUserName] = useState('')
   const [userEmail, setUserEmail] = useState('')
@@ -70,6 +70,7 @@ export function ContactForm({ className = '' }: { className?: string }) {
   return (
     <form
       onSubmit={handleSubmit}
+      aria-labelledby={labelledBy}
       className={`mt-[14px] space-y-[10px] ${className}`}
       {...CONTACT_FORM_WEBMCP.form}
     >
