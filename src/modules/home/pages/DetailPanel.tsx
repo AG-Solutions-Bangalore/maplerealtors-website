@@ -122,9 +122,9 @@ export function DetailPanel({ type }: { type: Detail }) {
           {services[index].banner && <figure className="relative w-[42%] overflow-hidden rounded-[12px] panel-sm:mb-[14px] panel-sm:w-full">
             <img
               className="w-full rounded-[12px] object-cover min-h-[140px] max-h-[180px]"
-              src={original + services[index].banner}
-              width={services[index].banner.endsWith('.webp') ? 720 : 1920}
-              height={services[index].banner.endsWith('.webp') ? 480 : 1280}
+              src={services[index].banner.startsWith('/') ? services[index].banner : original + services[index].banner}
+              width={services[index].banner.endsWith('.jpg') ? 1920 : services[index].imageWidth}
+              height={services[index].banner.endsWith('.jpg') ? 1280 : services[index].imageHeight}
               decoding="async"
               alt=""
             />

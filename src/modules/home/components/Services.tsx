@@ -1,4 +1,4 @@
-import { ArrowRight, LandPlot } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { services, servicesContent } from '../data'
 
@@ -28,26 +28,22 @@ export function Services() {
       </div>
 
       <div className="relative flex min-h-[19.5rem] gap-[1.25rem] compact:grid compact:grid-cols-2 compact:mt-[2.8rem] compact:gap-[1.3rem] panel-sm:grid-cols-1 panel-sm:gap-[1.8rem]">
-        {services.map(({ name, slug, image, summary }) => (
+        {services.map(({ name, slug, image, imageWidth, imageHeight, summary }) => (
           <DetailLink
             key={name}
             to={'/services/' + slug + '/'}
             className="group relative isolate overflow-hidden w-[15.2rem] min-h-[17rem] justify-end pb-[1.35rem] pl-[1.1rem] flex flex-col gap-[0.6rem] text-left rounded-[1.2rem] bg-[#101620] shadow-[0_0.3rem_0.7rem_#08102042] transition-[translate,box-shadow] duration-300 active:scale-[0.98] hover:-translate-y-[0.4rem] hover:shadow-[0_0.7rem_1.5rem_#0005] before:content-[''] before:absolute before:inset-0 before:rounded-[inherit] before:shadow-[inset_0_0_0_0.08rem_#ffffff5c] before:pointer-events-none after:content-[''] after:absolute after:inset-auto after:bottom-0 after:left-0 after:-z-[1] after:w-full after:h-[58%] after:rounded-[inherit] after:bg-[linear-gradient(transparent,#050b10d9_60%,#050b10f0)] after:pointer-events-none compact:w-full compact:h-auto compact:aspect-[1.55] compact:pt-0 compact:px-[1.3rem] compact:pb-[1.6rem] compact:justify-end panel-sm:aspect-[1.65] panel-sm:px-[2rem] panel-sm:pb-[2rem]"
           >
-            {image ? <img
+            <img
               className="absolute -z-[2] inset-0 w-full h-full object-cover transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06] compact:object-top"
               src={image}
-              width={image.includes('banner-') ? 720 : 560}
-              height={image.includes('banner-') ? 480 : 380}
+              width={imageWidth}
+              height={imageHeight}
               loading="lazy"
               decoding="async"
               style={image.includes('banner-') ? { filter: 'brightness(2.3)' } : undefined}
               alt=""
-            /> : (
-              <div className="absolute inset-0 -z-[2] bg-linear-to-br from-[#426234] to-[#0c1d22]">
-                <LandPlot aria-hidden="true" className="absolute left-[9%] top-[12%] size-[36%] text-lime transition-transform group-hover:scale-105" strokeWidth={1.4} />
-              </div>
-            )}
+            />
             <strong className="text-[1.35rem] leading-[1.9rem] compact:text-[1.8rem] panel-sm:text-[2rem] mob:leading-[1.3]">{name}</strong>
             <span className="whitespace-pre-line w-[calc(100%-4.4rem)] text-[0.97rem] leading-[1.3rem] font-semibold compact:text-[1.35rem] compact:leading-[1.45]">
               {summary}

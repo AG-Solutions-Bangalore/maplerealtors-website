@@ -31,7 +31,7 @@ export const services = ([
   { name: 'Commercial', image: projects[0].thumb, imageWidth: projects[0].thumbWidth, imageHeight: projects[0].thumbHeight, banner: 'banner-1.jpg', caption: 'Comfortable Beautiful Workspaces', summary: 'Retail Space\nOffice Space', items: ['Retail Space', 'Showroom Space', 'Office Space', 'Co-Working', 'Built to Suit', 'Small Industries'] },
   { name: 'Industrial', image: original + 'banner-3.webp', imageWidth: 720, imageHeight: 480, banner: 'banner-3.webp', caption: 'More Bigger & Better Logistics Spaces', summary: 'Warehouse\non Rent', items: ['Warehouse on Rent', 'Built to Suit warehouse'] },
   { name: 'Residential', image: original + 'banner-2.webp', imageWidth: 720, imageHeight: 480, banner: 'banner-2.webp', caption: 'Luxury Residence Upgrade', summary: 'Apartment on Rent\nCo-Living', items: ['Apartment on Rent', 'Co-Living'] },
-  { name: 'Lands', image: null, imageWidth: null, imageHeight: null, banner: '', caption: '', summary: 'Lands for Sale\nLand lease', items: ['Lands for Sale', 'Residential land', 'Commercial land', 'Logistics land', 'Land lease', 'Joint Venture lands'] },
+  { name: 'Lands', image: '/maple/lands.webp', imageWidth: 800, imageHeight: 600, banner: '/maple/lands.webp', caption: '', summary: 'Lands for Sale\nLand lease', items: ['Lands for Sale', 'Residential land', 'Commercial land', 'Logistics land', 'Land lease', 'Joint Venture lands'] },
 ] as const).map(service => ({
   ...service,
   slug: service.name.toLowerCase(),
