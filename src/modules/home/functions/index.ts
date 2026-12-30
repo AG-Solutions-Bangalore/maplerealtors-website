@@ -9,7 +9,7 @@ export function getSwipeDirection(startX: number, endX: number, threshold = 45) 
 
 export function getDetailPath(type: 'service' | 'gallery', slug: string) {
   const section = type === 'service' ? 'services' : 'projects'
-  return `/${section}/${slug}`
+  return `/${section}/${slug}/`
 }
 
 export function getShareUrl(network: string, url: string) {

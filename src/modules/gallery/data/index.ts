@@ -1,29 +1,24 @@
 import { company } from '../../../constant/company'
 import type { StickyGalleryItem } from '../../../components/ui/StickyScroll'
+import { original, projects } from '../../home/data/catalog'
 
 export const galleryContent = {
   title: `${company.name} Gallery`,
-  subtitle: 'Commercial spaces, industrial facilities and prime lands — scroll to explore.',
+  subtitle: 'Recent Projects · See Our Amazing Work',
   footerText: company.name,
 }
 
-export const leftGalleryColumn: readonly StickyGalleryItem[] = [
-  { src: '/maple/business-centre.webp', alt: 'Business centre', to: '/projects/business-centre' },
-  { src: '/maple/interiors.webp', alt: 'Commercial interiors', to: '/projects/interiors' },
-  { src: '/maple/factory.webp', alt: 'Factory facade', to: '/projects/factory' },
-  { src: '/maple/warehouse.webp', alt: 'Industrial warehouse', to: '/projects/warehouse' },
-]
+const gallery: StickyGalleryItem[] = projects.map(({ name, slug, thumb, thumbWidth, thumbHeight }) => {
+  const isAtrium = slug === 'atrium'
+  return {
+    src: isAtrium ? original + 'hero.webp' : thumb,
+    alt: name,
+    to: `/projects/${slug}/`,
+    width: isAtrium ? 1080 : thumbWidth,
+    height: isAtrium ? 788 : thumbHeight,
+  }
+})
 
-export const centerGalleryColumn: readonly StickyGalleryItem[] = [
-  { src: '/maple/villa-hero.webp', alt: 'Architectural dusk showcase', imgClassName: 'object-[50%_42%]' },
-  { src: '/maple/commercial.webp', alt: 'Commercial spaces', to: '/services/commercial' },
-  { src: '/maple/industrial.webp', alt: 'Industrial facilities', to: '/services/industrial' },
-  { src: '/maple/lands.webp', alt: 'Prime land parcels', to: '/services/lands' },
-]
-
-export const rightGalleryColumn: readonly StickyGalleryItem[] = [
-  { src: '/maple/atrium.webp', alt: 'Glass atrium', to: '/projects/atrium' },
-  { src: '/maple/corner-development.webp', alt: 'Corner development', to: '/projects/corner-development' },
-  { src: '/maple/office-complex.webp', alt: 'Office complex', to: '/projects/office-complex' },
-  { src: '/maple/skyline.webp', alt: 'Urban commercial skyline' },
-]
+export const leftGalleryColumn = gallery.slice(0, 4).concat(gallery[13], gallery[14])
+export const centerGalleryColumn = [gallery[4], gallery[5], gallery[6]]
+export const rightGalleryColumn = gallery.slice(7, 13)

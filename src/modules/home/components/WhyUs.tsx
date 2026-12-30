@@ -1,42 +1,42 @@
 import { FeatureList } from '../../../components/ui/FeatureList'
 import { values, whyUsContent } from '../data'
-import { Testimonials } from './Testimonials'
-
-const valueCardWidths = ['w-[9.6rem]', 'w-[12.3rem]', 'w-[11.3rem]']
+import { Reasons } from './Reasons'
 
 export function WhyUs() {
   return (
     <section
       id="why-us"
       data-reveal
-      className="relative grid grid-cols-[33.9rem_37.1rem_auto] min-h-[17.6rem] bg-[url(/maple/glow.svg)] bg-[-11rem_0.6rem] bg-[length:45rem_19.6rem] bg-no-repeat tab:py-[4.4rem] tab:px-[5vw] tab:gap-[2.8rem] tab:grid-cols-2 tab:items-center tab:pt-[1rem] mob:grid-cols-[minmax(0,1fr)] mob:pb-[2.4rem]"
+      className="relative grid grid-cols-[27rem_minmax(0,1fr)_26.9rem] gap-x-[2.2rem] px-[4.4rem] items-center pt-[2.2rem] pb-[4.4rem] bg-[url(/maple/glow.svg)] bg-[-11rem_center] bg-[length:45rem_19.6rem] bg-no-repeat compact:px-[5vw] compact:gap-[2.8rem] compact:grid-cols-2 mob:grid-cols-[minmax(0,1fr)]"
     >
       <img
-        className="w-[32.4rem] mt-[1.4rem] tab:w-full tab:m-0 mob:row-start-1 mob:max-w-[42rem] mob:mx-auto"
+        className="w-full aspect-[1.45] object-cover object-[50%_28%] rounded-[1.2rem] compact:aspect-[1.65] mob:row-start-1 mob:max-w-[42rem] mob:mx-auto"
         src={whyUsContent.image.src}
-        alt={whyUsContent.image.alt}
+        width={614}
+        height={480}
+        alt={whyUsContent.image.alt} loading="lazy" decoding="async"
       />
-      <div className="pt-[2.4rem] tab:p-0 tab:col-span-2 mob:col-auto">
-        <p className="text-[#90bb1c] text-[0.96rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] tab:text-[1.2rem] tab:leading-[1.5] tab:tracking-[0.08em]">
+      <div className="min-w-0 compact:col-span-2 compact:row-start-1 mob:row-auto mob:col-auto">
+        <p className="text-[#4d6d0d] text-[0.96rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] compact:text-[1.2rem] compact:leading-[1.5] compact:tracking-[0.08em]">
           {whyUsContent.label}
         </p>
-        <h2 className="mt-[0.2rem] mb-[0.6rem] text-[1.83rem] leading-[2.5rem] tracking-[0.028rem] tab:text-[clamp(2.55rem,4vw,3.4rem)] tab:mt-[0.7rem] tab:mb-[1.4rem] tab:leading-[1.16] tab:tracking-[-0.025em]">
+        <h2 className="mt-[0.2rem] mb-[0.6rem] text-[1.83rem] leading-[2.5rem] tracking-[0.028rem] compact:text-[clamp(2.55rem,4vw,3.4rem)] compact:mt-[0.7rem] compact:mb-[1.4rem] compact:leading-[1.16] compact:tracking-[-0.025em]">
           {whyUsContent.title}
         </h2>
-        <p className="text-[0.97rem] leading-[1.45rem] tab:text-[1.4rem] tab:leading-[1.65] tab:tracking-normal tab:m-0">
-          We stand out for our commitment to quality, transparency<br className="tab:hidden" /> and client satisfaction.
+        <p className="text-[0.97rem] leading-[1.45rem] compact:text-[1.4rem] compact:leading-[1.65] compact:tracking-normal compact:m-0">
+          We ensure that our clients are able to utilize our area of expertise to make informed real estate decisions.
         </p>
         <FeatureList
           items={values}
-          className="flex mt-[1.6rem] [filter:drop-shadow(0_0.3rem_0.3rem_#08102011)] tab:grid tab:grid-cols-3 tab:col-span-full tab:gap-[1rem] tab:mt-[2rem] tab:p-0 tab:border-0 tab:w-full gap-3! tab:h-auto mob:grid-cols-1 mob:gap-[1.4rem]"
-          itemClassName={(index) => `flex items-center bg-[#f9fafd] h-[4rem] gap-[0.6rem] px-[0.9rem] rounded-[1rem] shadow-[inset_0_0_0_0.06rem_#d8dee6b3] ${valueCardWidths[index]} tab:w-auto tab:h-auto tab:min-w-0 tab:m-0 tab:p-[1rem] tab:gap-[1rem] mob:gap-[1.6rem] mob:p-[1.4rem] mob:bg-white`}
-          iconWrapperClassName="shrink-0 grid place-items-center w-[2.3rem] h-[2.3rem] rounded-full bg-[#a5cd35] text-white p-[0.4rem] tab:w-[3.5rem] tab:h-[3.5rem] tab:p-[0.65rem] glass-border liquid-glass"
+          className="grid grid-cols-3 gap-[0.7rem] mt-[1.6rem] [filter:drop-shadow(0_0.3rem_0.3rem_#08102011)] compact:col-span-full compact:gap-[1rem] compact:mt-[2rem] compact:p-0 compact:border-0 compact:w-full compact:h-auto mob:grid-cols-1 mob:gap-[1.4rem]"
+          itemClassName="flex items-center min-w-0 bg-[#f9fafd] min-h-[4.3rem] gap-[0.55rem] px-[0.75rem] rounded-[1rem] shadow-[inset_0_0_0_0.06rem_#d8dee6b3] compact:w-auto compact:h-auto compact:m-0 compact:p-[1rem] compact:gap-[1rem] mob:gap-[1.6rem] mob:p-[1.4rem] mob:bg-white"
+          iconWrapperClassName="shrink-0 grid place-items-center w-[2.3rem] h-[2.3rem] rounded-full bg-[#a5cd35] text-ink p-[0.4rem] compact:w-[3.5rem] compact:h-[3.5rem] compact:p-[0.65rem] glass-border liquid-glass"
           iconClassName="w-full h-full"
-          titleClassName="block text-[0.9rem] leading-[1.2rem] tab:text-[1.25rem] tab:leading-[1.45] mob:text-[1.5rem]"
-          detailClassName="block mt-[0.1rem] text-[0.77rem] leading-[1.1rem] whitespace-nowrap tab:text-[1.1rem] tab:leading-[1.5] tab:whitespace-normal tab:max-w-none mob:text-[1.3rem]"
+          titleClassName="block text-[max(12px,0.9rem)] leading-[1.2] compact:text-[1.25rem] compact:leading-[1.45] mob:text-[1.5rem]"
+          detailClassName="block mt-[0.1rem] text-[max(11px,0.82rem)] leading-[1.2] compact:text-[1.1rem] compact:leading-[1.5] compact:whitespace-normal compact:max-w-none mob:text-[1.3rem]"
         />
       </div>
-      <Testimonials />
+      <Reasons />
     </section>
   )
 }
