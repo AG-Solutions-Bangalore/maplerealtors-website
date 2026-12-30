@@ -38,6 +38,10 @@ export function Hero() {
             className="absolute inset-0 will-change-transform bg-[linear-gradient(90deg,#060b14b8_0%,#060b1466_36%,transparent_66%),linear-gradient(180deg,#060b1466_0%,transparent_26%,transparent_72%,#060b1455_100%)] tab:bg-[linear-gradient(90deg,#07111df2,#07111dc7_40%,transparent_77%)] tab:[mask-image:linear-gradient(black_78%,transparent_90%)] mob:hidden"
           />
           <div
+            aria-hidden="true"
+            className="hidden mob:block mob:absolute mob:inset-x-0 mob:bottom-0 mob:h-[12rem] mob:bg-gradient-to-t mob:from-[#070e1b]/90 mob:via-[#070e1b]/45 mob:to-transparent mob:pointer-events-none mob:z-[2]"
+          />
+          <div
             data-parallax-layer="4"
             className="absolute top-[38.45%] right-[3.7%] -translate-y-1/2 will-change-transform mob:hidden"
           >
@@ -62,13 +66,13 @@ export function Hero() {
           <p className="flex gap-[0.6rem] items-center w-fit pt-[0.5rem] pr-[1.1rem] pb-[0.5rem] pl-[1rem] leading-[1.4rem] tracking-[-0.005em] font-semibold rounded-[2rem] bg-[#ffffff16] shadow-[inset_0_0_0_0.07rem_#ffffff40] before:content-[''] before:w-[0.65rem] before:h-[0.65rem] before:rounded-full before:bg-lime tab:text-[1.15rem] tab:py-[0.7rem] tab:px-[1.3rem]">
             {heroContent.eyebrow}
           </p>
-          <h1 data-split className="mt-[0.75rem] text-[3.95rem] leading-[4.1rem] tracking-[0.018rem] text-[#fafafc] [text-shadow:0_0.2rem_0.4rem_#0004] first-line:tracking-[0.033rem] tab:text-[4.6vw] tab:leading-[1.12] tab:tracking-normal tab:my-[1.5rem] mob:text-[8.1vw] mob:leading-[1.12] mob:mt-[1.6rem] mob:mb-[1.2rem]">
+          <h1 data-split className="mt-[0.75rem] text-[3.95rem] leading-[4.1rem] tracking-[0.018rem] text-[#fafafc] [text-shadow:0_0.2rem_0.4rem_#0004] first-line:tracking-[0.033rem] tab:text-[4.6vw] tab:leading-[1.12] tab:tracking-normal tab:my-[1.5rem] mob:text-[clamp(2.8rem,8.1vw,4.4rem)] mob:leading-[1.12] mob:mt-[1.6rem] mob:mb-[1.2rem]">
             Comfortable<br />Beautiful <span className="text-[#add940]">Workspaces</span>
           </h1>
           <p className="mt-[0.95rem] ml-[0.1rem] text-[1.43rem] leading-[1.9rem] tracking-[0.012rem] tab:text-[1.5rem] tab:leading-[1.55] tab:m-0 tab:max-w-[34rem] mob:text-[clamp(1.4rem,3.7vw,1.8rem)] mob:max-w-[36em] mob:text-balance">
             Commercial, Industrial, Residential and Lands<br />Real estate advisory services since {company.since}.
           </p>
-          <div className="flex items-center gap-[1.5rem] mt-[1.5rem] tab:mt-[2rem] tab:gap-[1.6rem] mob:absolute mob:inset-x-[5vw] mob:bottom-[max(2.4rem,env(safe-area-inset-bottom))] mob:z-[4] mob:mt-0 mob:justify-center mob:gap-[1.6rem] xs:gap-[1rem]">
+          <div className="flex items-center gap-[1.5rem] mt-[1.5rem] tab:mt-[2rem] tab:gap-[1.6rem] mob:absolute mob:inset-x-[5vw] mob:bottom-[max(2.4rem,env(safe-area-inset-bottom))] mob:z-[4] mob:mt-0 mob:justify-center mob:gap-[1.6rem] mob:[@media(max-height:600px)]:relative mob:[@media(max-height:600px)]:inset-x-auto mob:[@media(max-height:600px)]:bottom-auto mob:[@media(max-height:600px)]:mt-[2rem] mob:[@media(max-height:600px)]:pb-[2rem] xs:gap-[1rem]">
             <a
               href={heroContent.cta.href}
               className="pill glass-border liquid-glass w-auto px-[1.8rem] h-[max(44px,3.05rem)] font-extrabold text-[max(13px,0.95rem)] tracking-[-0.02em] tab:text-[1.3rem] tab:h-[4.4rem] tab:w-fit tab:px-[2rem] tab:gap-[0.8rem] mob:px-[1.5rem] xs:gap-[0.4rem] xs:px-[1.1rem] xs:text-[1.22rem]"

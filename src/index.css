@@ -40,15 +40,9 @@
     font-synthesis: none;
   }
 
-  /* Ten layout pixels per rem at the 1024px reference width. */
+  /* Smoothly scales from 10px (<=1024px) up to 20px (125% default, 2048px) without a cliff at 999/1000px. */
   html {
-    font-size: min(0.9765625vw, 125%);
-  }
-
-  @media (max-width: 999px) {
-    html {
-      font-size: clamp(62.5%, 1.4vw, 75%);
-    }
+    font-size: clamp(10px, 0.9765625vw, 20px);
   }
 
   html:has(dialog[open]) {

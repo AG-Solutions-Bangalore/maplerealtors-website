@@ -79,32 +79,34 @@ export function DetailPanel({ type }: { type: Detail }) {
             {projects[index].name} · <CountUp value={index + 1} duration={0.45} /> / <CountUp value={projects.length} duration={0.45} />
           </p>
         </div>
-        <div className="flex items-center gap-[5px] flex-wrap panel-sm:justify-between">
+        <div className="mb-[10px] grid grid-cols-2 gap-[8px]">
           <button
             aria-label="Previous project"
             onClick={() => move(-1)}
-            className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink [&_svg]:m-auto order-1 basis-[45%] h-[42px]"
+            className="grid h-[42px] place-items-center rounded-[10px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink"
           >
             <ArrowLeft />
           </button>
+          <button
+            aria-label="Next project"
+            onClick={() => move(1)}
+            className="grid h-[42px] place-items-center rounded-[10px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink"
+          >
+            <ArrowRight />
+          </button>
+        </div>
+        <div className="grid grid-cols-5 gap-[6px] panel-sm:grid-cols-3">
           {projects.map(({ name, slug, thumb, width, height }, i) => (
             <button
               key={slug}
               aria-label={name}
               aria-pressed={index === i}
               onClick={() => select(i)}
-              className="flex-[1_0_10%] panel-sm:basis-[17%] p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink aria-pressed:bg-[#b1d83d] aria-pressed:text-ink"
+              className="p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink aria-pressed:bg-[#b1d83d] aria-pressed:text-ink"
             >
               <img className="w-full aspect-[1.2] object-cover rounded-[5px] m-auto" src={thumb} width={width} height={height} loading="lazy" decoding="async" alt="" />
             </button>
           ))}
-          <button
-            aria-label="Next project"
-            onClick={() => move(1)}
-            className="flex-1 p-[3px] rounded-[7px] bg-[#ffffff12] hover:bg-[#b1d83d] hover:text-ink [&_svg]:m-auto order-1 basis-[45%] h-[42px]"
-          >
-            <ArrowRight />
-          </button>
         </div>
       </>}
 
@@ -117,7 +119,7 @@ export function DetailPanel({ type }: { type: Detail }) {
           ))}
         </div>
         <div ref={slide} className="flex items-center gap-[16px] mt-[16px] panel-sm:block" aria-live="polite">
-          {services[index].banner && <figure className="w-[42%] relative panel-sm:w-full panel-sm:mb-[14px]">
+          {services[index].banner && <figure className="relative w-[42%] overflow-hidden rounded-[12px] panel-sm:mb-[14px] panel-sm:w-full">
             <img
               className="w-full rounded-[12px] object-cover min-h-[140px] max-h-[180px]"
               src={original + services[index].banner}
@@ -126,7 +128,7 @@ export function DetailPanel({ type }: { type: Detail }) {
               decoding="async"
               alt=""
             />
-            {services[index].caption && <figcaption className="absolute inset-x-[14px] bottom-[14px] font-bold">{services[index].caption}</figcaption>}
+            {services[index].caption && <figcaption className="absolute inset-x-0 bottom-0 rounded-b-[12px] bg-gradient-to-t from-[#070e18e6] via-[#070e1877] to-transparent px-[14px] pb-[12px] pt-[28px] font-bold">{services[index].caption}</figcaption>}
           </figure>}
           <div>
             <h3 className="text-lime mb-[8px]">{services[index].name}</h3>
@@ -170,11 +172,12 @@ export function DetailPanel({ type }: { type: Detail }) {
       {type === 'contact' && <>
         <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.2] max-w-[calc(100%-46px)] mt-[4px] mb-[8px]">{panelContent.contact.title}</h2>
         <p className="text-white/80">{panelContent.contact.description}</p>
-        <p className="my-[10px] text-lime">
-          <a href={telHref(company.officePhone)}>Office Telephone · {company.officePhone}</a><br />
-          <a href={telHref(company.phone)}>Mobile · {company.phone}</a><br />
-          <a href={'mailto:' + company.email}>{company.email}</a> · <a href={whatsApp} target="_blank" rel="noopener noreferrer">{panelContent.contact.ctaLabel}</a>
-        </p>
+        <div className="my-[10px] flex flex-col gap-[2px] text-lime">
+          <a className="inline-flex min-h-[36px] w-fit items-center" href={telHref(company.officePhone)}>Office Telephone · {company.officePhone}</a>
+          <a className="inline-flex min-h-[36px] w-fit items-center" href={telHref(company.phone)}>Mobile · {company.phone}</a>
+          <a className="inline-flex min-h-[36px] w-fit items-center" href={'mailto:' + company.email}>{company.email}</a>
+          <a className="inline-flex min-h-[36px] w-fit items-center" href={whatsApp} target="_blank" rel="noopener noreferrer">{panelContent.contact.ctaLabel}</a>
+        </div>
         <ContactForm />
       </>}
 

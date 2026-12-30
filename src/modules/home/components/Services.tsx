@@ -20,7 +20,7 @@ export function Services() {
           Our Services include end to end deliverables to our clients by searching, suggesting suitable property.
         </p>
         <DetailLink
-          className="pill glass-border liquid-glass mt-[1.16rem] w-fit h-[2.9rem] font-extrabold text-[max(13px,0.95rem)] tracking-[-0.025rem] compact:mt-[2rem] compact:text-[1.3rem] compact:h-[4.4rem] compact:w-fit compact:px-[2rem] compact:gap-[0.8rem] compact:absolute compact:right-0 compact:bottom-[0.4rem] mob:relative"
+          className="pill glass-border liquid-glass mt-[1.16rem] w-fit h-[2.9rem] font-extrabold text-[max(13px,0.95rem)] tracking-[-0.025rem] compact:mt-[2rem] compact:text-[1.3rem] compact:h-[4.4rem] compact:w-fit compact:px-[2rem] compact:gap-[0.8rem] compact:absolute compact:right-0 compact:bottom-[0.4rem] mob:relative mob:right-auto mob:bottom-auto"
           to={servicesContent.cta.to}
         >
           {servicesContent.cta.label} <ArrowRight />
@@ -49,7 +49,7 @@ export function Services() {
               </div>
             )}
             <strong className="text-[1.35rem] leading-[1.9rem] compact:text-[1.8rem] panel-sm:text-[2rem] mob:leading-[1.3]">{name}</strong>
-            <span className="whitespace-pre-line text-[0.97rem] leading-[1.3rem] font-semibold compact:text-[1.35rem] compact:leading-[1.45] compact:w-[calc(100%-4rem)]">
+            <span className="whitespace-pre-line w-[calc(100%-4.4rem)] text-[0.97rem] leading-[1.3rem] font-semibold compact:text-[1.35rem] compact:leading-[1.45]">
               {summary}
             </span>
             <span className="absolute right-[0.75rem] bottom-[1.2rem] rounded-full w-[3.4rem] aspect-square grid place-items-center bg-[#ffffff1a] shadow-[inset_0_0_0_0.07rem_#ffffff45] transition-[background,color] duration-300 group-hover:bg-lime group-hover:text-ink compact:right-[1rem] compact:bottom-[1.8rem] compact:w-[4rem] panel-sm:bottom-[2rem] panel-sm:right-[1.8rem]">

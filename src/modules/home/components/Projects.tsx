@@ -10,16 +10,6 @@ const metricItems = metrics.map(({ icon, value, suffix, label }) => [
   label,
 ] as const)
 
-const galleryImageWidths = [
-  'w-[14.1rem]',
-  'w-[14.3rem]',
-  'w-[20.9rem]',
-  'w-[11.9rem]',
-  'w-[10.8rem]',
-  'w-[11rem]',
-  'w-[15rem]',
-]
-
 export function Projects() {
   return (
     <section
@@ -38,23 +28,23 @@ export function Projects() {
           See Our Amazing Work
         </p>
         <DetailLink
-          className="pill glass-border liquid-glass mt-[1.7rem] w-fit compact:mt-[2rem] compact:text-[1.3rem] compact:h-[4.4rem] compact:w-fit compact:px-[2rem] compact:gap-[0.8rem] compact:absolute compact:right-0 compact:bottom-[0.4rem] mob:relative"
+          className="pill glass-border liquid-glass mt-[1.7rem] w-fit compact:mt-[2rem] compact:text-[1.3rem] compact:h-[4.4rem] compact:w-fit compact:px-[2rem] compact:gap-[0.8rem] compact:absolute compact:right-0 compact:bottom-[0.4rem] mob:relative mob:right-auto mob:bottom-auto"
           to={projectsContent.cta.to}
         >
           {projectsContent.cta.label} <ArrowRight />
         </DetailLink>
       </div>
 
-      <div className="w-[50.9rem] flex flex-wrap content-start gap-y-[0.8rem] gap-x-[0.7rem] compact:grid compact:grid-cols-12 compact:gap-[0.7rem] compact:w-full mob:grid-cols-2">
+      <div className="grid grid-cols-12 gap-[0.7rem] w-[50.9rem] compact:w-full mob:grid-cols-2">
         {featuredProjects.map(({ name, slug, thumb, width, height }, i) => {
           const isSecondRow = i >= 3
-          const mobSpan = i === 2 ? 'mob:col-span-2 mob:aspect-[2.65]' : 'mob:col-span-1 mob:aspect-[1.5]'
+          const mobSpan = i === 2 ? 'mob:col-span-2 mob:aspect-[1.9]' : 'mob:col-span-1 mob:aspect-[1.5]'
           return (
             <DetailLink
               key={slug}
               to={'/projects/' + slug + '/'}
               aria-label={'View ' + name}
-              className={`group rounded-[0.6rem] overflow-hidden shadow-[0_0.3rem_0.6rem_#08102017] ${isSecondRow ? 'h-[7.5rem] compact:col-span-3 compact:aspect-[1.45]' : 'h-[7.9rem] compact:col-span-4 compact:aspect-[1.75]'} compact:h-auto ${mobSpan}`}
+              className={`group rounded-[0.6rem] overflow-hidden shadow-[0_0.3rem_0.6rem_#08102017] ${isSecondRow ? 'col-span-3 h-[7.5rem] compact:aspect-[1.45]' : 'col-span-4 h-[7.9rem] compact:aspect-[1.75]'} compact:h-auto ${mobSpan}`}
             >
               <img
                 src={thumb}
@@ -63,7 +53,7 @@ export function Projects() {
                 loading="lazy"
                 decoding="async"
                 alt={name}
-                className={`h-full object-cover transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06] ${galleryImageWidths[i]} compact:w-full compact:h-full`}
+                className="w-full h-full object-cover transition-transform duration-[550ms] ease-[cubic-bezier(.2,.75,.2,1)] group-hover:scale-[1.06]"
               />
             </DetailLink>
           )

@@ -30,7 +30,7 @@ export function Team() {
         </DetailLink>
       </div>
 
-      <div className="relative flex gap-[0.7rem] mob:grid mob:grid-cols-3 compact:gap-[1rem] mob:gap-[0.6rem]">
+      <div className="relative flex gap-[0.7rem] mob:grid mob:grid-cols-3 xs:grid-cols-1 compact:gap-[1rem] mob:gap-[0.6rem]">
         {team.map(({ title, score }, i) => {
           const Icon = icons[i]
           return (
@@ -40,18 +40,18 @@ export function Team() {
               className="group flex flex-col items-center justify-center gap-[1.1rem] w-[10.5rem] h-[14.7rem] bg-linear-to-b from-[#1d2b37] to-[#080e15] rounded-[1rem] border border-white/15 shadow-lg hover:border-lime transition-colors compact:flex-1 compact:w-auto compact:min-w-0 compact:h-auto compact:min-h-[14rem] compact:py-[1.5rem] mob:gap-[0.8rem] xs:min-h-[12rem]"
             >
               <Icon className="size-[3.1rem] text-lime transition-transform group-hover:scale-110" aria-hidden="true" />
-              <strong className="text-[max(12px,1rem)] text-center px-[0.5rem] text-balance mob:min-h-[3em] mob:flex mob:items-center">{title}</strong>
+              <strong className="text-[max(12px,1rem)] text-center px-[0.5rem] text-balance break-words mob:min-h-[3em] mob:flex mob:items-center">{title}</strong>
               <span className="text-[1.65rem] font-extrabold">{score}%</span>
             </DetailLink>
           )
         })}
       </div>
 
-      <div className="pt-[2rem] pl-[2.1rem] h-[16.1rem] rounded-l-[1.3rem] [background:linear-gradient(100deg,#7ea412_0%,#5c7b17ee_34%,#18272cb5_60%,transparent_84%),url(/maple/original/thumb-9.webp)_right_center/auto_100%_no-repeat,#18272c] shadow-[0_0.6rem_1.8rem_#08102036] compact:col-span-full compact:mt-[1rem] compact:mx-0 compact:mb-0 compact:p-[3rem] compact:h-auto compact:rounded-[1.5rem] compact:[background:linear-gradient(100deg,#7ea412_0%,#4b6918e6_38%,#15212c9c_66%,transparent_88%),url(/maple/original/thumb-9.webp)_right_center/auto_100%_no-repeat,#18272c] mob:[background:linear-gradient(95deg,#5a7814f2_0%,#203218dc_45%,#15212c9c_72%,transparent_94%),url(/maple/original/thumb-9.webp)_right_-2rem_center/auto_100%_no-repeat,#18272c] mob:py-[2.5rem] mob:px-[2rem]">
+      <div className="pt-[2rem] pl-[2.1rem] min-h-[16.1rem] pb-[1.6rem] rounded-l-[1.3rem] [background:linear-gradient(100deg,#7ea412_0%,#5c7b17ee_34%,#18272cb5_60%,transparent_84%),url(/maple/original/thumb-9.webp)_right_center/auto_100%_no-repeat,#18272c] shadow-[0_0.6rem_1.8rem_#08102036] compact:col-span-full compact:mt-[1rem] compact:mx-0 compact:mb-0 compact:p-[3rem] compact:h-auto compact:rounded-[1.5rem] compact:[background:linear-gradient(100deg,#7ea412_0%,#4b6918e6_38%,#15212c9c_66%,transparent_88%),url(/maple/original/thumb-9.webp)_right_center/auto_100%_no-repeat,#18272c] mob:[background:linear-gradient(95deg,#5a7814f2_0%,#203218f0_52%,#15212c9c_72%,transparent_94%),url(/maple/original/thumb-9.webp)_right_-2rem_center/auto_100%_no-repeat,#18272c] mob:py-[2.5rem] mob:px-[2rem]">
         <h2 className="text-[1.85rem] leading-[2.1rem] tracking-[0.015rem] compact:text-[clamp(2.55rem,4vw,3.4rem)] compact:mt-0 compact:mb-[1.4rem] compact:leading-[1.16] compact:tracking-[-0.025em]">
           Let’s Get<br /> In Touch
         </h2>
-        <p className="mt-[0.7rem] mb-[1.2rem] text-[0.95rem] leading-[1.35rem] font-semibold tracking-[-0.0045rem] compact:text-[1.4rem] compact:leading-[1.65] compact:tracking-normal compact:m-0 compact:max-w-[50%] mob:max-w-[65%]">
+        <p className="mt-[0.7rem] mb-[1.2rem] text-[0.95rem] leading-[1.35rem] font-semibold tracking-[-0.0045rem] compact:text-[1.4rem] compact:leading-[1.65] compact:tracking-normal compact:m-0 compact:max-w-[50%] mob:max-w-none">
           {company.phone}<br />{company.email}
         </p>
         <DetailLink

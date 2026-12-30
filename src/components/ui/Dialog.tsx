@@ -49,7 +49,7 @@ export function Dialog({ children, name, onStep }: DialogProps) {
     >
       <div className="relative p-[clamp(16px,3vw,32px)] text-[clamp(14px,1vw,16px)] leading-[1.55] [overflow-wrap:anywhere]" ref={surface}>
         <button
-          className="absolute top-[14px] right-[14px] bg-[#ffffff12] p-[10px] rounded-[14px] hover:bg-[#b1d83d] hover:text-ink"
+          className="sticky top-[12px] z-10 -mb-[44px] ml-auto grid min-h-[44px] min-w-[44px] place-items-center rounded-[14px] bg-[#1e2730]/90 ring-1 ring-white/15 backdrop-blur-sm hover:bg-[#b1d83d] hover:text-ink"
           aria-label="Close"
           onClick={close}
         >

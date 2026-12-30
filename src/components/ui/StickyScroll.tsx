@@ -78,6 +78,16 @@ function GalleryCard({
   )
 }
 
+function isPortrait(item: StickyGalleryItem) {
+  return Boolean(item.width && item.height && item.height > item.width)
+}
+
+function rowMobileAspect(items: readonly StickyGalleryItem[], index: number) {
+  const start = index - (index % 2)
+  const pair = items.slice(start, start + 2)
+  return pair.some(isPortrait) ? 'mob:aspect-[1.15]' : 'mob:aspect-[1.45]'
+}
+
 export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
   (
     {
@@ -108,9 +118,9 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
       <section
         id={id}
         ref={ref}
-        className={`relative bg-[linear-gradient(180deg,#09121d_0%,#0b1420_55%,#0e1720_100%)] px-[4.4rem] pb-[2.6rem] text-white tab:px-[5vw] mob:pb-[2rem] ${embedded ? 'pt-[2.2rem] mob:pt-[1.6rem]' : 'pt-[7.6rem] tab:pt-[8.6rem] mob:pt-[8rem]'} ${className}`}
+        className={`relative bg-[linear-gradient(180deg,#09121d_0%,#0b1420_55%,#0e1720_100%)] px-[4.4rem] pb-[2.6rem] text-white tab:px-[5vw] mob:pb-[2rem] ${embedded ? 'pt-[2.2rem] mob:pt-[1.6rem]' : 'pt-[7.6rem] tab:pt-[9.6rem] mob:pt-[9.2rem]'} ${className}`}
       >
-        <div className="relative overflow-clip rounded-[2.2rem]  tab:rounded-[1.8rem] tab:p-[1.6rem] mob:rounded-[1.4rem] mob:p-[1.2rem]">
+        <div className="relative overflow-clip rounded-[2.2rem] tab:rounded-[1.8rem] mob:rounded-[1.4rem]">
           <div className="relative mx-auto max-w-[46rem] overflow-hidden rounded-[1.6rem] px-[1.5rem] pb-[2.2rem] pt-[1rem] text-center mob:pb-[1.6rem] mob:pt-[0.6rem]">
             <div
               aria-hidden="true"
@@ -135,11 +145,11 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
 
           <div className="grid grid-cols-[18.5rem_minmax(0,1fr)_18.5rem] items-start gap-[1.2rem] tab:grid-cols-[1fr_1.9fr_1fr] tab:gap-[1rem] mob:grid-cols-1 mob:gap-[0.9rem]">
             <div className="grid gap-[1rem] tab:gap-[0.9rem] mob:order-2 mob:grid-cols-2 mob:gap-[0.75rem]">
-              {leftColumn.map((item) => (
+              {leftColumn.map((item, i) => (
                 <GalleryCard
                   key={item.src + item.alt}
                   item={item}
-                  className="h-[10.8rem] tab:h-[10.2rem] mob:h-auto mob:aspect-[1.45]"
+                  className={`h-[10.8rem] tab:h-[10.2rem] mob:h-auto ${rowMobileAspect(leftColumn, i)}`}
                   showLabel
                 />
               ))}
@@ -149,7 +159,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
               <div className="sticky top-[2rem] grid gap-[1rem] tab:top-[1.6rem] tab:gap-[0.9rem] mob:static mob:order-1 mob:gap-[0.75rem]">
                 <GalleryCard
                   item={featured}
-                  className="h-[21rem] tab:h-[19rem] mob:h-auto mob:aspect-[1.6]"
+                  className={`h-[21rem] tab:h-[19rem] mob:h-auto ${isPortrait(featured) ? 'mob:aspect-[1.15]' : 'mob:aspect-[1.6]'}`}
                   showLabel
                   priority={!embedded}
                 />
@@ -159,7 +169,7 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
                       <GalleryCard
                         key={item.src + item.alt}
                         item={item}
-                        className="h-[10.8rem] tab:h-[10rem] mob:h-auto mob:aspect-[1.5]"
+                        className={`h-[10.8rem] tab:h-[10rem] mob:h-auto ${secondary.some(isPortrait) ? 'mob:aspect-[1.15]' : 'mob:aspect-[1.5]'}`}
                         showLabel
                       />
                     ))}
@@ -169,11 +179,11 @@ export const StickyScroll = forwardRef<HTMLDivElement, StickyScrollProps>(
             )}
 
             <div className="grid gap-[1rem] tab:gap-[0.9rem] mob:order-3 mob:grid-cols-2 mob:gap-[0.75rem]">
-              {rightColumn.map((item) => (
+              {rightColumn.map((item, i) => (
                 <GalleryCard
                   key={item.src + item.alt}
                   item={item}
-                  className="h-[10.8rem] tab:h-[10.2rem] mob:h-auto mob:aspect-[1.45]"
+                  className={`h-[10.8rem] tab:h-[10.2rem] mob:h-auto ${rowMobileAspect(rightColumn, i)}`}
                   showLabel
                 />
               ))}

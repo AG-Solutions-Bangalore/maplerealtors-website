@@ -22,9 +22,9 @@ export function Reasons() {
           if (direction) setIndex(wrapIndex(index, direction, reasons.length))
         }}
       >
-        <blockquote className="max-w-[23.7rem] text-[1.05rem] leading-[1.6rem] tracking-[-0.012rem] min-h-[4.8rem] compact:max-w-none compact:text-[1.4rem] compact:leading-[1.55] compact:min-h-[6.2em] mob:min-h-[4.65em]">
-          <FaQuoteLeft className="absolute top-[1.1rem] left-[1.5rem] w-[1.9rem] h-[1.5rem] text-[#577a12] compact:left-[2rem]" aria-hidden="true" />
-          {reasons.map(item => <span key={item.title} hidden={item !== reason}>{item.text}</span>)}
+        <blockquote className="grid max-w-[23.7rem] text-[1.05rem] leading-[1.6rem] tracking-[-0.012rem] min-h-[4.8rem] compact:max-w-none compact:text-[1.4rem] compact:leading-[1.55] compact:min-h-[6.2em] mob:min-h-[4.65em]">
+          <FaQuoteLeft className="absolute top-[1.1rem] left-[1.5rem] w-[1.9rem] h-[1.5rem] text-[#577a12] compact:left-[2rem] xs:left-[1.5rem]" aria-hidden="true" />
+          {reasons.map(item => <span key={item.title} className={`col-start-1 row-start-1${item !== reason ? ' invisible' : ''}`}>{item.text}</span>)}
         </blockquote>
         <div className="flex gap-[0.7rem] items-center mt-[1.1rem] compact:gap-[1rem]">
           <strong className="block text-[1.05rem] leading-[1.3rem] tracking-[0.016rem] compact:text-[1.4rem] compact:leading-[1.6]">{reason.title}</strong>

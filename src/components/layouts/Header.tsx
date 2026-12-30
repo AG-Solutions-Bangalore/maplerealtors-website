@@ -36,9 +36,9 @@ export function Header() {
   }, [expanded])
 
   return (
-    <header ref={header} className="absolute inset-x-0 top-0 text-white z-[4] flex items-center pt-[1.6rem] pr-[3.7rem] pb-0 pl-[4.4rem] tab:justify-between tab:py-[1.6rem] tab:px-[4vw] tab:gap-[1.4rem] mob:py-[1.5rem] mob:px-[5vw] mob:gap-[1rem]">
+    <header ref={header} className="absolute inset-x-0 top-0 text-white z-[4] flex items-center pt-[1.6rem] pr-[3.7rem] pb-0 pl-[4.4rem] tab:justify-between tab:py-[1.6rem] tab:px-[4vw] tab:gap-[1.4rem] mob:py-[1.5rem] mob:px-[4vw] mob:gap-[0.65rem]">
       <a href={sectionHref('home')} onClick={close}>
-        <img className="w-[10.2rem] h-auto tab:w-[12rem] mob:w-[clamp(9.6rem,27vw,12rem)]" src="/maple/original/w_logo.png" width={314} height={135} alt={company.name} />
+        <img className="w-[10.2rem] h-auto tab:w-[12rem] mob:w-[clamp(8.8rem,24vw,11.2rem)]" src="/maple/original/w_logo.png" width={314} height={135} alt={company.name} />
       </a>
       <button
         className="hidden tab:grid tab:place-items-center tab:order-3 tab:w-[4.4rem] tab:h-[4.4rem] tab:rounded-full tab:bg-[#ffffff14] mob:w-[4.4rem] mob:h-[4.4rem]"
@@ -55,7 +55,7 @@ export function Header() {
         data-open={expanded}
         aria-label="Main navigation"
         id="navigation"
-        className="flex items-center -mt-[0.75rem] ml-auto w-[47rem] compact:w-[51rem] tab:w-[min(92vw,36rem)] justify-between tab:hidden tab:data-[open=true]:block tab:absolute tab:top-full tab:right-[4vw] tab:m-0 tab:max-h-[calc(100dvh-10rem)] tab:overflow-auto tab:overscroll-contain tab:py-[1rem] tab:px-[2rem] tab:bg-[#0e1720] tab:rounded-[1.6rem] tab:border tab:border-[#ffffff29] tab:shadow-[0_1rem_3rem_#0004] mob:right-[5vw] mob:w-[90vw]"
+        className="flex items-center ml-auto w-[47rem] compact:w-[51rem] tab:w-[min(92vw,36rem)] justify-between tab:hidden tab:data-[open=true]:block tab:absolute tab:top-full tab:right-[4vw] tab:m-0 tab:max-h-[calc(100dvh-10rem)] tab:overflow-auto tab:overscroll-contain tab:py-[1rem] tab:px-[2rem] tab:bg-[#0e1720] tab:rounded-[1.6rem] tab:border tab:border-[#ffffff29] tab:shadow-[0_1rem_3rem_#0004] mob:w-[92vw]"
       >
         {links.map(([name, id]) => (
           <a
@@ -68,13 +68,15 @@ export function Header() {
           </a>
         ))}
       </nav>
-      <div className="flex items-center -mt-[0.75rem] gap-[1.5rem] ml-auto tab:mt-0 tab:gap-[1.2rem] mob:gap-[1rem]">
+      <div className="flex items-center gap-[1.5rem] ml-auto tab:gap-[1.2rem] mob:gap-[0.65rem]">
         <DetailLink
-          className="pill glass-border liquid-glass w-auto min-h-[40px] h-[2.9rem] px-[1.25rem] text-[max(13px,0.95rem)] tab:text-[1.3rem] tab:w-auto tab:px-[1.5rem] tab:h-[4.4rem] mob:text-[1.2rem] mob:px-[1.1rem] mob:[&>svg]:hidden xs:hidden"
+          className="pill glass-border liquid-glass w-auto min-h-[40px] h-[2.9rem] px-[1.25rem] text-[max(13px,0.95rem)] tab:text-[1.3rem] tab:w-auto tab:px-[1.5rem] tab:h-[4.4rem] mob:text-[13px] mob:px-[0.95rem] mob:[&>svg]:hidden xs:px-[0.9rem]"
           to="/contact/"
           onClick={close}
         >
-          Get in Touch <ArrowRight />
+          <span className="xs:hidden">Get in Touch</span>
+          <span className="hidden xs:inline">Contact</span>
+          <ArrowRight />
         </DetailLink>
         <a
           className="grid place-items-center w-[max(40px,2.65rem)] aspect-square rounded-full text-white bg-[#1a7f3c] [&>svg]:w-[71%] [&>svg]:h-[71%] tab:w-[4.4rem] glass-border liquid-glass"

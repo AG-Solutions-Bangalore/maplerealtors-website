@@ -31,14 +31,14 @@ export function Footer() {
   const mapOpenUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (
-    <footer ref={footer} id="contact" className="dark relative isolate overflow-x-clip text-white [background:url(/maple/flourish-right.webp)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.webp)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] compact:[background-position:right_bottom,left_bottom]">
+    <footer ref={footer} id="contact" className="dark relative isolate overflow-x-clip text-white [background:url(/maple/flourish-right.webp)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.webp)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] compact:[background-position:right_calc(100%_-_6rem),left_calc(100%_-_6rem)] mob:[background-position:right_calc(100%_-_8rem),left_calc(100%_-_8rem)]">
       {nearFooter && (
         <Suspense fallback={null}>
           <Dither
             pattern="horizon"
             colors="var(--lime)"
             className="-z-10 opacity-50 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.45)_36%,black_64%)]"
-            style={{ top: '-13rem' }}
+            style={{ top: '-4rem' }}
             interactive
           />
         </Suspense>
@@ -69,25 +69,28 @@ export function Footer() {
           <h2 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">Get In Touch</h2>
           <ContactDetails variant="footer" />
         </div>
-        <div className="relative flex justify-center compact:col-span-full">
-          <div className="relative h-[9.8rem] w-full max-w-[23rem] overflow-hidden rounded-[1.2rem] bg-[#131f2b] shadow-[0_0.5rem_1.5rem_#0006] ring-1 ring-inset ring-white/15 compact:h-[15rem] compact:max-w-[44rem] mob:h-[15.5rem] mob:max-w-none">
+        <div className="relative flex flex-col items-center gap-[0.65rem] compact:col-span-full">
+          <div className="relative isolate h-[9.8rem] w-full max-w-[23rem] overflow-hidden rounded-[1.2rem] bg-[#131f2b] shadow-[0_0.5rem_1.5rem_#0006] compact:h-[15rem] compact:max-w-[44rem] mob:h-[16rem] mob:max-w-none">
             <iframe
               src={mapEmbedUrl}
               title={`${company.name} location on Google Maps`}
+              width="100%"
+              height="100%"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
-              className="h-full w-full border-0 brightness-90 contrast-105 grayscale-[0.2] transition-[filter] duration-300 ease-[var(--ease-out)] hover:brightness-100 hover:grayscale-0"
+              className="absolute inset-0 h-full w-full border-0"
             />
-            <a
-              href={mapOpenUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute bottom-[0.55rem] right-[0.55rem] inline-flex items-center gap-[0.35rem] rounded-full bg-[#0e1720]/90 px-[0.8rem] py-[0.32rem] text-[max(12px,0.82rem)] font-semibold leading-none text-white ring-1 ring-white/20 backdrop-blur-sm transition-[background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[#a9d23e] hover:text-ink compact:px-[1.1rem] compact:py-[0.45rem] compact:text-[1.2rem]"
-            >
-              Open in Maps <ExternalLink className="h-[0.95em] w-[0.95em]" aria-hidden="true" />
-            </a>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/15" />
           </div>
+          <a
+            href={mapOpenUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[34px] items-center gap-[0.35rem] rounded-full bg-white/10 px-[1.1rem] text-[max(12px,0.82rem)] font-semibold leading-none text-white ring-1 ring-white/20 transition-[background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[#a9d23e] hover:text-ink compact:text-[1.2rem]"
+          >
+            Open in Maps <ExternalLink className="h-[0.95em] w-[0.95em]" aria-hidden="true" />
+          </a>
         </div>
         <div className="relative z-10 flex gap-[1.15rem] pt-[0.2rem] compact:col-span-full compact:justify-center compact:gap-[2rem]">
           {socialLinks.map(({ key, label, href, Icon, bg }) => (
@@ -104,7 +107,7 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="relative ml-[4rem] pr-[4.3rem] pl-[0.5rem] h-[3.8rem] border-t border-t-[#ffffff4f] flex items-center justify-between font-semibold compact:mx-[5vw] compact:px-0 compact:h-[6rem] mob:flex-col mob:justify-center mob:gap-[0.4rem] mob:h-[8rem]">
+      <div className="relative ml-[4rem] pr-[4.3rem] pl-[0.5rem] min-h-[3.8rem] py-[0.8rem] border-t border-t-[#ffffff4f] flex items-center justify-between font-semibold compact:mx-[5vw] compact:px-0 compact:min-h-[6rem] compact:py-[1.2rem] mob:flex-col mob:justify-center mob:gap-[0.4rem] mob:min-h-[8rem] mob:py-[1.4rem]">
         <small className="text-[max(12px,0.85rem)] tracking-[-0.011rem] compact:text-[1.2rem]">{company.name} · {company.location}</small>
         <small className="text-[max(12px,0.85rem)] tracking-normal compact:text-[1.2rem]">
           © 2021 <a href="https://ag-solutions.in/" target="_blank" rel="noopener noreferrer">AG Solutions</a>. Made With <Heart aria-label="love" className="inline w-[0.95em] h-[0.95em] align-[-0.12em] text-[#f34636] fill-current" />
