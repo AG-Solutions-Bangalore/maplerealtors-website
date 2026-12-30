@@ -1,6 +1,5 @@
 import { company } from '../../../constant/company.ts'
-
-export const original = '/maple/original/'
+import { imageBase, original } from '../../../constant/images.ts'
 
 // In the order of #work. These are visual descriptions, not property names.
 // The source uses the same office photograph in positions 6 and 13.
@@ -28,10 +27,10 @@ export const projects = photos.map(([slug, name, width, height, thumbWidth, thum
 })
 
 export const services = ([
-  { name: 'Commercial', image: projects[0].thumb, imageWidth: projects[0].thumbWidth, imageHeight: projects[0].thumbHeight, banner: 'banner-1.jpg', caption: 'Comfortable Beautiful Workspaces', summary: 'Retail Space\nOffice Space', items: ['Retail Space', 'Showroom Space', 'Office Space', 'Co-Working', 'Built to Suit', 'Small Industries'] },
-  { name: 'Industrial', image: original + 'banner-3.webp', imageWidth: 720, imageHeight: 480, banner: 'banner-3.webp', caption: 'More Bigger & Better Logistics Spaces', summary: 'Warehouse\non Rent', items: ['Warehouse on Rent', 'Built to Suit warehouse'] },
-  { name: 'Residential', image: original + 'banner-2.webp', imageWidth: 720, imageHeight: 480, banner: 'banner-2.webp', caption: 'Luxury Residence Upgrade', summary: 'Apartment on Rent\nCo-Living', items: ['Apartment on Rent', 'Co-Living'] },
-  { name: 'Lands', image: '/maple/lands.webp', imageWidth: 800, imageHeight: 600, banner: '/maple/lands.webp', caption: '', summary: 'Lands for Sale\nLand lease', items: ['Lands for Sale', 'Residential land', 'Commercial land', 'Logistics land', 'Land lease', 'Joint Venture lands'] },
+  { name: 'Commercial', image: projects[0].thumb, imageWidth: projects[0].thumbWidth, imageHeight: projects[0].thumbHeight, banner: original + 'banner-1.jpg', caption: 'Comfortable Beautiful Workspaces', summary: 'Retail Space\nOffice Space', items: ['Retail Space', 'Showroom Space', 'Office Space', 'Co-Working', 'Built to Suit', 'Small Industries'] },
+  { name: 'Industrial', image: original + 'banner-3.webp', imageWidth: 720, imageHeight: 480, banner: original + 'banner-3.webp', caption: 'More Bigger & Better Logistics Spaces', summary: 'Warehouse\non Rent', items: ['Warehouse on Rent', 'Built to Suit warehouse'] },
+  { name: 'Residential', image: original + 'banner-2.webp', imageWidth: 720, imageHeight: 480, banner: original + 'banner-2.webp', caption: 'Luxury Residence Upgrade', summary: 'Apartment on Rent\nCo-Living', items: ['Apartment on Rent', 'Co-Living'] },
+  { name: 'Lands', image: imageBase + 'lands.webp', imageWidth: 800, imageHeight: 600, banner: imageBase + 'lands.webp', caption: '', summary: 'Lands for Sale\nLand lease', items: ['Lands for Sale', 'Residential land', 'Commercial land', 'Logistics land', 'Land lease', 'Joint Venture lands'] },
 ] as const).map(service => ({
   ...service,
   slug: service.name.toLowerCase(),

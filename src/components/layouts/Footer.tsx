@@ -1,3 +1,4 @@
+import { imageBase, original } from '../../constant/images'
 import { Link } from 'react-router'
 import { Heart } from 'lucide-react'
 import { company } from '../../constant/company'
@@ -14,7 +15,11 @@ export function Footer() {
   const nearFooter = useInView(footer, { once: true, margin: '600px' })
 
   return (
-    <footer ref={footer} className="dark relative isolate overflow-x-clip text-white [background:url(/maple/flourish-right.webp)_right_7.4rem/13.6rem_5.8rem_no-repeat,url(/maple/flourish-left.webp)_left_9.4rem/5.6rem_3.8rem_no-repeat,#0e1720] compact:[background-position:right_calc(100%_-_6rem),left_calc(100%_-_6rem)] mob:[background-position:right_calc(100%_-_8rem),left_calc(100%_-_8rem)]">
+    <footer
+      ref={footer}
+      style={{ backgroundImage: `url(${imageBase}flourish-right.webp), url(${imageBase}flourish-left.webp)` }}
+      className="dark relative isolate overflow-x-clip text-white bg-[#0e1720] bg-no-repeat [background-size:13.6rem_5.8rem,5.6rem_3.8rem] [background-position:right_7.4rem,left_9.4rem] compact:[background-position:right_calc(100%_-_6rem),left_calc(100%_-_6rem)] mob:[background-position:right_calc(100%_-_8rem),left_calc(100%_-_8rem)]"
+    >
       {nearFooter && (
         <Suspense fallback={null}>
           <Dither
@@ -29,7 +34,7 @@ export function Footer() {
       <div className="relative grid grid-cols-[17.5rem_10rem_10rem_minmax(0,1fr)_auto] items-start gap-x-[2rem] pt-[2.8rem] pr-[3.8rem] pl-[4.4rem] pb-[2rem] min-h-[13.2rem] compact:py-[3.6rem] compact:px-[5vw] compact:grid-cols-[1.15fr_0.9fr_0.9fr_1.6fr] compact:gap-y-[2.4rem] compact:gap-x-[1.6rem] mob:grid-cols-2 mob:pb-[2.4rem]">
         <div className="mob:col-span-full">
           <a href="/#home">
-            <img className="w-[11.5rem] h-auto compact:w-[13rem]" src="/maple/original/w_logo.png" width={314} height={135} alt={company.name} />
+            <img className="w-[11.5rem] h-auto compact:w-[13rem]" src={original + 'w_logo.png'} width={314} height={135} alt={company.name} />
           </a>
           <p className="mt-[0.7rem] ml-[0.2rem] font-bold compact:text-[1.1rem]">Real estate advisory services since {company.since}</p>
         </div>
@@ -37,15 +42,14 @@ export function Footer() {
           <nav key={heading} aria-label={heading}>
             <h2 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">{heading}</h2>
             {links.slice(index * 4, index * 4 + 4).map(([name, id]) => (
-              <a key={id} href={id === 'contact' ? '#contact' : '/#' + id} className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
+              <Link
+                key={id}
+                to={id.startsWith('/') ? id : id === 'contact' ? '#contact' : '/#' + id}
+                reloadDocument={!id.startsWith('/')}
+                className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
                 <TextRoll text={name} />
-              </a>
-            ))}
-            {index === 1 && (
-              <Link to="/gallery/" className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
-                <TextRoll text="Gallery" />
               </Link>
-            )}
+            ))}
           </nav>
         ))}
         <div className="mob:col-span-full">

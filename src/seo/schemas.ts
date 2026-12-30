@@ -9,6 +9,7 @@ import type {
   WithContext,
 } from 'schema-dts'
 import { company } from '@/constant/company'
+import { original } from '@/constant/images'
 import {
   COMPANY_COUNTRY,
   COMPANY_LOCALITY,
@@ -76,8 +77,8 @@ export function createOrganizationSchema(): WithContext<RealEstateAgent> {
       name: company.founder,
     },
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/maple/original/logo.png`,
-    image: `${SITE_URL}${DEFAULT_SEO.ogImagePath}`,
+    logo: original + 'logo.png',
+    image: DEFAULT_SEO.ogImagePath,
     email: company.email,
     telephone: company.phone,
     address: postalAddress,

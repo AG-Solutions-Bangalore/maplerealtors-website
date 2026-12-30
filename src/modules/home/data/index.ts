@@ -1,7 +1,8 @@
 import { BadgeCheck, ChartNoAxesCombined, FileCheck2, Handshake, ShieldCheck, Sparkles } from 'lucide-react'
 import { FaCity, FaTrophy, FaUsers } from 'react-icons/fa6'
 import { company } from '../../../constant/company'
-import { original, projects, services } from './catalog'
+import { original } from '../../../constant/images'
+import { projects, services } from './catalog'
 import { reasons, strengths } from './content'
 
 export { projects, services }
@@ -76,7 +77,7 @@ export const aboutContent = {
   image: { src: projects[8].thumb, alt: projects[8].name },
   imageLabel: 'View project photo',
   experience: { value: company.since, detail: 'In real estate since' },
-  cta: { label: 'About Us', to: '/about/' },
+  cta: { label: 'Read More', to: '/about/' },
 }
 
 export const servicesContent = {
@@ -100,14 +101,7 @@ export const clientsContent = {
   titleAccent: 'Clients',
 }
 
-export const teamContent = {
-  label: 'Our Team',
-  title: 'Our Strengths, Follow & Role',
-  cta: { label: 'Our Team', to: '/team/' },
-  contactBanner: {
-    cta: { label: 'Contact Us', to: '#contact' },
-  },
-}
+
 
 export const panelContent = {
   share: {

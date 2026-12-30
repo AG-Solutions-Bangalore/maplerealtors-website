@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+import { imageBase } from '../../../constant/images'
 import { ArrowRight, Maximize2, ShieldCheck } from 'lucide-react'
 import { company } from '../../../constant/company'
 import { CountUp } from '../../../components/ui/CountUp'
@@ -9,8 +11,9 @@ export function About() {
   return (
     <section
       id="about"
+      style={{ backgroundImage: `url(${imageBase}sky-wash.svg)` }}
       data-reveal
-      className="relative grid grid-cols-[42.8rem_33.8rem_1fr] min-h-[21.6rem] bg-[url(/maple/sky-wash.svg)] bg-[1.3rem_-0.4rem] bg-[length:17rem_15rem] bg-no-repeat pb-[1.5rem] compact:py-[4.4rem] compact:px-[5vw] compact:gap-[2.8rem] compact:grid-cols-[0.96fr_1.04fr] compact:items-center mob:grid-cols-[minmax(0,1fr)] mob:pt-[3.2rem]"
+      className="relative grid grid-cols-[42.8rem_33.8rem_1fr] min-h-[21.6rem] bg-[1.3rem_-0.4rem] bg-[length:17rem_15rem] bg-no-repeat pb-[1.5rem] compact:py-[4.4rem] compact:px-[5vw] compact:gap-[2.8rem] compact:grid-cols-[0.96fr_1.04fr] compact:items-center mob:grid-cols-[minmax(0,1fr)] mob:pt-[3.2rem]"
     >
       <div className="relative w-[35.4rem] h-[19rem] mt-[0.6rem] ml-[4.6rem] compact:w-full compact:h-auto compact:aspect-[1.3] mob:aspect-[1.5] compact:m-0 mob:max-w-[46rem] mob:mx-auto">
         <img className="absolute inset-0 w-full h-full object-cover rounded-[1.2rem] shadow-lg" src={aboutContent.image.src} width={560} height={384} loading="lazy" decoding="async" alt={aboutContent.image.alt} />
@@ -44,12 +47,12 @@ export function About() {
         <p className="text-[1.01rem] leading-[1.57rem] tracking-[0.0015rem] compact:text-[1.4rem] compact:leading-[1.65] compact:tracking-normal compact:m-0">
           {company.description}
         </p>
-        <DetailLink
+        <Link
           className="pill glass-border liquid-glass mt-[1.62rem] w-fit compact:mt-[2rem] compact:text-[1.3rem] compact:h-[4.4rem] compact:w-fit compact:px-[2rem] compact:gap-[0.8rem]"
           to={aboutContent.cta.to}
         >
           {aboutContent.cta.label} <ArrowRight />
-        </DetailLink>
+        </Link>
       </div>
 
       <FeatureList

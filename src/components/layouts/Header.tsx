@@ -1,15 +1,18 @@
+import { original } from '../../constant/images'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { company, whatsApp } from '../../constant/company'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { links } from '../../constant/navigation'
+import { normalizeRoutePath } from '../../seo/routes'
 
 export function Header() {
   const [expanded, setExpanded] = useState(false)
   const [stuck, setStuck] = useState(false)
   const { pathname } = useLocation()
-  const isHome = pathname === '/'
+  const currentPath = normalizeRoutePath(pathname)
+  const isHome = currentPath === '/'
   const sectionHref = (id: string) => (isHome || id === 'contact' ? '#' + id : '/#' + id)
   const header = useRef<HTMLElement>(null)
   const menu = useRef<HTMLButtonElement>(null)
@@ -50,7 +53,7 @@ export function Header() {
         className="site-header-bar group relative w-full text-white flex items-center pt-[1.4rem] pb-[1rem] pr-[3.7rem] pl-[4.4rem] border-b border-transparent transition-[background-color,border-color,box-shadow,padding] duration-300 ease-[var(--ease-out)] data-[stuck=true]:bg-[#09111d]/92 data-[stuck=true]:backdrop-blur-xl data-[stuck=true]:border-white/12 data-[stuck=true]:shadow-[0_0.6rem_2rem_rgb(0_0_0/0.3)] data-[stuck=true]:py-[0.8rem] tab:justify-between tab:py-[1.4rem] tab:px-[4vw] tab:gap-[1.4rem] tab:data-[stuck=true]:py-[0.9rem] mob:py-[1.2rem] mob:px-[4vw] mob:gap-[0.65rem] mob:data-[stuck=true]:py-[0.8rem]"
       >
         <a href={sectionHref('home')} onClick={close}>
-          <img className="w-[10.2rem] h-auto transition-[width] duration-300 ease-[var(--ease-out)] group-data-[stuck=true]:w-[9rem] tab:w-[12rem] mob:w-[clamp(8.8rem,24vw,11.2rem)]" src="/maple/original/w_logo.png" width={314} height={135} alt={company.name} />
+          <img className="w-[10.2rem] h-auto transition-[width] duration-300 ease-[var(--ease-out)] group-data-[stuck=true]:w-[9rem] tab:w-[12rem] mob:w-[clamp(8.8rem,24vw,11.2rem)]" src={original + 'w_logo.png'} width={314} height={135} alt={company.name} />
         </a>
         <button
           className="hidden tab:grid tab:place-items-center tab:order-3 tab:w-[4.4rem] tab:h-[4.4rem] tab:rounded-full tab:bg-[#ffffff14] mob:w-[4.4rem] mob:h-[4.4rem]"
@@ -72,9 +75,9 @@ export function Header() {
           {links.map(([name, id]) => (
             <a
               key={id}
-              href={sectionHref(id)}
+              href={id.startsWith('/') ? id : sectionHref(id)}
               onClick={close}
-              className={`relative block py-[0.65rem] text-[max(13px,1rem)] leading-[1.6rem] tracking-[-0.02em] font-bold ${isHome && id === 'home' ? 'text-[#b3da45] after:scale-x-100' : 'after:scale-x-0'} hover:text-[#b3da45] focus-visible:text-[#b3da45] after:content-[''] after:absolute after:inset-x-0 after:-bottom-[0.1rem] after:h-[0.17rem] after:rounded-[2px] after:bg-[#b0d945] after:origin-left after:transition-transform after:duration-[250ms] hover:after:scale-x-100 focus-visible:after:scale-x-100 tab:text-[1.5rem] tab:tracking-normal tab:py-[1.5rem] tab:after:hidden`}
+              className={`relative block py-[0.65rem] text-[max(13px,1rem)] leading-[1.6rem] tracking-[-0.02em] font-bold ${(isHome && id === 'home') || (id.startsWith('/') && currentPath === normalizeRoutePath(id)) ? 'text-[#b3da45] after:scale-x-100' : 'after:scale-x-0'} hover:text-[#b3da45] focus-visible:text-[#b3da45] after:content-[''] after:absolute after:inset-x-0 after:-bottom-[0.1rem] after:h-[0.17rem] after:rounded-[2px] after:bg-[#b0d945] after:origin-left after:transition-transform after:duration-[250ms] hover:after:scale-x-100 focus-visible:after:scale-x-100 tab:text-[1.5rem] tab:tracking-normal tab:py-[1.5rem] tab:after:hidden`}
             >
               {name}
             </a>

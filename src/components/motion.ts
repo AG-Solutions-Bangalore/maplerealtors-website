@@ -14,12 +14,15 @@ export { gsap, Observer, ScrollTrigger, SplitText, useGSAP }
 
 const motionQuery = '(prefers-reduced-motion: no-preference)'
 
-export function usePageMotion(scope: RefObject<HTMLElement | null>) {
+export function usePageMotion(scope: RefObject<HTMLElement | null>, routeKey?: string) {
+  const lenisRef = useRef<Lenis | null>(null)
+
   useGSAP(() => {
     const media = gsap.matchMedia()
     media.add(motionQuery, () => {
       // Drive Lenis from GSAP's ticker so ScrollTrigger and smooth scroll share one frame clock.
       const lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.115 })
+      lenisRef.current = lenis
       lenis.on('scroll', ScrollTrigger.update)
       const onTick = (time: number) => lenis.raf(time * 1000)
       gsap.ticker.add(onTick)
@@ -69,40 +72,78 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
 
       const revealItems = select('[data-reveal] > *')
       if (revealItems.length) {
+        const reveal = (batch: Element[]) => {
+          gsap.to(batch, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.52,
+            stagger: 0.05,
+            ease: 'power3.out',
+            overwrite: true,
+            clearProps: 'transform,opacity',
+          })
+        }
         gsap.set(revealItems, { opacity: 0, y: 16, scale: 0.985 })
         ScrollTrigger.batch(revealItems, {
           start: 'top 94%',
           once: true,
           interval: 0.08,
           batchMax: 6,
-          onEnter(batch) {
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.52,
-              stagger: 0.05,
-              ease: 'power3.out',
-              overwrite: true,
-              clearProps: 'transform,opacity',
-            })
-          },
+          onEnter: reveal,
+          onEnterBack: reveal,
         })
       }
 
       let cancelled = false
+      let refreshFrame = 0
+      const scheduleRefresh = () => {
+        if (cancelled || refreshFrame) return
+        refreshFrame = requestAnimationFrame(() => {
+          refreshFrame = 0
+          if (cancelled) return
+          lenis.resize()
+          ScrollTrigger.refresh()
+        })
+      }
+
+      const target = scope.current
+      const resizeObserver = typeof ResizeObserver !== 'undefined' && target
+        ? new ResizeObserver(scheduleRefresh)
+        : null
+      if (resizeObserver && target) resizeObserver.observe(target)
+
       document.fonts?.ready.then(() => {
-        if (!cancelled) ScrollTrigger.refresh()
+        if (!cancelled) scheduleRefresh()
       })
 
       return () => {
         cancelled = true
+        if (refreshFrame) cancelAnimationFrame(refreshFrame)
+        resizeObserver?.disconnect()
         gsap.ticker.remove(onTick)
         lenis.destroy()
+        lenisRef.current = null
       }
     })
     return () => media.revert()
   }, { scope })
+
+  useEffect(() => {
+    if (routeKey === undefined) return
+    let outer = 0
+    let inner = 0
+    outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => {
+        lenisRef.current?.resize()
+        ScrollTrigger.refresh()
+      })
+    })
+    return () => {
+      if (outer) cancelAnimationFrame(outer)
+      if (inner) cancelAnimationFrame(inner)
+    }
+  }, [routeKey])
 }
 
 export function usePanelEntrance(key: string | number) {

@@ -1,6 +1,7 @@
 import { company } from '../../../constant/company'
 import type { StickyGalleryItem } from '../../../components/ui/StickyScroll'
-import { original, projects } from '../../home/data/catalog'
+import { original } from '../../../constant/images'
+import { projects } from '../../home/data/catalog'
 
 export const galleryContent = {
   title: `${company.name} Gallery`,
