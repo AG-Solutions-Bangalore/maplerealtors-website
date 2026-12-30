@@ -5,10 +5,10 @@ import { usePanelEntrance } from '../../../components/motion'
 import { CountUp } from '../../../components/ui/CountUp'
 import { Dialog } from '../../../components/ui/Dialog'
 import { company } from '../../../constant/company'
-import { original } from '../data/catalog'
+import { original } from '../../../constant/images'
 import { aboutDetails, aboutExperience, aboutPoints, principles, serviceIntro, valuesIntro, valuesSummary } from '../data/content'
 import { social } from '../../../constant/navigation'
-import { panelContent, projects, services, team } from '../data'
+import { panelContent, projects, services } from '../data'
 import { copyText, getDetailPath, getShareUrl, wrapIndex } from '../functions'
 
 const panelPillBaseClass = 'pill glass-border liquid-glass text-[14px] px-[20px] h-[44px] gap-[8px] font-bold [&_svg]:h-[16px] [&_svg]:w-[16px]'
@@ -43,7 +43,7 @@ function Share({ network }: { network: string }) {
   </>
 }
 
-type Detail = 'gallery' | 'service' | 'team' | 'about' | 'share'
+type Detail = 'gallery' | 'service'  | 'about' | 'share'
 
 export function DetailPanel({ type }: { type: Detail }) {
   const { slug } = useParams()
@@ -119,7 +119,7 @@ export function DetailPanel({ type }: { type: Detail }) {
           {services[index].banner && <figure className="relative w-[42%] overflow-hidden rounded-[12px] panel-sm:mb-[14px] panel-sm:w-full">
             <img
               className="w-full rounded-[12px] object-cover min-h-[140px] max-h-[180px]"
-              src={services[index].banner.startsWith('/') ? services[index].banner : original + services[index].banner}
+              src={services[index].banner}
               width={services[index].banner.endsWith('.jpg') ? 1920 : services[index].imageWidth}
               height={services[index].banner.endsWith('.jpg') ? 1280 : services[index].imageHeight}
               decoding="async"
@@ -153,18 +153,8 @@ export function DetailPanel({ type }: { type: Detail }) {
         </div>
       </>}
 
-      {type === 'team' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">Our Strengths, Follow &amp; Role</h2>
-        <p>Founder – {company.founder}</p>
-        {team.map(({ title, text, score, label }) => (
-          <section className="mt-[22px]" key={title}>
-            <h3 className="text-lime mb-[6px]">{title}</h3>
-            <p>{text}</p>
-            <p className="mt-[8px] text-[14px]">{label} · {score}%</p>
-            <div className="h-[5px] rounded-full bg-white/20"><div className="h-full rounded-full bg-lime" style={{ width: score + '%' }} /></div>
-          </section>
-        ))}
-      </>}
+
+
 
       {type === 'share' && network && <Share network={network} />}
 

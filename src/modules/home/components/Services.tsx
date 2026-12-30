@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+import { imageBase } from '../../../constant/images'
 import { ArrowRight } from 'lucide-react'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { services, servicesContent } from '../data'
@@ -6,8 +8,9 @@ export function Services() {
   return (
     <section
       id="services"
+      style={{ '--services-bg': `url(${imageBase}midnight.webp)` } as CSSProperties }
       data-reveal
-      className="relative text-white grid grid-cols-[28.8rem_1fr] items-center pt-[6.5rem] pb-[4.4rem] pl-[4.5rem] before:content-[''] before:absolute before:-top-[3rem] before:inset-x-0 before:bottom-0 before:bg-[url(/maple/midnight.webp)] before:bg-top before:bg-[length:100%_175%] before:bg-no-repeat before:pointer-events-none compact:block compact:bg-[#081421] compact:overflow-hidden compact:rounded-t-[50%_1.7rem] compact:py-[4.4rem] compact:px-[5vw] compact:before:top-auto compact:before:bottom-0 compact:before:h-[72%] compact:before:w-full compact:before:bg-cover compact:before:bg-[center_25%] compact:before:opacity-50"
+      className="relative text-white grid grid-cols-[28.8rem_1fr] items-center pt-[6.5rem] pb-[4.4rem] pl-[4.5rem] before:content-[''] before:absolute before:-top-[3rem] before:inset-x-0 before:bottom-0 before:[background-image:var(--services-bg)] before:bg-top before:bg-[length:100%_175%] before:bg-no-repeat before:pointer-events-none compact:block compact:bg-[#081421] compact:overflow-hidden compact:rounded-t-[50%_1.7rem] compact:py-[4.4rem] compact:px-[5vw] compact:before:top-auto compact:before:bottom-0 compact:before:h-[72%] compact:before:w-full compact:before:bg-cover compact:before:bg-[center_25%] compact:before:opacity-50"
     >
       <div className="relative compact:pr-[22rem] mob:pr-0">
         <p className="text-[#c5e95a] text-[1.06rem] font-extrabold leading-[1.4rem] uppercase tracking-[0.05em] compact:text-[1.2rem] compact:leading-[1.5] compact:tracking-[0.08em]">

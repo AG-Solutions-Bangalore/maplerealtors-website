@@ -1,3 +1,4 @@
+import { original } from '../../../constant/images'
 import { Building2, MapPin, Target } from 'lucide-react'
 import { experience, mission, presence } from '../data/content'
 
@@ -14,7 +15,7 @@ export function CompanyStory() {
         <section key={id} id={id} className={`relative overflow-hidden compact:last:col-span-full rounded-[1.3rem] p-[2rem] shadow-[inset_0_0_0_0.08rem_#d8dee6b3,0_0.5rem_1rem_#0810200d] ${id === 'mission' ? 'bg-[#081421] text-white' : 'bg-white'}`}>
           {id === 'mission' && (
             <>
-              <img src="/maple/original/parallax-1.jpg" width={1920} height={950} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none" alt="" />
+              <img src={original + 'parallax-1.jpg'} width={1920} height={950} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none" alt="" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#081421]/65 via-[#081421]/55 to-[#081421]/80 pointer-events-none" />
             </>
           )}

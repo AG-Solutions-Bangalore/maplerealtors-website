@@ -6,7 +6,6 @@ export const SEO_ROUTES = {
   gallery: '/gallery',
   services: '/services',
   projects: '/projects',
-  team: '/team',
   contact: '/contact',
 } as const
 

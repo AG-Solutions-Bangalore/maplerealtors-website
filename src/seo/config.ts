@@ -1,4 +1,5 @@
-import { original, projects, services } from '../modules/home/data/catalog.ts'
+import { original } from '../constant/images.ts'
+import { projects, services } from '../modules/home/data/catalog.ts'
 import { company } from '../constant/company.ts'
 import {
   PRERENDER_ROUTES,
@@ -111,11 +112,7 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       ogImageWidth: project.width, ogImageHeight: project.height,
     },
   ])),
-  [SEO_ROUTES.team]: {
-    title: 'Our Strengths, Follow & Role',
-    description: `Read about the business ethics, research, market analysis and lease management services of the ${company.name} team.`,
-    schemaType: 'AboutPage',
-  },
+
   [SEO_ROUTES.contact]: {
     title: 'Contact Us',
     description: `Contact ${company.name} in ${company.city} for property enquiries. Call ${company.phone} or ${company.officePhone}, or email ${company.email}.`,

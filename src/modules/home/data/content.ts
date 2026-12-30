@@ -1,4 +1,5 @@
 import { company } from '../../../constant/company'
+import { original } from '../../../constant/images'
 
 // Original homepage and about_us.php copy, with markup and whitespace normalized.
 export const aboutPoints = [
@@ -68,15 +69,15 @@ export const reasons = [
 ]
 
 export const clients = [
-  { src: '/maple/original/client1.png', alt: 'Redifice Developers' },
-  { src: '/maple/original/client2.png', alt: 'Amway' },
-  { src: '/maple/original/client3.png', alt: 'Starbucks' },
-  { src: '/maple/original/client4.png', alt: 'Croma', bgClassName: 'bg-[#0E5F56]', paddingClassName: 'p-[0.55rem]' },
-  { src: '/maple/original/client5.png', alt: 'Hotel Ginger — A Tata Enterprise', bgClassName: 'bg-[#EF3830]', paddingClassName: 'p-[0.55rem]' },
-  { src: '/maple/original/client6.png', alt: 'Barista Coffee' },
-  { src: '/maple/original/client7.png', alt: 'IndiQube' },
-  { src: '/maple/original/client8.png', alt: 'HM Group' },
-  { src: '/maple/original/client9.png', alt: 'Salarpuria Sattva' },
-  { src: '/maple/original/client10.png', alt: 'Embassy' },
-  { src: '/maple/original/client11.png', alt: 'Anritsu' },
+  { src: original + 'client1.png', alt: 'Redifice Developers' },
+  { src: original + 'client2.png', alt: 'Amway' },
+  { src: original + 'client3.png', alt: 'Starbucks' },
+  { src: original + 'client4.png', alt: 'Croma', bgClassName: 'bg-[#0E5F56]', paddingClassName: 'p-[0.55rem]' },
+  { src: original + 'client5.png', alt: 'Hotel Ginger — A Tata Enterprise', bgClassName: 'bg-[#EF3830]', paddingClassName: 'p-[0.55rem]' },
+  { src: original + 'client6.png', alt: 'Barista Coffee' },
+  { src: original + 'client7.png', alt: 'IndiQube' },
+  { src: original + 'client8.png', alt: 'HM Group' },
+  { src: original + 'client9.png', alt: 'Salarpuria Sattva' },
+  { src: original + 'client10.png', alt: 'Embassy' },
+  { src: original + 'client11.png', alt: 'Anritsu' },
 ] as const

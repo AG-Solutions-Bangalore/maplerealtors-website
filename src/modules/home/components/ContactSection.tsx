@@ -1,3 +1,4 @@
+import { original } from '../../../constant/images'
 import { ContactDetails } from '../../../components/ui/ContactDetails'
 import { ContactForm } from '../../../components/ui/ContactForm'
 import { company } from '../../../constant/company'
@@ -14,7 +15,7 @@ export function ContactSection() {
       className="relative isolate overflow-hidden bg-[#0b131d] px-[4.4rem] py-[4.2rem] text-white tab:px-[5vw] tab:py-[4rem] mob:py-[3.2rem]"
     >
       <img
-        src="/maple/original/parallax-1.jpg"
+        src={original + 'parallax-1.jpg'}
         width={1920}
         height={950}
         loading="lazy"
