@@ -77,7 +77,7 @@ export const aboutContent = {
   image: { src: projects[8].thumb, alt: projects[8].name },
   imageLabel: 'View project photo',
   experience: { value: company.since, detail: 'In real estate since' },
-  cta: { label: 'About Us', to: '/about/' },
+  cta: { label: 'Read More', to: '/about/' },
 }
 
 export const servicesContent = {

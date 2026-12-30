@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { imageBase } from '../../../constant/images'
 import { ArrowRight, Maximize2, ShieldCheck } from 'lucide-react'
 import { company } from '../../../constant/company'
@@ -46,12 +47,12 @@ export function About() {
         <p className="text-[1.01rem] leading-[1.57rem] tracking-[0.0015rem] compact:text-[1.4rem] compact:leading-[1.65] compact:tracking-normal compact:m-0">
           {company.description}
         </p>
-        <DetailLink
+        <Link
           className="pill glass-border liquid-glass mt-[1.62rem] w-fit compact:mt-[2rem] compact:text-[1.3rem] compact:h-[4.4rem] compact:w-fit compact:px-[2rem] compact:gap-[0.8rem]"
           to={aboutContent.cta.to}
         >
           {aboutContent.cta.label} <ArrowRight />
-        </DetailLink>
+        </Link>
       </div>
 
       <FeatureList

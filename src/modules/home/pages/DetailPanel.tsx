@@ -5,8 +5,7 @@ import { usePanelEntrance } from '../../../components/motion'
 import { CountUp } from '../../../components/ui/CountUp'
 import { Dialog } from '../../../components/ui/Dialog'
 import { company } from '../../../constant/company'
-import { original } from '../../../constant/images'
-import { aboutDetails, aboutExperience, aboutPoints, principles, serviceIntro, valuesIntro, valuesSummary } from '../data/content'
+import { serviceIntro } from '../data/content'
 import { social } from '../../../constant/navigation'
 import { panelContent, projects, services } from '../data'
 import { copyText, getDetailPath, getShareUrl, wrapIndex } from '../functions'
@@ -43,7 +42,7 @@ function Share({ network }: { network: string }) {
   </>
 }
 
-type Detail = 'gallery' | 'service'  | 'about' | 'share'
+type Detail = 'gallery' | 'service' | 'share'
 
 export function DetailPanel({ type }: { type: Detail }) {
   const { slug } = useParams()
@@ -133,28 +132,6 @@ export function DetailPanel({ type }: { type: Detail }) {
           </div>
         </div>
       </>}
-
-      {type === 'about' && <>
-        <h2 id="panel-title" className="text-[clamp(24px,3.2vw,34px)] leading-[1.25] max-w-[calc(100%-46px)] mt-[8px] mb-[20px]">About Us</h2>
-        <div className="space-y-[16px]">
-          <figure className="flex items-center gap-[16px]">
-            <img src={original + 'about.jpg'} width="154" height="120" decoding="async" alt={company.founder} className="w-[32%] rounded-[12px]" />
-            <figcaption>Founder – <strong>{company.founder}</strong></figcaption>
-          </figure>
-          <p>{company.description}</p>
-          <ul className="list-disc pl-[20px]">{aboutPoints.map(point => <li key={point}>{point}</li>)}</ul>
-          <p>{aboutDetails}</p>
-          <h3 className="text-lime">Our Values</h3>
-          <p>{valuesIntro}</p>
-          <ul className="list-disc pl-[20px]">{principles.map(point => <li key={point}>{point}</li>)}</ul>
-          <p>{valuesSummary}</p>
-          <h3 className="text-lime">Our many years of experience</h3>
-          <p>{aboutExperience}</p>
-        </div>
-      </>}
-
-
-
 
       {type === 'share' && network && <Share network={network} />}
 

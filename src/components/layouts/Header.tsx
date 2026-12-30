@@ -5,12 +5,14 @@ import { ArrowRight, Menu, X } from 'lucide-react'
 import { company, whatsApp } from '../../constant/company'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { links } from '../../constant/navigation'
+import { normalizeRoutePath } from '../../seo/routes'
 
 export function Header() {
   const [expanded, setExpanded] = useState(false)
   const [stuck, setStuck] = useState(false)
   const { pathname } = useLocation()
-  const isHome = pathname === '/'
+  const currentPath = normalizeRoutePath(pathname)
+  const isHome = currentPath === '/'
   const sectionHref = (id: string) => (isHome || id === 'contact' ? '#' + id : '/#' + id)
   const header = useRef<HTMLElement>(null)
   const menu = useRef<HTMLButtonElement>(null)
@@ -75,7 +77,7 @@ export function Header() {
               key={id}
               href={id.startsWith('/') ? id : sectionHref(id)}
               onClick={close}
-              className={`relative block py-[0.65rem] text-[max(13px,1rem)] leading-[1.6rem] tracking-[-0.02em] font-bold ${(isHome && id === 'home') || pathname === id ? 'text-[#b3da45] after:scale-x-100' : 'after:scale-x-0'} hover:text-[#b3da45] focus-visible:text-[#b3da45] after:content-[''] after:absolute after:inset-x-0 after:-bottom-[0.1rem] after:h-[0.17rem] after:rounded-[2px] after:bg-[#b0d945] after:origin-left after:transition-transform after:duration-[250ms] hover:after:scale-x-100 focus-visible:after:scale-x-100 tab:text-[1.5rem] tab:tracking-normal tab:py-[1.5rem] tab:after:hidden`}
+              className={`relative block py-[0.65rem] text-[max(13px,1rem)] leading-[1.6rem] tracking-[-0.02em] font-bold ${(isHome && id === 'home') || (id.startsWith('/') && currentPath === normalizeRoutePath(id)) ? 'text-[#b3da45] after:scale-x-100' : 'after:scale-x-0'} hover:text-[#b3da45] focus-visible:text-[#b3da45] after:content-[''] after:absolute after:inset-x-0 after:-bottom-[0.1rem] after:h-[0.17rem] after:rounded-[2px] after:bg-[#b0d945] after:origin-left after:transition-transform after:duration-[250ms] hover:after:scale-x-100 focus-visible:after:scale-x-100 tab:text-[1.5rem] tab:tracking-normal tab:py-[1.5rem] tab:after:hidden`}
             >
               {name}
             </a>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { Outlet, useLocation, useNavigationType } from 'react-router'
 import { ContactSection } from '../../modules/home/components/ContactSection'
 import { Header } from './Header'
 import { Footer } from './Footer'
@@ -7,18 +7,23 @@ import { usePageMotion } from '../motion'
 
 export function SiteLayout() {
   const page = useRef<HTMLDivElement>(null)
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, state } = useLocation()
+  const navigationType = useNavigationType()
+  const wasHomeDialog = useRef(false)
   usePageMotion(page)
 
   useEffect(() => {
-    if (!hash) return
+    // Going back from a dialog restores the opener's position, even after scrolling past the hash.
+    const returningFromDialog = navigationType === 'POP' && wasHomeDialog.current
+    wasHomeDialog.current = Boolean(state?.fromHome)
+    if (!hash || returningFromDialog) return
     const id = hash.slice(1)
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     const frame = requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView({ behavior })
     })
     return () => cancelAnimationFrame(frame)
-  }, [pathname, hash])
+  }, [pathname, hash, navigationType, state])
 
   return (
     <div ref={page} className="relative isolate max-w-[102.4rem] mx-auto overflow-clip bg-paper text-[1rem] leading-[1.5] tab:text-[1.4rem]">

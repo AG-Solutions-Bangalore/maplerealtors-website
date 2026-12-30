@@ -1,6 +1,6 @@
 export const links = [
   ['Home', 'home'],
-  ['About Us', 'about'],
+  ['About Us', '/about/'],
   ['Services', 'services'],
   ['Projects', 'projects'],
   ['Why Us', 'why-us'],
