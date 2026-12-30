@@ -42,15 +42,14 @@ export function Footer() {
           <nav key={heading} aria-label={heading}>
             <h2 className="text-[1rem] leading-[1.6rem] mb-[0.5rem] compact:text-[1.4rem] compact:leading-[2] mob:text-[1.55rem]">{heading}</h2>
             {links.slice(index * 4, index * 4 + 4).map(([name, id]) => (
-              <a key={id} href={id === 'contact' ? '#contact' : '/#' + id} className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
+              <Link
+                key={id}
+                to={id.startsWith('/') ? id : id === 'contact' ? '#contact' : '/#' + id}
+                reloadDocument={!id.startsWith('/')}
+                className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
                 <TextRoll text={name} />
-              </a>
-            ))}
-            {index === 1 && (
-              <Link to="/gallery/" className="group flex items-center min-h-[24px] py-[0.25rem] font-semibold text-[0.89rem] leading-[1.3rem] mb-[0.1rem] w-fit hover:text-lime compact:text-[1.18rem] compact:leading-[2.35] compact:mb-0 compact:py-0 mob:text-[1.38rem] mob:leading-[2.7]">
-                <TextRoll text="Gallery" />
               </Link>
-            )}
+            ))}
           </nav>
         ))}
         <div className="mob:col-span-full">

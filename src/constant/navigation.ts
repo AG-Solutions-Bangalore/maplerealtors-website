@@ -1,6 +1,11 @@
 export const links = [
-  ['Home', 'home'], ['About Us', 'about'], ['Projects', 'projects'],
-  ['Services', 'services'], ['Why Us', 'why-us'], ['Contact Us', 'contact'],
+  ['Home', 'home'],
+  ['About Us', 'about'],
+  ['Services', 'services'],
+  ['Projects', 'projects'],
+  ['Why Us', 'why-us'],
+  ['Gallery', '/gallery/'],
+  ['Contact Us', 'contact'],
 ]
 
 export const social = ['Facebook', 'LinkedIn', 'Twitter', 'Instagram'] as const

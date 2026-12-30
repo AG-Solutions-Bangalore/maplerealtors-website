@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Images, Mouse, Pause, Play, UsersRound } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Images, Mouse, UsersRound } from 'lucide-react'
 import { CountUp } from '../../../components/ui/CountUp'
 import { DetailLink } from '../../../components/ui/DetailLink'
 import { ParallaxLayers, type ParallaxLayerConfig } from '../../../components/ui/ParallaxLayers'
@@ -187,20 +187,6 @@ export function Hero() {
               className="grid min-h-[28px] min-w-[28px] place-items-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-lime"
             >
               <ChevronRight className="h-[1.15rem] w-[1.15rem] tab:h-[1.5rem] tab:w-[1.5rem]" aria-hidden="true" />
-            </button>
-            <span aria-hidden="true" className="mx-[0.15rem] h-[14px] w-px bg-white/20" />
-            <button
-              type="button"
-              onClick={() => setPaused((wasPaused) => !wasPaused)}
-              aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-              aria-pressed={paused}
-              className="grid min-h-[28px] min-w-[28px] place-items-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-lime"
-            >
-              {paused ? (
-                <Play className="h-[0.95rem] w-[0.95rem] tab:h-[1.3rem] tab:w-[1.3rem]" aria-hidden="true" />
-              ) : (
-                <Pause className="h-[0.95rem] w-[0.95rem] tab:h-[1.3rem] tab:w-[1.3rem]" aria-hidden="true" />
-              )}
             </button>
           </div>
           <p className="sr-only" role="status" aria-live="polite">
