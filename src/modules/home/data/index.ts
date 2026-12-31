@@ -8,7 +8,7 @@ import { reasons, strengths } from './content'
 export { projects, services }
 export { clients } from './content'
 
-export const featuredProjects = [8, 5, 6, 0, 9, 3, 13].map(i => projects[i])
+export const featuredProjects = [17, 16, 15, 19, 22, 23, 27].map(i => projects[i])
 
 export const benefits = [
   [Handshake, 'Market analysis', 'Research and insights'],
@@ -93,7 +93,12 @@ export const projectsContent = {
 export const whyUsContent = {
   label: 'Why Choose Us',
   title: 'Our Values',
-  image: { src: original + 'about.jpg', alt: company.founder },
+  image: {
+    src: '/maple/why-us-values.webp',
+    width: 1248,
+    height: 832,
+    alt: `Real estate advisors reviewing commercial floor plans and a building model in a ${company.city} office`,
+  },
 }
 
 export const clientsContent = {

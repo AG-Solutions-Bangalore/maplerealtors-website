@@ -20,6 +20,6 @@ const gallery: StickyGalleryItem[] = projects.map(({ name, slug, thumb, thumbWid
   }
 })
 
-export const leftGalleryColumn = gallery.slice(0, 4).concat(gallery[13], gallery[14])
-export const centerGalleryColumn = [gallery[4], gallery[5], gallery[6]]
-export const rightGalleryColumn = gallery.slice(7, 13)
+export const leftGalleryColumn = [15, 18, 21, 23, 25, 27, 29, 0, 2, 4, 6, 8, 10, 12].map(i => gallery[i])
+export const centerGalleryColumn = [17, 16, 19, 22].map(i => gallery[i])
+export const rightGalleryColumn = [20, 24, 26, 28, 30, 31, 1, 3, 5, 7, 9, 11, 13, 14].map(i => gallery[i])
