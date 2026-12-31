@@ -3,7 +3,7 @@
 export const company = {
   name: 'Maple Realtors',
   founder: 'Rajesh Agarwal',
-  since: 2010,
+  since: 2016,
   phone: '+91 87929 79430',
   officePhone: '080 43028478',
   email: 'info@maplerealtors.in',
