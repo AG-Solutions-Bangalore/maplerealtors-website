@@ -1,4 +1,3 @@
-import { original } from '../constant/images.ts'
 import { projects, services } from '../modules/home/data/catalog.ts'
 import { company } from '../constant/company.ts'
 import {
@@ -81,9 +80,11 @@ export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
     title: 'About Us',
     description: `Learn about ${company.name}, founder ${company.founder}, our values and experience in real estate advisory since ${company.since}.`,
     schemaType: 'AboutPage',
-    ogImage: original + 'about.jpg',
-    ogImageAlt: `${company.founder}, founder of ${company.name}`,
-    ogImageWidth: 614, ogImageHeight: 480,
+    ogImage: '/maple/about-hero.webp',
+    ogImageAlt: `Contemporary commercial office building representing ${company.name} in ${company.city}`,
+    ogImageWidth: 1152,
+    ogImageHeight: 864,
+    ogImageType: 'image/webp',
   },
   [SEO_ROUTES.gallery]: {
     title: 'Project Gallery',

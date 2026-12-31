@@ -98,23 +98,23 @@ export function AboutPage() {
 
           <figure className="relative mx-auto w-full max-w-[38rem] overflow-hidden rounded-[1.5rem] bg-[#101a26] shadow-[0_1.4rem_3.2rem_#0008] ring-1 ring-inset ring-white/15 tab:max-w-[34rem]">
             <img
-              src={original + 'about.jpg'}
-              width={614}
-              height={480}
+              src="/maple/about-hero.webp"
+              width={1152}
+              height={864}
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              alt={company.founder}
-              className="aspect-[614/480] w-full object-cover object-[50%_28%]"
+              alt={`Contemporary commercial office building representing ${company.name} in ${company.city}`}
+              className="aspect-[4/3] w-full object-cover object-center"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-[#070e18]/92 via-[#070e18]/45 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#070e18]/90 via-[#070e18]/40 to-transparent"
             />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-[1rem] p-[1.25rem] xs:flex-wrap xs:p-[1rem]">
               <p className="text-[max(13px,0.95rem)] font-medium leading-[1.35] text-white/90">
-                Founder<br />
-                <strong className="text-[max(15px,1.18rem)] text-white">{company.founder}</strong>
+                {company.name}<br />
+                <strong className="text-[max(15px,1.15rem)] text-white">{company.location}</strong>
               </p>
               <div className="flex shrink-0 items-center gap-[0.55rem] rounded-[1rem] bg-[#fdfdfb] px-[0.95rem] py-[0.45rem] font-extrabold leading-[1.2] text-ink shadow-[0_0.4rem_1rem_#08102050]">
                 <ShieldCheck className="h-[2.2rem] w-[2rem] stroke-[2.3] text-[#577a12]" aria-hidden="true" />
