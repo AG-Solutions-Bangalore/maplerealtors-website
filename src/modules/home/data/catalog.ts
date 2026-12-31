@@ -21,10 +21,36 @@ const photos = [
   ['hotel', 'Ginger hotel exterior', 740, 1096, 560, 830],
 ] as const
 
-export const projects = photos.map(([slug, name, width, height, thumbWidth, thumbHeight], index) => {
-  const id = index === 12 ? 6 : index + 1
-  return { slug, name, width, height, thumbWidth, thumbHeight, image: original + 'project-' + id + '.jpg', thumb: original + 'thumb-' + id + '.webp' }
-})
+const recentPhotos = [
+  ['babyhug-talview-building', 'Babyhug, Talview and Brigosha building', 1280, 960],
+  ['asha-restaurant', 'Asha Restaurant and Sweets storefront', 1280, 720],
+  ['starbucks-storefront', 'Starbucks cafe storefront', 1024, 768],
+  ['bodycraft-clinic', 'Bodycraft clinic and storefront', 1152, 528],
+  ['nava-jyothi-style-up', 'Nava Jyothi building with Style Up store', 1600, 1200],
+  ['ownd-storefront', 'OWND retail storefront', 733, 1600],
+  ['tasva-showroom', 'Tasva ethnic wear showroom', 960, 1280],
+  ['levis-puma-building', "Levi's, Puma and Thalappakatti retail building", 1600, 1200],
+  ['archish-ivf', 'Archish IVF building exterior', 1599, 1200],
+  ['firstcry-showroom', 'FirstCry multi-storey showroom', 1200, 1600],
+  ['firstcry-building', 'FirstCry roadside commercial building', 1200, 1600],
+  ['third-wave-coffee-building', 'Third Wave Coffee glass-facade building', 1200, 1600],
+  ['firstcry-storefront', 'FirstCry illuminated retail storefront', 1080, 831],
+  ['third-wave-coffee-cafe', 'Third Wave Coffee ground-floor cafe', 1600, 718],
+  ['ginger-hotel-facade', 'Ginger hotel commercial building', 1080, 1523],
+  ['mcdonalds-building', "McDonald's multi-storey building", 1200, 1599],
+  ['levis-storefront', "Levi's retail storefront", 543, 756],
+] as const
+
+export const projects = [
+  ...photos.map(([slug, name, width, height, thumbWidth, thumbHeight], index) => {
+    const id = index === 12 ? 6 : index + 1
+    return { slug, name, width, height, thumbWidth, thumbHeight, image: original + 'project-' + id + '.jpg', thumb: original + 'thumb-' + id + '.webp' }
+  }),
+  ...recentPhotos.map(([slug, name, width, height], index) => {
+    const url = original + (index + 1) + '.jpeg'
+    return { slug, name, width, height, thumbWidth: width, thumbHeight: height, image: url, thumb: url }
+  }),
+]
 
 export const services = ([
   { name: 'Commercial', image: projects[0].thumb, imageWidth: projects[0].thumbWidth, imageHeight: projects[0].thumbHeight, banner: original + 'banner-1.jpg', caption: 'Comfortable Beautiful Workspaces', summary: 'Retail Space\nOffice Space', items: ['Retail Space', 'Showroom Space', 'Office Space', 'Co-Working', 'Built to Suit', 'Small Industries'] },

@@ -8,7 +8,7 @@ import { reasons, strengths } from './content'
 export { projects, services }
 export { clients } from './content'
 
-export const featuredProjects = [8, 5, 6, 0, 9, 3, 13].map(i => projects[i])
+export const featuredProjects = [17, 16, 15, 19, 22, 23, 27].map(i => projects[i])
 
 export const benefits = [
   [Handshake, 'Market analysis', 'Research and insights'],
