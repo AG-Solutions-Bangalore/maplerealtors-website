@@ -12,10 +12,10 @@ export function WhyUs() {
       className="relative grid grid-cols-[27rem_minmax(0,1fr)_26.9rem] gap-x-[2.2rem] px-[4.4rem] items-center pt-[2.2rem] pb-[4.4rem] bg-[-11rem_center] bg-[length:45rem_19.6rem] bg-no-repeat compact:px-[5vw] compact:gap-[2.8rem] compact:grid-cols-2 mob:grid-cols-[minmax(0,1fr)]"
     >
       <img
-        className="w-full aspect-[1.45] object-cover object-[50%_28%] rounded-[1.2rem] compact:aspect-[1.65] mob:row-start-1 mob:max-w-[42rem] mob:mx-auto"
+        className="w-full aspect-[1.45] object-cover object-center rounded-[1.2rem] compact:aspect-[1.65] mob:row-start-1 mob:max-w-[42rem] mob:mx-auto"
         src={whyUsContent.image.src}
-        width={614}
-        height={480}
+        width={whyUsContent.image.width}
+        height={whyUsContent.image.height}
         alt={whyUsContent.image.alt} loading="lazy" decoding="async"
       />
       <div className="min-w-0 compact:col-span-2 compact:row-start-1 mob:row-auto mob:col-auto">

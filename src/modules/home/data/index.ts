@@ -93,7 +93,12 @@ export const projectsContent = {
 export const whyUsContent = {
   label: 'Why Choose Us',
   title: 'Our Values',
-  image: { src: original + 'about.jpg', alt: company.founder },
+  image: {
+    src: '/maple/why-us-values.webp',
+    width: 1248,
+    height: 832,
+    alt: `Real estate advisors reviewing commercial floor plans and a building model in a ${company.city} office`,
+  },
 }
 
 export const clientsContent = {
