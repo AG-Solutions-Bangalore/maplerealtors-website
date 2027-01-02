@@ -1,7 +1,7 @@
 import { BadgeCheck, ChartNoAxesCombined, FileCheck2, Handshake, ShieldCheck, Sparkles } from 'lucide-react'
 import { FaCity, FaTrophy, FaUsers } from 'react-icons/fa6'
 import { company } from '../../../constant/company'
-import { original } from '../../../constant/images'
+import { aboutImages, original } from '../../../constant/images'
 import { projects, services } from './catalog'
 import { reasons, strengths } from './content'
 
@@ -93,12 +93,15 @@ export const projectsContent = {
 export const whyUsContent = {
   label: 'Why Choose Us',
   title: 'Our Values',
-  image: {
-    src: '/maple/why-us-values.webp',
-    width: 1248,
-    height: 832,
-    alt: `Real estate advisors reviewing commercial floor plans and a building model in a ${company.city} office`,
-  },
+  images: [
+    { src: aboutImages + '1.jpeg', width: 1599, height: 733, alt: `${company.name} office workstations with balcony view`, position: 'object-center' },
+    { src: aboutImages + '2.jpeg', width: 1599, height: 733, alt: `${company.name} meeting room with yellow accent wall`, position: 'object-center' },
+    { src: aboutImages + '3.jpeg', width: 1599, height: 733, alt: `${company.name} office reception and logo wall`, position: 'object-left' },
+    { src: aboutImages + '4.jpeg', width: 1599, height: 733, alt: `${company.name} conference table with greenery wall`, position: 'object-center' },
+    { src: aboutImages + '5.jpeg', width: 1599, height: 733, alt: `${company.name} office interior and entrance view`, position: 'object-right' },
+    { src: aboutImages + '6.jpeg', width: 1599, height: 733, alt: `${company.name} client discussion table`, position: 'object-center' },
+    { src: aboutImages + '7.jpeg', width: 1599, height: 733, alt: `${company.name} advisory team workspace`, position: 'object-center' },
+  ],
 }
 
 export const clientsContent = {
